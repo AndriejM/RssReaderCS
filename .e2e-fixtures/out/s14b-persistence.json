@@ -1,0 +1,274 @@
+{
+ "steps": {
+  "layoutClick": {
+   "requests": [
+    "GET /user-config/find/41 200",
+    "GET /rss/unread-count/41 200",
+    "PUT /user-config/41/settings 200"
+   ]
+  },
+  "afterDrag": {
+   "layout": "three",
+   "asides": [
+    379,
+    420
+   ],
+   "feedsFont": "16px",
+   "rowMinH": "0px",
+   "htmlClass": "light",
+   "lang": "ru",
+   "title": "(42) RssReader",
+   "options": 7,
+   "selected": [
+    "E E2E Unreachable 0"
+   ],
+   "ls": {
+    "theme": "light",
+    "lang": "ru",
+    "settings": "{\"language\":\"ru\",\"layout\":\"three\",\"readTtlDays\":7,\"firstFeedDone\":false,\"sound\":false,\"soundFile\":null,\"soundVolume\":50,",
+    "selection": "{\"feed\":\"c32b3790-cf5b-4658-a9d9-e5d96922b704\",\"rssId\":null}"
+   }
+  },
+  "feedCount": 7,
+  "headCountAfterFeed": 0,
+  "afterSelect": {
+   "layout": "three",
+   "asides": [
+    379,
+    420
+   ],
+   "feedsFont": "16px",
+   "rowMinH": "0px",
+   "htmlClass": "light",
+   "lang": "ru",
+   "title": "(42) RssReader",
+   "options": 7,
+   "selected": [
+    "E E2E Unreachable 0"
+   ],
+   "ls": {
+    "theme": "light",
+    "lang": "ru",
+    "settings": "{\"language\":\"ru\",\"layout\":\"three\",\"readTtlDays\":7,\"firstFeedDone\":false,\"sound\":false,\"soundFile\":null,\"soundVolume\":50,",
+    "selection": "{\"feed\":\"c32b3790-cf5b-4658-a9d9-e5d96922b704\",\"rssId\":null}"
+   }
+  },
+  "themeBtn": {
+   "count": 1,
+   "text": "Переключить тему"
+  },
+  "themeMenu": {
+   "itemFound": true
+  },
+  "afterTheme": {
+   "layout": "three",
+   "asides": [
+    379,
+    420
+   ],
+   "feedsFont": "16px",
+   "rowMinH": "0px",
+   "htmlClass": "dark",
+   "lang": "ru",
+   "title": "(42) RssReader",
+   "options": 7,
+   "selected": [
+    "E E2E Unreachable 0"
+   ],
+   "ls": {
+    "theme": "dark",
+    "lang": "ru",
+    "settings": "{\"language\":\"ru\",\"layout\":\"three\",\"readTtlDays\":7,\"firstFeedDone\":false,\"sound\":false,\"soundFile\":null,\"soundVolume\":50,",
+    "selection": "{\"feed\":\"c32b3790-cf5b-4658-a9d9-e5d96922b704\",\"rssId\":null}"
+   }
+  },
+  "langLocal": {
+   "htmlLang": "pl",
+   "ls": "pl"
+  }
+ },
+ "s14_2": {
+  "keys": [
+   "rss-language",
+   "rss-reader:selection:41",
+   "rss-reader:settings",
+   "vite-ui-theme"
+  ],
+  "detail": [
+   {
+    "k": "rss-language",
+    "json": false,
+    "len": 2,
+    "val": "ru"
+   },
+   {
+    "k": "rss-reader:selection:41",
+    "json": true,
+    "len": 60,
+    "val": "{\"feed\":\"c32b3790-cf5b-4658-a9d9-e5d96922b704\",\"rssId\":null}"
+   },
+   {
+    "k": "rss-reader:settings",
+    "json": true,
+    "len": 299,
+    "val": "{\"language\":\"ru\",\"layout\":\"three\",\"readTtlDays\":7,\"firstFeed…"
+   },
+   {
+    "k": "vite-ui-theme",
+    "json": false,
+    "len": 5,
+    "val": "light"
+   }
+  ],
+  "perUser": [
+   "rss-reader:selection:41"
+  ],
+  "expectedOnly": false
+ },
+ "s14_1": {
+  "afterReload": {
+   "layout": "three",
+   "asides": [
+    379,
+    420
+   ],
+   "feedsFont": "16px",
+   "rowMinH": "0px",
+   "htmlClass": "dark",
+   "lang": "ru",
+   "title": "(42) RssReader",
+   "options": 7,
+   "selected": [
+    "E E2E Unreachable 0"
+   ],
+   "ls": {
+    "theme": "dark",
+    "lang": "ru",
+    "settings": "{\"language\":\"ru\",\"layout\":\"three\",\"readTtlDays\":7,\"firstFeedDone\":false,\"sound\":false,\"soundFile\":null,\"soundVolume\":50,",
+    "selection": "{\"feed\":\"c32b3790-cf5b-4658-a9d9-e5d96922b704\",\"rssId\":null}"
+   }
+  },
+  "newTab": {
+   "layout": "three",
+   "asides": [
+    379,
+    420
+   ],
+   "feedsFont": "16px",
+   "rowMinH": "0px",
+   "htmlClass": "dark",
+   "lang": "ru",
+   "title": "(42) RssReader",
+   "options": 7,
+   "selected": [
+    "E E2E Unreachable 0"
+   ],
+   "ls": {
+    "theme": "dark",
+    "lang": "ru",
+    "settings": "{\"language\":\"ru\",\"layout\":\"three\",\"readTtlDays\":7,\"firstFeedDone\":false,\"sound\":false,\"soundFile\":null,\"soundVolume\":50,",
+    "selection": "{\"feed\":\"c32b3790-cf5b-4658-a9d9-e5d96922b704\",\"rssId\":null}"
+   }
+  }
+ },
+ "s14_6": {
+  "put": 200,
+  "serverAfter": {
+   "language": "de",
+   "layout": "three",
+   "readTtlDays": 9,
+   "firstFeedDone": false,
+   "sound": false,
+   "soundFile": null,
+   "soundVolume": 50,
+   "showMessage": true,
+   "fontScales": {
+    "feeds": 125,
+    "headlines": 100,
+    "content": 100
+   },
+   "columnWidths": {
+    "feeds": 277,
+    "headlines": 433
+   },
+   "rowHeights": {
+    "headlines": 101,
+    "content": 333
+   }
+  },
+  "afterReload": {
+   "layout": "three",
+   "asides": [
+    277,
+    433
+   ],
+   "feedsFont": null,
+   "rowMinH": "0px",
+   "htmlClass": "dark",
+   "lang": "de",
+   "title": "(42) RssReader",
+   "options": 7,
+   "selected": [
+    "E E2E Unreachable 0"
+   ],
+   "ls": {
+    "theme": "dark",
+    "lang": "de",
+    "settings": "{\"language\":\"ru\",\"layout\":\"three\",\"readTtlDays\":7,\"firstFeedDone\":false,\"sound\":false,\"soundFile\":null,\"soundVolume\":50,",
+    "selection": "{\"feed\":\"c32b3790-cf5b-4658-a9d9-e5d96922b704\",\"rssId\":null}"
+   }
+  },
+  "settingsForm": {
+   "nums": [
+    "readTtl=9",
+    "rowHeadlines=101",
+    "rowContent=333",
+    "fontFeeds=125",
+    "fontHeadlines=100",
+    "fontContent=100"
+   ],
+   "combos": [
+    ":QA-User-R",
+    ":Dunkel",
+    ":DE",
+    ":Drei Bereiche"
+   ],
+   "lang": "de"
+  }
+ },
+ "restore": {
+  "server": {
+   "language": "ru",
+   "layout": "split",
+   "readTtlDays": 7,
+   "firstFeedDone": false,
+   "sound": false,
+   "soundFile": null,
+   "soundVolume": 50,
+   "showMessage": true,
+   "fontScales": {
+    "feeds": 100,
+    "headlines": 100,
+    "content": 100
+   },
+   "columnWidths": {
+    "feeds": 220,
+    "headlines": 420
+   },
+   "rowHeights": {
+    "headlines": 72,
+    "content": 320
+   }
+  }
+ },
+ "diag": {
+  "url": "/settings",
+  "dom": 217,
+  "heapMB": 41.1,
+  "dialogs": 0,
+  "reqs": 4,
+  "uncaught": 0,
+  "errs": 0
+ },
+ "finishedAt": "2026-11-30T14:34:22.126Z"
+}

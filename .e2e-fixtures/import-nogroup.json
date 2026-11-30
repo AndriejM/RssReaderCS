@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "feeds": [
+    { "name": "QA No Group", "url": "http://localhost:8081/feed-xss.xml", "groupUuid": null, "refreshCronExpression": "", "refreshMinutes": 15 },
+    { "name": "QA Very Long Name For Overflow Check — лонговейм оффлоу тест с русскими буквами и цифрами 1234567890", "url": "http://localhost:8081/feed-badlinks.xml?utm_source=e2e&utm_medium=feed&utm_campaign=very_long_query_string_that_should_not_break_the_table_layout_and_overflows_everything", "refreshCronExpression": "", "refreshMinutes": 15 }
+  ]
+}

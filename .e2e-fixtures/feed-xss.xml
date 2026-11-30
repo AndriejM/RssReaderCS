@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>E2E XSS</title><link>http://localhost:8081/</link>
+  <description>xss fixture</description>
+  <item>
+    <title>QA XSS item</title>
+    <link>http://localhost:8081/article-1.html</link>
+    <guid>qa-xss-1</guid>
+    <pubDate>Sun, 29 Nov 2026 12:11:00 GMT</pubDate>
+    <description>&lt;p&gt;before&lt;script&gt;window.__XSS_RAN__=1;fetch('http://localhost:8081/xss-beacon')&lt;/script&gt;&lt;img src="x" onerror="window.__XSS_IMG__=1"/&gt;&lt;iframe src="http://localhost:8081/iframe.html"&gt;&lt;/iframe&gt;&lt;a href="javascript:window.__XSS_LINK__=1"&gt;javascript link&lt;/a&gt;&lt;svg onload="window.__XSS_SVG__=1"&gt;&lt;/svg&gt;after&lt;/p&gt;</description>
+  </item>
+</channel></rss>

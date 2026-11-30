@@ -1,0 +1,100 @@
+{
+ "groupBtns": [
+  "Добавить группу",
+  "DEFAULT"
+ ],
+ "addBtn": {
+  "found": true,
+  "label": "Добавить rss-ленту"
+ },
+ "before": {
+  "dialogs": 0,
+  "feedRows": 13,
+  "focus": "body"
+ },
+ "opened": {
+  "open": true,
+  "attrs": {
+   "role": "dialog",
+   "id": "radix-_r_1a_",
+   "data-state": "open",
+   "data-slot": "dialog-content",
+   "class": "bg-background data-[state=open",
+   "tabindex": "-1",
+   "aria-labelledby": "radix-_r_1b_",
+   "aria-describedby": "radix-_r_1c_",
+   "style": "pointer-events: auto;"
+  },
+  "ariaModal": null,
+  "describedby": true,
+  "labelledby": true,
+  "anyAriaModal": 0,
+  "ariaHidden": 49,
+  "title": "Добавить rss-ленту",
+  "focus": {
+   "tag": "input",
+   "inDialog": true,
+   "name": "text"
+  },
+  "fields": [
+   {
+    "tag": "input",
+    "type": "text",
+    "aria": null,
+    "labelledby": null,
+    "id": "_r_3b_-form-item",
+    "labelFor": true,
+    "value": ""
+   },
+   {
+    "tag": "input",
+    "type": "text",
+    "aria": null,
+    "labelledby": null,
+    "id": "_r_3c_-form-item",
+    "labelFor": true,
+    "value": ""
+   },
+   {
+    "tag": "input",
+    "type": "text",
+    "aria": null,
+    "labelledby": null,
+    "id": "_r_3d_-form-item",
+    "labelFor": true,
+    "value": ""
+   },
+   {
+    "tag": "input",
+    "type": "number",
+    "aria": null,
+    "labelledby": null,
+    "id": "_r_3e_-form-item",
+    "labelFor": true,
+    "value": ""
+   },
+   {
+    "tag": "input",
+    "type": "number",
+    "aria": null,
+    "labelledby": null,
+    "id": "_r_3f_-form-item",
+    "labelFor": true,
+    "value": ""
+   }
+  ],
+  "buttons": [
+   "Отмена",
+   "Добавить",
+   "Закрыть"
+  ]
+ },
+ "tabInside": "12/12",
+ "afterEscape": {
+  "dialogs": 0,
+  "focusTag": "body",
+  "focusName": "QA-User-R Переключить тему",
+  "feedRows": 13
+ },
+ "finishedAt": "2026-11-30T15:32:11.191Z"
+}

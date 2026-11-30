@@ -1,0 +1,146 @@
+{
+ "fatal": null,
+ "timing": [
+  "2026-11-30T15:26:00.523Z",
+  "2026-11-30T15:26:06.780Z"
+ ],
+ "diag": {
+  "url": "/settings",
+  "dom": 217,
+  "heapMB": 44.2,
+  "dialogs": 0
+ },
+ "modalProbe": {
+  "open": true,
+  "chain": [
+   {
+    "tag": "div",
+    "cls": "bg-background data-[state=open]:animate-",
+    "role": "dialog",
+    "modal": null,
+    "hidden": null,
+    "labelledby": true,
+    "describedby": false
+   },
+   {
+    "tag": "body",
+    "cls": "",
+    "role": null,
+    "modal": null,
+    "hidden": null,
+    "labelledby": false,
+    "describedby": false
+   },
+   {
+    "tag": "html",
+    "cls": "light",
+    "role": null,
+    "modal": null,
+    "hidden": null,
+    "labelledby": false,
+    "describedby": false
+   }
+  ],
+  "anyAriaModal": 0,
+  "inertSiblings": 52,
+  "dialogAttrs": {
+   "role": "dialog",
+   "id": "radix-_r_1r_",
+   "data-state": "open",
+   "data-slot": "dialog-content",
+   "class": "bg-background data-[state=open]:animate-",
+   "tabindex": "-1",
+   "aria-labelledby": "radix-_r_1s_",
+   "style": "pointer-events: auto;"
+  }
+ },
+ "live": [
+  {
+   "tag": "section",
+   "role": null,
+   "live": "polite",
+   "text": ""
+  },
+  {
+   "tag": "span",
+   "role": null,
+   "live": "polite",
+   "text": "39 показано / 39 непрочитано"
+  }
+ ],
+ "counterOnSelect": {
+  "before": "39 показано / 39 непрочитано",
+  "contentPaneAriaLive": null,
+  "rowsCount": 39,
+  "after": {
+   "after": "38 показано / 38 непрочитано",
+   "activeRow": "E Huge item 07 E2E Huge · 29.1",
+   "activeDescendant": "none"
+  }
+ },
+ "settingsTabs": {
+  "tabs": [
+   {
+    "role": null,
+    "text": "",
+    "selected": null
+   }
+  ],
+  "headings": [
+   "H3:DEFAULT"
+  ],
+  "inputsUnlabelled": [
+   {
+    "tag": "button",
+    "id": null,
+    "aria": null,
+    "labelledby": null,
+    "placeholder": null,
+    "labelFor": false,
+    "value": ""
+   },
+   {
+    "tag": "button",
+    "id": null,
+    "aria": null,
+    "labelledby": null,
+    "placeholder": null,
+    "labelFor": false,
+    "value": ""
+   },
+   {
+    "tag": "button",
+    "id": null,
+    "aria": null,
+    "labelledby": null,
+    "placeholder": null,
+    "labelFor": false,
+    "value": ""
+   },
+   {
+    "tag": "button",
+    "id": null,
+    "aria": null,
+    "labelledby": null,
+    "placeholder": null,
+    "labelFor": false,
+    "value": ""
+   },
+   {
+    "tag": "input",
+    "id": null,
+    "aria": null,
+    "labelledby": null,
+    "placeholder": null,
+    "labelFor": false,
+    "value": ""
+   }
+  ],
+  "inputsTotal": 11
+ },
+ "feedTabIdx": -1,
+ "addBtn": {
+  "labels": [],
+  "idx": -1
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "backend": {
+  "appConfig": {
+   "id": 2,
+   "appConfigPayload": {
+    "defaultUserId": 41,
+    "daysForSetRead": 3,
+    "daysForCleanRssItems": 4,
+    "isSetClickedRssToRead": true
+   }
+  },
+  "users": [
+   {
+    "id": 1,
+    "userName": "DEFAULT"
+   },
+   {
+    "id": 41,
+    "userName": "QA-User-R"
+   },
+   {
+    "id": 52,
+    "userName": null
+   },
+   {
+    "id": 53,
+    "userName": null
+   }
+  ],
+  "unread1": {
+   "unread": 146
+  },
+  "unread41": {
+   "unread": 41
+  },
+  "settings41": {
+   "language": "ru",
+   "layout": "outlook",
+   "readTtlDays": 7,
+   "firstFeedDone": false,
+   "sound": false,
+   "soundFile": null,
+   "soundVolume": 50,
+   "showMessage": true,
+   "fontScales": {
+    "feeds": 100,
+    "headlines": 100,
+    "content": 100
+   },
+   "columnWidths": {
+    "feeds": 220,
+    "headlines": 420
+   },
+   "rowHeights": {
+    "headlines": 72,
+    "content": 320
+   }
+  }
+ },
+ "local": {
+  "keys": [
+   {
+    "k": "rss-language",
+    "len": 2,
+    "valid": false,
+    "head": "ru"
+   },
+   {
+    "k": "rss-reader:selection:1",
+    "len": 30,
+    "valid": true,
+    "head": "{\"feed\":\"__all__\",\"rssId\":292}"
+   },
+   {
+    "k": "rss-reader:selection:41",
+    "len": 30,
+    "valid": true,
+    "head": "{\"feed\":\"__all__\",\"rssId\":236}"
+   },
+   {
+    "k": "rss-reader:settings",
+    "len": 285,
+    "valid": true,
+    "head": "{\"language\":\"ru\",\"layout\":\"three\",\"readTtlDays\":7,\"firstFeedDone\":false,\"sound\":false,\"sou"
+   },
+   {
+    "k": "vite-ui-theme",
+    "len": 5,
+    "valid": false,
+    "head": "light"
+   }
+  ],
+  "sessionKeys": [
+   "__mock"
+  ]
+ },
+ "page": {
+  "url": "/rss-list",
+  "dom": 345,
+  "heapMB": 30.9,
+  "dialogs": 0,
+  "reqs": 10,
+  "uncaught": 0,
+  "errs": 0,
+  "title": "(41) RssReader",
+  "layout": "outlook",
+  "htmlClass": "light lang=ru",
+  "options": 48,
+  "selected": [
+   "Все фиды 41",
+   "E Huge item 01 E2E Huge · 29.11.2026, 12"
+  ]
+ },
+ "reqs": [
+  "GET /app-config/get 200 121",
+  "GET /user/find 200 116",
+  "GET /rss/unread-count/41 200 13",
+  "GET /rss/unread-count/41 200 13",
+  "GET /user-config/41/settings 200 287",
+  "GET /rss/list/41 200 16145",
+  "GET /user-config/find/41 200 3943",
+  "GET /rss/unread-count/41 200 13",
+  "GET /rss/rss/236 200 559",
+  "GET /rss/unread-count/41 200 13"
+ ],
+ "diag": {
+  "url": "/rss-list",
+  "dom": 345,
+  "heapMB": 30.9,
+  "dialogs": 0,
+  "reqs": 10,
+  "uncaught": 0,
+  "errs": 0
+ },
+ "finishedAt": "2026-11-30T14:41:50.004Z"
+}

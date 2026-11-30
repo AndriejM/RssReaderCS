@@ -1,0 +1,353 @@
+{
+ "case": "S16 rss-chrome",
+ "startedAt": "2026-11-30T16:47:32.139Z",
+ "extId": "fhnfmlgegelndeffpkocindmblphfpfk",
+ "swUrl": "chrome-extension://fhnfmlgegelndeffpkocindmblphfpfk/src/background.js",
+ "s16_1": {
+  "fields": {
+   "backendUrl": "url",
+   "frontendUrl": "url",
+   "user": "SELECT",
+   "poll": "1..60",
+   "soundFile": 14,
+   "statusRole": "status"
+  },
+  "usersFromMock": [
+   ":—"
+  ],
+  "defaults": {
+   "backendUrl": "",
+   "frontendUrl": "",
+   "userId": null,
+   "pollMinutes": 1,
+   "soundEnabled": true,
+   "soundFile": "media/beep.mp3",
+   "soundVolume": 60,
+   "notificationsEnabled": true,
+   "lastUnread": 0,
+   "lastCheckedAt": null,
+   "lastError": null
+  },
+  "afterSave": {
+   "status": "Saved.",
+   "settings": {
+    "backendUrl": "http://localhost:8083",
+    "frontendUrl": "http://localhost:5173/app",
+    "userId": 41,
+    "pollMinutes": 5,
+    "soundEnabled": true,
+    "soundFile": "media/beep.mp3",
+    "soundVolume": 60,
+    "notificationsEnabled": true,
+    "lastUnread": 0,
+    "lastCheckedAt": null,
+    "lastError": null
+   },
+   "badgeAfterSave": {
+    "text": "",
+    "color": [
+     37,
+     99,
+     235,
+     255
+    ]
+   }
+  },
+  "invalidUrl": {
+   "status": "Saved.",
+   "settings": {
+    "backendUrl": "http://localhost:8080",
+    "frontendUrl": "http://localhost:5173/app",
+    "userId": null,
+    "pollMinutes": 1,
+    "soundEnabled": true,
+    "soundFile": "media/beep.mp3",
+    "soundVolume": 60,
+    "notificationsEnabled": true,
+    "lastUnread": 0,
+    "lastCheckedAt": null,
+    "lastError": null
+   }
+  },
+  "emptyUrl": {
+   "status": "Saved.",
+   "settings": {
+    "backendUrl": "",
+    "frontendUrl": "http://localhost:5173/app",
+    "userId": null,
+    "pollMinutes": 60,
+    "soundEnabled": true,
+    "soundFile": "media/beep.mp3",
+    "soundVolume": 60,
+    "notificationsEnabled": true,
+    "lastUnread": 0,
+    "lastCheckedAt": null,
+    "lastError": null
+   }
+  }
+ },
+ "s16_2_ok": {
+  "status": "Checked.",
+  "lastUnread": "3",
+  "lastError": "—",
+  "badge": {
+   "text": "3",
+   "color": [
+    37,
+    99,
+    235,
+    255
+   ]
+  }
+ },
+ "s16_2_http500": {
+  "status": "Checked.",
+  "lastError": "HTTP 500",
+  "badge": {
+   "text": "?",
+   "color": [
+    185,
+    28,
+    28,
+    255
+   ]
+  }
+ },
+ "s16_2_noUser": {
+  "status": "Checked.",
+  "lastError": "—",
+  "badge": {
+   "text": "3",
+   "color": [
+    37,
+    99,
+    235,
+    255
+   ]
+  }
+ },
+ "s16_3": {
+  "unread_0": {
+   "text": "",
+   "color": [
+    37,
+    99,
+    235,
+    255
+   ]
+  },
+  "unread_7": {
+   "text": "7",
+   "color": [
+    37,
+    99,
+    235,
+    255
+   ]
+  },
+  "unread_99": {
+   "text": "99",
+   "color": [
+    37,
+    99,
+    235,
+    255
+   ]
+  },
+  "unread_100": {
+   "text": "*",
+   "color": [
+    37,
+    99,
+    235,
+    255
+   ]
+  },
+  "unread_150": {
+   "text": "*",
+   "color": [
+    37,
+    99,
+    235,
+    255
+   ]
+  }
+ },
+ "s16_4": {
+  "p5": {
+   "name": "rss-chrome:poll",
+   "periodInMinutes": 5,
+   "scheduledTime": 1796057554210.143
+  },
+  "p0": {
+   "settings": 1,
+   "alarm": {
+    "name": "rss-chrome:poll",
+    "periodInMinutes": 1,
+    "scheduledTime": 1796057320650.916
+   }
+  },
+  "p120": {
+   "settings": 60,
+   "alarm": {
+    "name": "rss-chrome:poll",
+    "periodInMinutes": 60,
+    "scheduledTime": 1796060860655.501
+   }
+  },
+  "p1": {
+   "name": "rss-chrome:poll",
+   "periodInMinutes": 1,
+   "scheduledTime": 1796057320660.724
+  }
+ },
+ "s16_4_fires": {
+  "hitsIn75s": 1,
+  "lastCheckedBefore": "2026-11-30T16:47:40.227Z",
+  "lastCheckedAfter": "2026-11-30T16:48:40.671Z",
+  "badge": {
+   "text": "7",
+   "color": [
+    37,
+    99,
+    235,
+    255
+   ]
+  }
+ },
+ "_checkpoint": "after s16_4",
+ "s16_5": {
+  "tabsBefore": [],
+  "tabsAfterSame": [
+   "http://localhost:5173/rss-list",
+   "http://localhost:5173/rss-list"
+  ],
+  "tabsAfterOther": [
+   "http://localhost:5173/rss-list",
+   "http://localhost:5173/rss-list",
+   "http://localhost:5173/rss"
+  ],
+  "sameUrlTabCount": 0,
+  "secondCallReusedTab": false,
+  "firstId": 847896540,
+  "secondId": 847896541,
+  "thirdId": 847896542,
+  "nonHttp": null
+ },
+ "s16_6": {
+  "baseline": {
+   "badge": {
+    "text": "3",
+    "color": [
+     37,
+     99,
+     235,
+     255
+    ]
+   },
+   "notifs": [],
+   "offscreen": {}
+  },
+  "grow": {
+   "badge": {
+    "text": "7",
+    "color": [
+     37,
+     99,
+     235,
+     255
+    ]
+   },
+   "notifs": [
+    "rss-chrome:unread:1796057340406:6"
+   ],
+   "offscreen": {},
+   "lastUnread": 7
+  },
+  "afterTtl": {
+   "notifs": []
+  },
+  "notifOff": {
+   "notifs": [],
+   "offscreen": {}
+  },
+  "soundOff": {
+   "notifs": [],
+   "offscreen": {},
+   "badge": {
+    "text": "20",
+    "color": [
+     37,
+     99,
+     235,
+     255
+    ]
+   }
+  }
+ },
+ "s16_7_down": {
+  "settings": {
+   "backendUrl": "http://localhost:9",
+   "frontendUrl": "http://localhost:5173",
+   "userId": 41,
+   "pollMinutes": 1,
+   "soundEnabled": true,
+   "soundFile": "media/beep.mp3",
+   "soundVolume": 60,
+   "notificationsEnabled": true,
+   "lastUnread": 20,
+   "lastCheckedAt": "2026-11-30T16:49:14.522Z",
+   "lastError": "Failed to fetch"
+  },
+  "badge": {
+   "text": "?",
+   "color": [
+    185,
+    28,
+    28,
+    255
+   ]
+  }
+ },
+ "s16_7_recovered": {
+  "settings": {
+   "backendUrl": "http://localhost:8083",
+   "frontendUrl": "http://localhost:5173",
+   "userId": 41,
+   "pollMinutes": 1,
+   "soundEnabled": true,
+   "soundFile": "media/beep.mp3",
+   "soundVolume": 60,
+   "notificationsEnabled": true,
+   "lastUnread": 5,
+   "lastCheckedAt": "2026-11-30T16:49:14.938Z",
+   "lastError": null
+  },
+  "badge": {
+   "text": "5",
+   "color": [
+    37,
+    99,
+    235,
+    255
+   ]
+  }
+ },
+ "restore": {
+  "backendUrl": "http://localhost:8080",
+  "frontendUrl": "http://localhost:5173",
+  "userId": null,
+  "pollMinutes": 1,
+  "soundEnabled": true,
+  "soundFile": "media/beep.mp3",
+  "soundVolume": 60,
+  "notificationsEnabled": true,
+  "lastUnread": 0,
+  "lastCheckedAt": null,
+  "lastError": null
+ },
+ "page": {
+  "url": "chrome-extension://fhnfmlgegelndeffpkocindmblphfpfk/src/options.html"
+ },
+ "finishedAt": "2026-11-30T16:49:15.365Z"
+}

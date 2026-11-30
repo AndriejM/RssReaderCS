@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>E2E Broken</title><link>http://localhost:8081/</link>
+  <description>truncated xml fixture</description>
+  <item>
+    <title>QA broken item</title>
+    <link>http://localhost:8081/article-1.html</link>
+    <guid>qa-broken-1</guid>
+    <pubDate>Mon, 24 Nov 2026 09:00:00 GMT</pubDate>
+    <description>body

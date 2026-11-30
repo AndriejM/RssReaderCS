@@ -1,0 +1,72 @@
+{
+ "appConfigBefore": {
+  "id": 2,
+  "appConfigPayload": {
+   "defaultUserId": 41,
+   "daysForSetRead": 3,
+   "daysForCleanRssItems": 4,
+   "isSetClickedRssToRead": true
+  }
+ },
+ "flag": true,
+ "titles": [
+  "E Huge item 11 E2E Huge · 29.1",
+  "E Huge item 12 E2E Huge · 29.1",
+  "E Huge item 13 E2E Huge · 29.1"
+ ],
+ "clickedA": "E Huge item 11 E2E Huge · 29.1",
+ "duringA": {
+  "hasA": false,
+  "hasB": false,
+  "loading": true,
+  "selected": [
+   "E Huge item 11 E2E Huge · 29.1"
+  ],
+  "ftReqs": 1,
+  "head": "http://localhost:8081/article-1.html?i=11 Загрузка полного т"
+ },
+ "clickedB": "E Huge item 12 E2E Huge · 29.1",
+ "afterSwitch": {
+  "hasA": false,
+  "hasB": false,
+  "loading": true,
+  "selected": [
+   "E Huge item 12 E2E Huge · 29.1"
+  ],
+  "ftReqs": 1,
+  "head": "http://localhost:8081/article-1.html?i=12 Загрузка полного т"
+ },
+ "duringB": {
+  "hasA": false,
+  "hasB": false,
+  "loading": true,
+  "selected": [
+   "E Huge item 12 E2E Huge · 29.1"
+  ],
+  "ftReqs": 2,
+  "head": "http://localhost:8081/article-1.html?i=12 Загрузка полного т"
+ },
+ "afterBoth": {
+  "hasA": true,
+  "hasB": false,
+  "loading": false,
+  "selected": [
+   "E Huge item 12 E2E Huge · 29.1"
+  ],
+  "ftReqs": 2,
+  "head": "http://localhost:8081/article-1.html?i=12 FULLTEXT_MARKER_A "
+ },
+ "settled": {
+  "hasA": true,
+  "hasB": false,
+  "loading": false,
+  "selected": [
+   "E Huge item 12 E2E Huge · 29.1"
+  ],
+  "ftReqs": 2,
+  "head": "http://localhost:8081/article-1.html?i=12 FULLTEXT_MARKER_A "
+ },
+ "appConfigRestored": true,
+ "restoreStatus": 200,
+ "finishedAt": "2026-11-30T15:44:30.968Z"
+}

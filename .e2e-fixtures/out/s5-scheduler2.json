@@ -1,0 +1,575 @@
+{
+ "case": "S5-8/10/12 v2",
+ "startedAt": "2026-11-30T16:07:40.875Z",
+ "s58_import": {
+  "added": 4,
+  "error": null,
+  "ok": true,
+  "skipped": 0,
+  "total": 4
+ },
+ "s58_readAt": "2026-11-30T16:07:40.902Z",
+ "s58": [
+  {
+   "name": "E2E Broken",
+   "cron": "",
+   "refreshMinutes": 15,
+   "nextRunAt": "2026-11-30T17:22:40.8885149",
+   "nextRunInMin": 15
+  },
+  {
+   "name": "E2E Unreachable",
+   "cron": "",
+   "refreshMinutes": 15,
+   "nextRunAt": "2026-11-30T17:22:40.889516",
+   "nextRunInMin": 15
+  },
+  {
+   "name": "E2E XSS",
+   "cron": "",
+   "refreshMinutes": 15,
+   "nextRunAt": "2026-11-30T17:22:40.8905166",
+   "nextRunInMin": 15
+  },
+  {
+   "name": "E2E BadLinks",
+   "cron": "",
+   "refreshMinutes": 15,
+   "nextRunAt": "2026-11-30T17:22:40.8915161",
+   "nextRunInMin": 15
+  },
+  {
+   "name": "E2E Huge",
+   "cron": "",
+   "refreshMinutes": 15,
+   "nextRunAt": "2026-11-30T17:22:40.8915161",
+   "nextRunInMin": 15
+  },
+  {
+   "name": "E2E OK renamed",
+   "cron": "0 */15 * ? * *",
+   "refreshMinutes": 30,
+   "nextRunAt": "2026-11-30T17:15:00",
+   "nextRunInMin": 7.3
+  },
+  {
+   "name": "E2E S5-11b age",
+   "cron": "",
+   "refreshMinutes": 59,
+   "nextRunAt": "2026-11-30T18:06:40.893517",
+   "nextRunInMin": 59
+  },
+  {
+   "name": "E2E S5-11b min",
+   "cron": "",
+   "refreshMinutes": 59,
+   "nextRunAt": "2026-11-30T18:06:40.893517",
+   "nextRunInMin": 59
+  },
+  {
+   "name": "E2E S5-8b cron",
+   "cron": "0 * * * * *",
+   "refreshMinutes": 59,
+   "nextRunAt": "2026-11-30T17:08:00",
+   "nextRunInMin": 0.3
+  },
+  {
+   "name": "E2E S5-8b min",
+   "cron": "",
+   "refreshMinutes": 59,
+   "nextRunAt": "2026-11-30T18:06:40.8955167",
+   "nextRunInMin": 59
+  },
+  {
+   "name": "E2E S5-8b badcron",
+   "cron": "не крон",
+   "refreshMinutes": 59,
+   "nextRunAt": "2026-11-30T18:06:40.8965161",
+   "nextRunInMin": 59
+  },
+  {
+   "name": "E2E S5-8b badcron-nomin",
+   "cron": "0 0 32 * *",
+   "refreshMinutes": null,
+   "nextRunAt": null,
+   "nextRunInMin": null
+  }
+ ],
+ "s510_import": {
+  "added": 1,
+  "error": null,
+  "ok": true,
+  "skipped": 0,
+  "total": 1
+ },
+ "s510_uuid": "d5010152-385a-4ef5-999d-baa94681d78f",
+ "s510_warmup": {
+  "attempt": 6,
+  "added": 0,
+  "busy": false,
+  "error": null,
+  "name": "E2E S5-10b slow",
+  "notModified": false,
+  "ok": true,
+  "rssUuid": "d5010152-385a-4ef5-999d-baa94681d78f",
+  "seen": 2,
+  "skipped": 2
+ },
+ "s510_hitsAfterWarmup": 3,
+ "s510_concurrent": [
+  {
+   "ms": 5013,
+   "status": 200,
+   "added": 0,
+   "busy": false,
+   "error": null,
+   "name": "E2E S5-10b slow",
+   "notModified": false,
+   "ok": true,
+   "rssUuid": "d5010152-385a-4ef5-999d-baa94681d78f",
+   "seen": 2,
+   "skipped": 2
+  },
+  {
+   "ms": 5013,
+   "status": 200,
+   "added": 0,
+   "busy": true,
+   "error": "Feed is busy",
+   "name": "E2E S5-10b slow",
+   "notModified": false,
+   "ok": false,
+   "rssUuid": "d5010152-385a-4ef5-999d-baa94681d78f",
+   "seen": 0,
+   "skipped": 0
+  },
+  {
+   "ms": 5013,
+   "status": 200,
+   "added": 0,
+   "busy": true,
+   "error": "Feed is busy",
+   "name": "E2E S5-10b slow",
+   "notModified": false,
+   "ok": false,
+   "rssUuid": "d5010152-385a-4ef5-999d-baa94681d78f",
+   "seen": 0,
+   "skipped": 0
+  }
+ ],
+ "s510_hitsAfterTrio": 4,
+ "s510_after": {
+  "attempt": 1,
+  "added": 0,
+  "busy": false,
+  "error": null,
+  "name": "E2E S5-10b slow",
+  "notModified": false,
+  "ok": true,
+  "rssUuid": "d5010152-385a-4ef5-999d-baa94681d78f",
+  "seen": 2,
+  "skipped": 2
+ },
+ "s510_hitsFinal": 5,
+ "s510_titles": [
+  "S510B A",
+  "S510B B"
+ ],
+ "s512_item": {
+  "id": 395,
+  "title": "S510B A",
+  "sourceId": "S510B_A",
+  "rssUuid": "d5010152-385a-4ef5-999d-baa94681d78f",
+  "status": "NEW"
+ },
+ "s512_markRead": {
+  "status": 200,
+  "body": {
+   "description": "fixture S510B_A",
+   "feedName": "E2E S5-10b slow",
+   "fetchedAt": "2026-11-30T17:07:45.932627",
+   "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+   "id": 395,
+   "itemPayload": {
+    "title": "S510B A",
+    "link": "http://localhost:8081/article-1.html?i=S510B_A",
+    "pubDate": "2026-11-30T16:07:40",
+    "description": "fixture S510B_A"
+   },
+   "link": "http://localhost:8081/article-1.html?i=S510B_A",
+   "pubDate": "2026-11-30T16:07:40",
+   "rssUuid": "d5010152-385a-4ef5-999d-baa94681d78f",
+   "sourceId": "S510B_A",
+   "sourceIdType": "GUID",
+   "status": "READ",
+   "title": "S510B A",
+   "userId": 41
+  }
+ },
+ "s512_absentAfterMarkRead": true,
+ "s512_refresh1": {
+  "attempt": 1,
+  "added": 0,
+  "busy": false,
+  "error": null,
+  "name": "E2E S5-10b slow",
+  "notModified": false,
+  "ok": true,
+  "rssUuid": "d5010152-385a-4ef5-999d-baa94681d78f",
+  "seen": 2,
+  "skipped": 2
+ },
+ "s512_absentAfterRefresh": true,
+ "s512_forget": {
+  "status": 200,
+  "body": "Read markers forgotten"
+ },
+ "s512_refresh2": {
+  "attempt": 1,
+  "added": 0,
+  "busy": false,
+  "error": null,
+  "name": "E2E S5-10b slow",
+  "notModified": false,
+  "ok": true,
+  "rssUuid": "d5010152-385a-4ef5-999d-baa94681d78f",
+  "seen": 2,
+  "skipped": 2
+ },
+ "s512_backAfterForget": false,
+ "s512_markUnread": {
+  "status": 200,
+  "body": {
+   "description": "fixture S510B_A",
+   "feedName": "E2E S5-10b slow",
+   "fetchedAt": "2026-11-30T17:07:45.932627",
+   "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+   "id": 395,
+   "itemPayload": {
+    "title": "S510B A",
+    "link": "http://localhost:8081/article-1.html?i=S510B_A",
+    "pubDate": "2026-11-30T16:07:40",
+    "description": "fixture S510B_A"
+   },
+   "link": "http://localhost:8081/article-1.html?i=S510B_A",
+   "pubDate": "2026-11-30T16:07:40",
+   "rssUuid": "d5010152-385a-4ef5-999d-baa94681d78f",
+   "sourceId": "S510B_A",
+   "sourceIdType": "GUID",
+   "status": "NEW",
+   "title": "S510B A",
+   "userId": 41
+  }
+ },
+ "s512_backAfterMarkUnread": true,
+ "s512_refresh3": {
+  "attempt": 1,
+  "added": 0,
+  "busy": false,
+  "error": null,
+  "name": "E2E S5-10b slow",
+  "notModified": false,
+  "ok": true,
+  "rssUuid": "d5010152-385a-4ef5-999d-baa94681d78f",
+  "seen": 2,
+  "skipped": 2
+ },
+ "s512_stillThereAfterMarkUnread": true,
+ "cleanup": {
+  "status": 200,
+  "removed": 5
+ },
+ "orphans": [
+  "S511 AGE FRESH",
+  "S57 V1",
+  "S58 A",
+  "S57 V2 NEW",
+  "S510 A",
+  "S510 B",
+  "S58B A",
+  "S58B A",
+  "S510B A",
+  "S510B B",
+  "S58B A"
+ ],
+ "orphanDelete": [
+  {
+   "status": 200,
+   "body": {
+    "description": "fixture S511_AGE_FRESH",
+    "feedName": "E2E S5-11 age",
+    "fetchedAt": "2026-11-30T16:56:22.838184",
+    "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+    "id": 376,
+    "itemPayload": {
+     "title": "S511 AGE FRESH",
+     "link": "http://localhost:8081/article-1.html?i=S511_AGE_FRESH",
+     "pubDate": "2026-11-30T15:54:22",
+     "description": "fixture S511_AGE_FRESH"
+    },
+    "link": "http://localhost:8081/article-1.html?i=S511_AGE_FRESH",
+    "pubDate": "2026-11-30T15:54:22",
+    "rssUuid": "5b34ee8e-6bed-4372-986e-e90db4d81e80",
+    "sourceId": "S511_AGE_FRESH",
+    "sourceIdType": "GUID",
+    "status": "READ",
+    "title": "S511 AGE FRESH",
+    "userId": 41
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "description": "fixture S57_V1",
+    "feedName": "E2E S5-7 auto",
+    "fetchedAt": "2026-11-30T16:59:04.697904",
+    "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+    "id": 381,
+    "itemPayload": {
+     "title": "S57 V1",
+     "link": "http://localhost:8081/article-1.html?i=S57_V1",
+     "pubDate": "2026-11-30T15:59:04",
+     "description": "fixture S57_V1"
+    },
+    "link": "http://localhost:8081/article-1.html?i=S57_V1",
+    "pubDate": "2026-11-30T15:59:04",
+    "rssUuid": "d048c37a-18e5-4cdb-8ef5-69e763fb58f2",
+    "sourceId": "S57_V1",
+    "sourceIdType": "GUID",
+    "status": "READ",
+    "title": "S57 V1",
+    "userId": 41
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "description": "fixture S58_A",
+    "feedName": "E2E S5-8 cron",
+    "fetchedAt": "2026-11-30T17:00:00.006936",
+    "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+    "id": 382,
+    "itemPayload": {
+     "title": "S58 A",
+     "link": "http://localhost:8081/article-1.html?i=S58_A",
+     "pubDate": "2026-11-30T15:59:04",
+     "description": "fixture S58_A"
+    },
+    "link": "http://localhost:8081/article-1.html?i=S58_A",
+    "pubDate": "2026-11-30T15:59:04",
+    "rssUuid": "10e7c300-0630-4551-a753-231178cbacae",
+    "sourceId": "S58_A",
+    "sourceIdType": "GUID",
+    "status": "READ",
+    "title": "S58 A",
+    "userId": 41
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "description": "fixture S57_V2",
+    "feedName": "E2E S5-7 auto",
+    "fetchedAt": "2026-11-30T17:00:04.71224",
+    "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+    "id": 383,
+    "itemPayload": {
+     "title": "S57 V2 NEW",
+     "link": "http://localhost:8081/article-1.html?i=S57_V2",
+     "pubDate": "2026-11-30T15:59:09",
+     "description": "fixture S57_V2"
+    },
+    "link": "http://localhost:8081/article-1.html?i=S57_V2",
+    "pubDate": "2026-11-30T15:59:09",
+    "rssUuid": "d048c37a-18e5-4cdb-8ef5-69e763fb58f2",
+    "sourceId": "S57_V2",
+    "sourceIdType": "GUID",
+    "status": "READ",
+    "title": "S57 V2 NEW",
+    "userId": 41
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "description": "fixture S510_A",
+    "feedName": "E2E S5-10 slow",
+    "fetchedAt": "2026-11-30T17:02:52.353908",
+    "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+    "id": 386,
+    "itemPayload": {
+     "title": "S510 A",
+     "link": "http://localhost:8081/article-1.html?i=S510_A",
+     "pubDate": "2026-11-30T16:02:47",
+     "description": "fixture S510_A"
+    },
+    "link": "http://localhost:8081/article-1.html?i=S510_A",
+    "pubDate": "2026-11-30T16:02:47",
+    "rssUuid": "54bd044c-70b0-4fd2-9a90-308c8d367649",
+    "sourceId": "S510_A",
+    "sourceIdType": "GUID",
+    "status": "READ",
+    "title": "S510 A",
+    "userId": 41
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "description": "fixture S510_B",
+    "feedName": "E2E S5-10 slow",
+    "fetchedAt": "2026-11-30T17:02:52.354908",
+    "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+    "id": 387,
+    "itemPayload": {
+     "title": "S510 B",
+     "link": "http://localhost:8081/article-1.html?i=S510_B",
+     "pubDate": "2026-11-30T16:02:47",
+     "description": "fixture S510_B"
+    },
+    "link": "http://localhost:8081/article-1.html?i=S510_B",
+    "pubDate": "2026-11-30T16:02:47",
+    "rssUuid": "54bd044c-70b0-4fd2-9a90-308c8d367649",
+    "sourceId": "S510_B",
+    "sourceIdType": "GUID",
+    "status": "READ",
+    "title": "S510 B",
+    "userId": 41
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "description": "fixture S58B_A",
+    "feedName": "E2E S5-8b min",
+    "fetchedAt": "2026-11-30T17:07:40.899516",
+    "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+    "id": 393,
+    "itemPayload": {
+     "title": "S58B A",
+     "link": "http://localhost:8081/article-1.html?i=S58B_A",
+     "pubDate": "2026-11-30T16:07:40",
+     "description": "fixture S58B_A"
+    },
+    "link": "http://localhost:8081/article-1.html?i=S58B_A",
+    "pubDate": "2026-11-30T16:07:40",
+    "rssUuid": "3812f551-26c9-41d0-ac0c-63a357ac7490",
+    "sourceId": "S58B_A",
+    "sourceIdType": "GUID",
+    "status": "READ",
+    "title": "S58B A",
+    "userId": 41
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "description": "fixture S58B_A",
+    "feedName": "E2E S5-8b badcron",
+    "fetchedAt": "2026-11-30T17:07:40.899516",
+    "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+    "id": 394,
+    "itemPayload": {
+     "title": "S58B A",
+     "link": "http://localhost:8081/article-1.html?i=S58B_A",
+     "pubDate": "2026-11-30T16:07:40",
+     "description": "fixture S58B_A"
+    },
+    "link": "http://localhost:8081/article-1.html?i=S58B_A",
+    "pubDate": "2026-11-30T16:07:40",
+    "rssUuid": "2da1ccaa-4968-4dc2-95af-d6e61d025a3f",
+    "sourceId": "S58B_A",
+    "sourceIdType": "GUID",
+    "status": "READ",
+    "title": "S58B A",
+    "userId": 41
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "description": "fixture S510B_A",
+    "feedName": "E2E S5-10b slow",
+    "fetchedAt": "2026-11-30T17:07:45.932627",
+    "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+    "id": 395,
+    "itemPayload": {
+     "title": "S510B A",
+     "link": "http://localhost:8081/article-1.html?i=S510B_A",
+     "pubDate": "2026-11-30T16:07:40",
+     "description": "fixture S510B_A"
+    },
+    "link": "http://localhost:8081/article-1.html?i=S510B_A",
+    "pubDate": "2026-11-30T16:07:40",
+    "rssUuid": "d5010152-385a-4ef5-999d-baa94681d78f",
+    "sourceId": "S510B_A",
+    "sourceIdType": "GUID",
+    "status": "READ",
+    "title": "S510B A",
+    "userId": 41
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "description": "fixture S510B_B",
+    "feedName": "E2E S5-10b slow",
+    "fetchedAt": "2026-11-30T17:07:45.933626",
+    "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+    "id": 396,
+    "itemPayload": {
+     "title": "S510B B",
+     "link": "http://localhost:8081/article-1.html?i=S510B_B",
+     "pubDate": "2026-11-30T16:07:40",
+     "description": "fixture S510B_B"
+    },
+    "link": "http://localhost:8081/article-1.html?i=S510B_B",
+    "pubDate": "2026-11-30T16:07:40",
+    "rssUuid": "d5010152-385a-4ef5-999d-baa94681d78f",
+    "sourceId": "S510B_B",
+    "sourceIdType": "GUID",
+    "status": "READ",
+    "title": "S510B B",
+    "userId": 41
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "description": "fixture S58B_A",
+    "feedName": "E2E S5-8b cron",
+    "fetchedAt": "2026-11-30T17:08:00.005941",
+    "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+    "id": 397,
+    "itemPayload": {
+     "title": "S58B A",
+     "link": "http://localhost:8081/article-1.html?i=S58B_A",
+     "pubDate": "2026-11-30T16:07:40",
+     "description": "fixture S58B_A"
+    },
+    "link": "http://localhost:8081/article-1.html?i=S58B_A",
+    "pubDate": "2026-11-30T16:07:40",
+    "rssUuid": "58ae71cf-8bac-48fe-bf59-f053d59e4daa",
+    "sourceId": "S58B_A",
+    "sourceIdType": "GUID",
+    "status": "READ",
+    "title": "S58B A",
+    "userId": 41
+   }
+  }
+ ],
+ "unreadEnd": {
+  "unread": 41
+ },
+ "feedsEnd": [
+  "E2E Broken",
+  "E2E Unreachable",
+  "E2E XSS",
+  "E2E BadLinks",
+  "E2E Huge",
+  "E2E OK renamed",
+  "E2E S5-11b age",
+  "E2E S5-11b min"
+ ],
+ "finishedAt": "2026-11-30T16:08:30.132Z"
+}

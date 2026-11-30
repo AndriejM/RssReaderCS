@@ -1,0 +1,90 @@
+{
+ "n": 3,
+ "probe": {
+  "found": true,
+  "hrefAttr": null,
+  "outer": "<a target=\"_blank\" rel=\"noopener noreferrer\" data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-ev",
+  "hop": 1,
+  "hrefType": "string",
+  "hrefStr": "http://localhost:8081/article-1.html?i=2",
+  "owners": [
+   "Button",
+   "RssLink",
+   "m",
+   "C",
+   "RssContent",
+   "m",
+   "C",
+   "RssListPage",
+   "RenderedRoute",
+   "RenderErrorBoundary"
+  ],
+  "reqs": [
+   "GET /app-config/get 200",
+   "GET /user/find 200",
+   "GET /rss/list/41 200",
+   "GET /rss/unread-count/41 200",
+   "GET /rss/unread-count/41 200",
+   "GET /user-config/41/settings 200",
+   "GET /user-config/find/41 200",
+   "GET /rss/unread-count/41 200",
+   "GET /rss/rss/900002 200",
+   "GET /rss/unread-count/41 200"
+  ]
+ },
+ "errs": [
+  "console.error: Functions are not valid as a React child. This may happen if you return link instead of <link /> from render. Or maybe you meant to call this function rather than return it.\n  <a>{link}</a>",
+  "console.error: Invalid value for prop `href` on <a> tag. Either remove it from the element, or pass a string or number value to keep it in the DOM. For details, see https://react.dev/link/attribute-behavior "
+ ],
+ "probeAfterClick": {
+  "found": true,
+  "hrefAttr": null,
+  "outer": "<a target=\"_blank\" rel=\"noopener noreferrer\" data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-ev",
+  "hop": 1,
+  "hrefType": "function",
+  "hrefStr": "function link() { [native code] }",
+  "owners": [
+   "Button",
+   "RssLink",
+   "m",
+   "C",
+   "RssContent",
+   "m",
+   "C",
+   "RssListPage",
+   "RenderedRoute",
+   "RenderErrorBoundary"
+  ],
+  "reqs": [
+   "GET /app-config/get 200",
+   "GET /user/find 200",
+   "GET /rss/list/41 200",
+   "GET /rss/unread-count/41 200",
+   "GET /rss/unread-count/41 200",
+   "GET /user-config/41/settings 200",
+   "GET /user-config/find/41 200",
+   "GET /rss/unread-count/41 200",
+   "GET /rss/rss/900002 200",
+   "GET /rss/unread-count/41 200",
+   "PUT /rss/rss/900002/set-status-read 200",
+   "GET /rss/list/41 200",
+   "GET /rss/unread-count/41 200",
+   "GET /rss/rss/900002 200",
+   "GET /rss/unread-count/41 200"
+  ]
+ },
+ "errsAfterClick": [
+  "console.error: Functions are not valid as a React child. This may happen if you return link instead of <link /> from render. Or maybe you meant to call this function rather than return it.\n  <a>{link}</a>",
+  "console.error: Invalid value for prop `href` on <a> tag. Either remove it from the element, or pass a string or number value to keep it in the DOM. For details, see https://react.dev/link/attribute-behavior "
+ ],
+ "diag": {
+  "url": "/rss-list",
+  "dom": 99,
+  "heapMB": 32.6,
+  "dialogs": 0,
+  "reqs": 15,
+  "uncaught": 0,
+  "errs": 2
+ },
+ "finishedAt": "2026-11-30T15:05:29.591Z"
+}

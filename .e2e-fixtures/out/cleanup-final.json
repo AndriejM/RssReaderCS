@@ -1,0 +1,202 @@
+{
+ "case": "S14-3 + уборка",
+ "startedAt": "2026-11-30T17:08:11.241Z",
+ "A_before": {
+  "url": "http://localhost:5173/rss-list",
+  "keys": {
+   "rss-reader:selection:41": "{\"feed\":\"__all__\",\"rssId\":247}",
+   "rss-language": "ru",
+   "rss-reader:selection:1": "{\"feed\":\"__all__\",\"rssId\":292}",
+   "rss-reader:settings": "{\"language\":\"ru\",\"layout\":\"three\",\"readTtlDays\":7,\"firstFeedDone\":false,\"sound\":false,\"soundFile\":null,\"soundVolume\":50,\"showMessage\":true,\"fontScales\":{\"feeds\":100,\"headlines\":100,\"content\":100},\"col",
+   "vite-ui-theme": "light"
+  }
+ },
+ "A_click": "no clickable item: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[",
+ "A_afterClick": {
+  "keys": {
+   "rss-reader:selection:41": "{\"feed\":\"__all__\",\"rssId\":247}",
+   "rss-language": "ru",
+   "rss-reader:selection:1": "{\"feed\":\"__all__\",\"rssId\":292}",
+   "rss-reader:settings": "{\"language\":\"ru\",\"layout\":\"three\",\"readTtlDays\":7,\"firstFeedDone\":false,\"sound\":false,\"soundFile\":null,\"soundVolume\":50,\"showMessage\":true,\"fontScales\":{\"feeds\":100,\"headlines\":100,\"content\":100},\"col",
+   "vite-ui-theme": "light"
+  },
+  "text": "http://localhost:8081/article-1.html?i=12 Huge item 12 description"
+ },
+ "B_switch": {
+  "status": 200,
+  "body": {
+   "id": 2,
+   "appConfigPayload": {
+    "defaultUserId": 1,
+    "daysForSetRead": 3,
+    "daysForCleanRssItems": 4,
+    "isSetClickedRssToRead": true
+   }
+  }
+ },
+ "B_config": {
+  "status": 200,
+  "body": {
+   "id": 2,
+   "appConfigPayload": {
+    "defaultUserId": 1,
+    "daysForSetRead": 3,
+    "daysForCleanRssItems": 4,
+    "isSetClickedRssToRead": true
+   }
+  }
+ },
+ "C_deletes": {
+  "41": {
+   "status": 200,
+   "body": "Deleted Successfully"
+  },
+  "52": {
+   "status": 200,
+   "body": "Deleted Successfully"
+  },
+  "53": {
+   "status": 200,
+   "body": "Deleted Successfully"
+  }
+ },
+ "C_users": {
+  "status": 200,
+  "body": [
+   {
+    "id": 1,
+    "userName": "DEFAULT"
+   }
+  ]
+ },
+ "D_s14_3": {
+  "allKeys": [
+   "rss-reader:selection:41",
+   "rss-language",
+   "rss-reader:selection:1",
+   "rss-reader:settings",
+   "vite-ui-theme"
+  ],
+  "deadSelectionKeys": [
+   "rss-reader:selection:41"
+  ],
+  "deadValues": {
+   "rss-reader:selection:41": "{\"feed\":\"__all__\",\"rssId\":247}"
+  },
+  "appText": "https://nnmclub.to/forum/viewtopic.php?t=1901724 Илон Маск, самый богатый человек в мире, заявил, что каждый ребенок в США получит по две акции космической компании SpaceX. Об этом сообщил сам предпри"
+ },
+ "E_cleanup": {
+  "removed": [
+   "rss-reader:selection:41"
+  ],
+  "settingsBefore": "{\"language\":\"ru\",\"layout\":\"three\",\"readTtlDays\":7,\"firstFeedDone\":false,\"sound\":false,\"soundFile\":null,\"soundVolume\":50,\"showMessage\":true,\"fontScales\":{\"feeds\":100,\"headlines\":100,\"content\":100},\"col",
+  "settingsAfter": "{\"language\":\"ru\",\"layout\":\"split\",\"readTtlDays\":7,\"firstFeedDone\":false,\"sound\":false,\"soundFile\":null,\"soundVolume\":50,\"showMessage\":true,\"fontScales\":{\"feeds\":100,\"headlines\":100,\"content\":100},\"col",
+  "sessionRemoved": [],
+  "theme": "dark",
+  "keys": [
+   "rss-language",
+   "rss-reader:selection:1",
+   "rss-reader:settings",
+   "vite-ui-theme"
+  ]
+ },
+ "E_afterReload": {
+  "htmlClass": "dark",
+  "keys": {
+   "rss-language": "ru",
+   "rss-reader:selection:1": "{\"feed\":\"__all__\",\"rssId\":292}",
+   "rss-reader:settings": "{\"language\":\"ru\",\"layout\":\"split\",\"readTtlDays\":7,\"firstFeedDone\":false,\"sound\":false,\"soundFile\":null,\"soundVolume\":50,\"showMessage\":true,\"fontScales\":{\"feeds\":100,\"headlines\":100,\"content\":100},\"col",
+   "vite-ui-theme": "dark"
+  },
+  "appText": "https://nnmclub.to/forum/viewtopic.php?t=1901724 Илон Маск, самый богатый человек в мире, заявил, что каждый ребенок в США получит по две акции космической компании SpaceX. Об этом сообщил сам предпри"
+ },
+ "F_users": {
+  "status": 200,
+  "body": [
+   {
+    "id": 1,
+    "userName": "DEFAULT"
+   }
+  ]
+ },
+ "F_config": {
+  "status": 200,
+  "body": {
+   "id": 2,
+   "appConfigPayload": {
+    "defaultUserId": 1,
+    "daysForSetRead": 3,
+    "daysForCleanRssItems": 4,
+    "isSetClickedRssToRead": true
+   }
+  }
+ },
+ "F_feeds1": [
+  {
+   "cleanMinutes": 2400,
+   "etag": "\"6b0dad00-133f0\"",
+   "fetchFailureCount": 0,
+   "groupUuid": "fcebb29b-4ffd-45c5-a942-e4dab1b11b2a",
+   "icon": "http://nnmclub.to/favicon.ico",
+   "lastCheckedAt": "2026-11-30T18:08:19.4776427",
+   "lastErrorAt": null,
+   "lastErrorCode": null,
+   "lastErrorMessage": null,
+   "lastErrorParams": null,
+   "lastFetchedAt": "2026-11-30T18:08:19.4776427",
+   "lastModified": "Mon, 30 Nov 2026 17:06:08 GMT",
+   "lastOkAt": "2026-11-30T18:08:19.4776427",
+   "name": "NNM-Club",
+   "nextRetryAt": null,
+   "nextRunAt": "2026-11-30T18:23:19.2055067",
+   "refreshCronExpression": "",
+   "refreshMinutes": 15,
+   "url": "http://nnmclub.to/forum/rssp.xml",
+   "uuid": "d2bb6195-c81f-49aa-b9e4-da0fc376028f"
+  },
+  {
+   "cleanMinutes": 2400,
+   "etag": null,
+   "fetchFailureCount": 0,
+   "groupUuid": "fcebb29b-4ffd-45c5-a942-e4dab1b11b2a",
+   "icon": "http://alt.rutor.info/favicon.ico",
+   "lastCheckedAt": "2026-11-30T18:08:19.5216717",
+   "lastErrorAt": null,
+   "lastErrorCode": null,
+   "lastErrorMessage": null,
+   "lastErrorParams": null,
+   "lastFetchedAt": "2026-11-30T18:08:19.5216717",
+   "lastModified": null,
+   "lastOkAt": "2026-11-30T18:08:19.5216717",
+   "name": "Rutor",
+   "nextRetryAt": null,
+   "nextRunAt": "2026-11-30T18:23:19.2065072",
+   "refreshCronExpression": "",
+   "refreshMinutes": 15,
+   "url": "http://alt.rutor.info/rss.php?full=1",
+   "uuid": "2463e11b-181a-4ed4-aaa6-e1ecb68bd3bd"
+  }
+ ],
+ "F_items1": 165,
+ "F_unread1": {
+  "status": 200,
+  "body": {
+   "unread": 165
+  }
+ },
+ "F_deadEndpoints": {
+  "feeds41": {
+   "status": 200,
+   "body": []
+  },
+  "list41": {
+   "status": 200,
+   "body": []
+  },
+  "cfg41": {
+   "status": 200,
+   "body": ""
+  }
+ },
+ "finishedAt": "2026-11-30T17:08:25.340Z"
+}

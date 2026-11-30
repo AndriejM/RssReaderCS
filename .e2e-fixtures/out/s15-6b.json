@@ -1,0 +1,37 @@
+{
+ "status": 500,
+ "uncaught": 1,
+ "errs": [
+  "console.error: api GET /rss/list/41 failed: http 500",
+  "console.error: api GET /rss/list/41 failed: http 500",
+  "console.error: api GET /rss/list/41 failed: http 500",
+  "console.error: Request failed with status code 500\n\nThe above error occurred in the <RssListPage> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary.\n",
+  "console.error: React Router caught the following error during render | Request failed with status code 500",
+  "unhandled: Request failed with status code 500"
+ ],
+ "failed": [
+  "GET /rss/list/41 500",
+  "GET /rss/list/41 500",
+  "GET /rss/list/41 500",
+  "GET /rss/list/41 500",
+  "GET /rss/list/41 500"
+ ],
+ "ui": {
+  "rootChildren": 1,
+  "errorView": true,
+  "errorText": "Что-то пошло не так Request failed with status code 500 Повторить",
+  "feeds": 0,
+  "headlines": 0,
+  "body": "QA-User-R Переключить тему Что-то пошло не так Request failed with status code 500 Повторить"
+ },
+ "diag": {
+  "url": "/rss-list",
+  "dom": 66,
+  "heapMB": 28.7,
+  "dialogs": 0,
+  "reqs": 10,
+  "uncaught": 1,
+  "errs": 8
+ },
+ "finishedAt": "2026-11-30T15:07:31.989Z"
+}

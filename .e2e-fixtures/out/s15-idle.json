@@ -1,0 +1,148 @@
+{
+ "samples": [
+  {
+   "t": 0,
+   "url": "/rss-list",
+   "dom": 307,
+   "heapMB": 30.8,
+   "dialogs": 0,
+   "reqs": 10,
+   "uncaught": 0,
+   "errs": 0
+  },
+  {
+   "t": 30,
+   "url": "/rss-list",
+   "dom": 307,
+   "heapMB": 27.4,
+   "dialogs": 0,
+   "reqs": 10,
+   "uncaught": 0,
+   "errs": 0
+  },
+  {
+   "t": 60,
+   "url": "/rss-list",
+   "dom": 307,
+   "heapMB": 27.4,
+   "dialogs": 0,
+   "reqs": 11,
+   "uncaught": 0,
+   "errs": 0
+  },
+  {
+   "t": 90,
+   "url": "/rss-list",
+   "dom": 307,
+   "heapMB": 27.4,
+   "dialogs": 0,
+   "reqs": 11,
+   "uncaught": 0,
+   "errs": 0
+  },
+  {
+   "t": 120,
+   "url": "/rss-list",
+   "dom": 307,
+   "heapMB": 27.8,
+   "dialogs": 0,
+   "reqs": 12,
+   "uncaught": 0,
+   "errs": 0
+  },
+  {
+   "t": 150,
+   "url": "/rss-list",
+   "dom": 307,
+   "heapMB": 27.5,
+   "dialogs": 0,
+   "reqs": 12,
+   "uncaught": 0,
+   "errs": 0
+  },
+  {
+   "t": 180,
+   "url": "/rss-list",
+   "dom": 307,
+   "heapMB": 27.5,
+   "dialogs": 0,
+   "reqs": 13,
+   "uncaught": 0,
+   "errs": 0
+  },
+  {
+   "t": 210,
+   "url": "/rss-list",
+   "dom": 307,
+   "heapMB": 27.5,
+   "dialogs": 0,
+   "reqs": 13,
+   "uncaught": 0,
+   "errs": 0
+  },
+  {
+   "t": 240,
+   "url": "/rss-list",
+   "dom": 307,
+   "heapMB": 27.7,
+   "dialogs": 0,
+   "reqs": 14,
+   "uncaught": 0,
+   "errs": 0
+  },
+  {
+   "t": 270,
+   "url": "/rss-list",
+   "dom": 307,
+   "heapMB": 27.8,
+   "dialogs": 0,
+   "reqs": 14,
+   "uncaught": 0,
+   "errs": 0
+  },
+  {
+   "t": 300,
+   "url": "/rss-list",
+   "dom": 307,
+   "heapMB": 27.8,
+   "dialogs": 0,
+   "reqs": 15,
+   "uncaught": 0,
+   "errs": 0
+  }
+ ],
+ "summary": {
+  "minutes": 5,
+  "heapMB": {
+   "start": 30.8,
+   "end": 27.8,
+   "delta": -3
+  },
+  "dom": {
+   "start": 307,
+   "end": 307
+  },
+  "requests": 5,
+  "uncaught": 0,
+  "errs": 0,
+  "reqPaths": [
+   "GET /app-config/get",
+   "GET /user/find",
+   "GET /rss/unread-count/41",
+   "GET /user-config/41/settings",
+   "GET /rss/list/41",
+   "GET /user-config/find/41",
+   "GET /rss/rss/236"
+  ]
+ },
+ "diag": {
+  "url": "/rss-list",
+  "dom": 307,
+  "heapMB": 27.8,
+  "dialogs": 0,
+  "reqs": 15,
+  "uncaught": 0,
+  "errs": 0
+ },
+ "finishedAt": "2026-11-30T14:53:16.827Z"
+}

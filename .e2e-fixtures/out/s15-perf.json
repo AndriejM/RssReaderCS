@@ -1,0 +1,161 @@
+{
+ "phases": [
+  "1",
+  "2",
+  "5",
+  "6"
+ ],
+ "s15_1": {
+  "runs": [
+   {
+    "dcl": 127,
+    "load": 128,
+    "fcp": 248,
+    "lcp": null,
+    "firstRow": 309,
+    "allRows": 365,
+    "rows": 40,
+    "dom": 302,
+    "heapMB": 30.8,
+    "transferKB": 12,
+    "resources": 91,
+    "wallMs": 317,
+    "cold": true
+   },
+   {
+    "dcl": 41,
+    "load": 42,
+    "fcp": 136,
+    "lcp": null,
+    "firstRow": 184,
+    "allRows": 215,
+    "rows": 40,
+    "dom": 302,
+    "heapMB": 27.9,
+    "transferKB": 12,
+    "resources": 91,
+    "wallMs": 191,
+    "cold": false
+   },
+   {
+    "dcl": 86,
+    "load": 88,
+    "fcp": 260,
+    "lcp": null,
+    "firstRow": 355,
+    "allRows": 409,
+    "rows": 40,
+    "dom": 302,
+    "heapMB": 45.3,
+    "transferKB": 12,
+    "resources": 91,
+    "wallMs": 370,
+    "cold": false
+   }
+  ]
+ },
+ "s15_2": {
+  "after500": {
+   "dcl": 105,
+   "load": 108,
+   "fcp": 292,
+   "lcp": null,
+   "firstRow": 509,
+   "allRows": 606,
+   "rows": 500,
+   "dom": 2584,
+   "heapMB": 31.3,
+   "transferKB": 12,
+   "resources": 90
+  },
+  "scroll": {
+   "frames": 40,
+   "avgMs": 8.3,
+   "p95Ms": 16,
+   "maxMs": 17.2,
+   "over50ms": 0,
+   "scrollTop": 5600,
+   "scrollHeight": 36000
+  },
+  "afterScroll": {
+   "dcl": 105,
+   "load": 108,
+   "fcp": 292,
+   "lcp": null,
+   "firstRow": 509,
+   "allRows": 606,
+   "rows": 500,
+   "dom": 2584,
+   "heapMB": 31.7,
+   "transferKB": 12,
+   "resources": 110
+  },
+  "selectRowMs": 10167,
+  "selected": {
+   "row": "S S15 perf item 148 S15 Perf · 30.11.202",
+   "main": "Описание недоступно"
+  },
+  "uncaught": 0,
+  "errs": [
+   "console.error: Functions are not valid as a React child. This may happen if you return link instead of <link /> from render. Or maybe you meant to call this function rather than return it.\n  <a>{link}</a>",
+   "console.error: Invalid value for prop `href` on <a> tag. Either remove it from the element, or pass a string or number value to keep it in the DOM. For details, see https://react.dev/link/attribute-behavior "
+  ]
+ },
+ "s15_5": {
+  "before": {
+   "uncaught": 0,
+   "errs": 0
+  },
+  "after": {
+   "uncaught": 0,
+   "errs": 0,
+   "list": []
+  },
+  "failedReqs": [],
+  "console": 10
+ },
+ "s15_6_404": {
+  "uncaught": 0,
+  "errs": 7,
+  "failedReqs": 5,
+  "uniq": [
+   "console.error: api GET /app-config/get failed: http 404",
+   "console.error: Request failed with status code 404\n\nThe abov",
+   "console.error: React Router caught the following error durin"
+  ],
+  "url": "/rss-list",
+  "dom": 16,
+  "heapMB": 47.3,
+  "dialogs": 0,
+  "reqs": 5,
+  "rootChildren": 1,
+  "bodyText": "Что-то пошло не так Request failed with status code 404 Повторить"
+ },
+ "s15_6_500": {
+  "uncaught": 0,
+  "errs": 7,
+  "failedReqs": 5,
+  "uniq": [
+   "console.error: api GET /app-config/get failed: http 500",
+   "console.error: Request failed with status code 500\n\nThe abov",
+   "console.error: React Router caught the following error durin"
+  ],
+  "url": "/rss-list",
+  "dom": 16,
+  "heapMB": 47.2,
+  "dialogs": 0,
+  "reqs": 5,
+  "rootChildren": 1,
+  "bodyText": "Что-то пошло не так Request failed with status code 500 Повторить"
+ },
+ "diag": {
+  "url": "/rss-list",
+  "dom": 16,
+  "heapMB": 47.2,
+  "dialogs": 0,
+  "reqs": 5,
+  "uncaught": 0,
+  "errs": 7
+ },
+ "finishedAt": "2026-11-30T15:00:55.917Z"
+}

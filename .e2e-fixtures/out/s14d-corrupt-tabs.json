@@ -1,0 +1,208 @@
+{
+ "s14_4": {
+  "baseline": {
+   "rootChildren": 1,
+   "options": 41,
+   "layout": "split",
+   "htmlClass": "light",
+   "lang": "ru",
+   "errorText": null,
+   "selection": "{\"feed\":\"63d7ac79-7b9c-46f6-9cb5-e4b04a413489\",\"rssId\":236}",
+   "theme": "light",
+   "loads": 0,
+   "uncaught": 0,
+   "errs": []
+  },
+  "settingsBrokenJson": {
+   "rootChildren": 1,
+   "options": 41,
+   "layout": "split",
+   "htmlClass": "light",
+   "lang": "ru",
+   "errorText": null,
+   "selection": "{\"feed\":\"63d7ac79-7b9c-46f6-9cb5-e4b04a413489\",\"rssId\":236}",
+   "theme": "light",
+   "loads": 0,
+   "uncaught": 0,
+   "errs": []
+  },
+  "selectionBrokenJson": {
+   "rootChildren": 1,
+   "options": 41,
+   "layout": "split",
+   "htmlClass": "light",
+   "lang": "ru",
+   "errorText": null,
+   "selection": "{\"feed\":\"__all__\",\"rssId\":236}",
+   "theme": "light",
+   "loads": 0,
+   "uncaught": 0,
+   "errs": []
+  },
+  "selectionWrongTypes": {
+   "rootChildren": 1,
+   "options": 41,
+   "layout": "split",
+   "htmlClass": "light",
+   "lang": "ru",
+   "errorText": null,
+   "selection": "{\"feed\":\"__all__\",\"rssId\":236}",
+   "theme": "light",
+   "loads": 0,
+   "uncaught": 0,
+   "errs": []
+  },
+  "themeGarbage": {
+   "rootChildren": 1,
+   "options": 41,
+   "layout": "split",
+   "htmlClass": "garbage",
+   "lang": "ru",
+   "errorText": null,
+   "selection": "{\"feed\":\"__all__\",\"rssId\":236}",
+   "theme": "garbage",
+   "loads": 0,
+   "uncaught": 0,
+   "errs": []
+  },
+  "langGarbage": {
+   "rootChildren": 1,
+   "options": 41,
+   "layout": "split",
+   "htmlClass": "garbage",
+   "lang": "ru",
+   "errorText": null,
+   "selection": "{\"feed\":\"__all__\",\"rssId\":236}",
+   "theme": "garbage",
+   "loads": 0,
+   "uncaught": 0,
+   "errs": []
+  },
+  "settingsWrongTypes": {
+   "rootChildren": 1,
+   "options": 41,
+   "layout": "split",
+   "htmlClass": "garbage",
+   "lang": "ru",
+   "errorText": null,
+   "selection": "{\"feed\":\"__all__\",\"rssId\":236}",
+   "theme": "garbage",
+   "loads": 0,
+   "uncaught": 0,
+   "errs": []
+  },
+  "allAtOnce": {
+   "rootChildren": 1,
+   "options": 41,
+   "layout": "split",
+   "htmlClass": "dark",
+   "lang": "ru",
+   "errorText": null,
+   "selection": "{\"feed\":\"__all__\",\"rssId\":236}",
+   "theme": "",
+   "loads": 0,
+   "uncaught": 0,
+   "errs": []
+  },
+  "restored": {
+   "rootChildren": 1,
+   "options": 41,
+   "layout": "split",
+   "htmlClass": "light",
+   "lang": "ru",
+   "errorText": null,
+   "selection": "{\"feed\":\"__all__\",\"rssId\":236}",
+   "theme": "light",
+   "loads": 0,
+   "uncaught": 0,
+   "errs": []
+  }
+ },
+ "s14_5": {
+  "start": {
+   "A": {
+    "rootChildren": 1,
+    "options": 41,
+    "layout": "split",
+    "htmlClass": "light",
+    "lang": "ru",
+    "errorText": null,
+    "selection": "{\"feed\":\"__all__\",\"rssId\":236}",
+    "theme": "light",
+    "loads": 1,
+    "uncaught": 0,
+    "errs": []
+   },
+   "B": {
+    "rootChildren": 1,
+    "options": 41,
+    "layout": "split",
+    "htmlClass": "light",
+    "lang": "ru",
+    "errorText": null,
+    "selection": "{\"feed\":\"__all__\",\"rssId\":236}",
+    "theme": "light",
+    "loads": 1,
+    "uncaught": 0,
+    "errs": []
+   }
+  },
+  "themeSync": {
+   "Aclass": "dark",
+   "Bclass": "light",
+   "Aloads": 1
+  },
+  "settingsSync": {
+   "A": "outlook",
+   "B": "outlook",
+   "Blocs": 1
+  },
+  "corruptBroadcast": {
+   "A": {
+    "rootChildren": 1,
+    "options": 48,
+    "layout": "outlook",
+    "htmlClass": "dark",
+    "lang": "ru",
+    "errorText": null,
+    "selection": "{\"feed\":\"__all__\",\"rssId\":236}",
+    "theme": "dark",
+    "loads": 1,
+    "uncaught": 0,
+    "errs": []
+   },
+   "Blocs": 1
+  },
+  "validBroadcast": {
+   "A": "three",
+   "Aloads": 1
+  },
+  "userSwitch": {
+   "Auser": "DEFAULT",
+   "Buser": "QA-User-R",
+   "Blocs": 1,
+   "Aloads": 2,
+   "back": "QA-User-R"
+  },
+  "idle30s": {
+   "before": {
+    "A": 3,
+    "B": 1
+   },
+   "after": {
+    "A": 3,
+    "B": 1
+   }
+  }
+ },
+ "diag": {
+  "url": "/rss-list",
+  "dom": 345,
+  "heapMB": 29.4,
+  "dialogs": 0,
+  "reqs": 10,
+  "uncaught": 0,
+  "errs": 0
+ },
+ "finishedAt": "2026-11-30T14:38:50.321Z"
+}

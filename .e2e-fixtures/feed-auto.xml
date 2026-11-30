@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>E2E S5-7 auto</title><link>http://localhost:8081/</link><description>fixture S5</description>
+  <item>
+    <title>S57 V1</title>
+    <link>http://localhost:8081/article-1.html?i=S57_V1</link>
+    <guid>S57_V1</guid>
+    <pubDate>Mon, 30 Nov 2026 15:59:09 GMT</pubDate>
+    <description>fixture S57_V1</description>
+  </item>
+  <item>
+    <title>S57 V2 NEW</title>
+    <link>http://localhost:8081/article-1.html?i=S57_V2</link>
+    <guid>S57_V2</guid>
+    <pubDate>Mon, 30 Nov 2026 15:59:09 GMT</pubDate>
+    <description>fixture S57_V2</description>
+  </item>
+</channel></rss>

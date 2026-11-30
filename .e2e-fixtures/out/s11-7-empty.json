@@ -1,0 +1,81 @@
+{
+ "startupRequests": [
+  "GET /app-config/get → 200",
+  "GET /user/find → 200",
+  "GET /rss/unread-count/41 → 200",
+  "GET /user-config/41/settings → 200",
+  "GET /rss/list/41 → 200",
+  "GET /user-config/find/41 → 200",
+  "GET /rss/rss/247 → 200"
+ ],
+ "realConfigBefore": {
+  "id": 2,
+  "appConfigPayload": {
+   "defaultUserId": 41,
+   "daysForSetRead": 3,
+   "daysForCleanRssItems": 4,
+   "isSetClickedRssToRead": true
+  }
+ },
+ "realSetMissingUser": {
+  "id": 2,
+  "appConfigPayload": {
+   "defaultUserId": 999999,
+   "daysForSetRead": 3,
+   "daysForCleanRssItems": 4,
+   "isSetClickedRssToRead": true
+  }
+ },
+ "A_missingUser": {
+  "text": "Переключить тему Что-то пошло не так Cannot read properties of undefined (reading 'groups') Повторить",
+  "requests": [
+   "GET /user/find → 200",
+   "GET /rss/unread-count/999999 → 200",
+   "GET /user-config/999999/settings → 200",
+   "GET /rss/list/999999 → 200",
+   "GET /user-config/find/999999 → 200"
+  ],
+  "errors": [
+   "console.error: Cannot read properties of undefined (reading 'groups')\n\nThe above error occurred in the <RssListPage> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary.\n",
+   "console.error: React Router caught the following error during render | Cannot read properties of undefined (reading 'groups')"
+  ],
+  "dialogs": 0,
+  "crash": 0,
+  "afterHotkeyR": {
+   "toasts": [
+    "Что-то пошло не так\n\nCannot read properties of undefined (reading 'groups')\n\nПовторить"
+   ],
+   "text": "Переключить тему Что-то пошло не так Cannot read properties of undefined (reading 'groups') Повторить"
+  }
+ },
+ "B_emptyDb": {
+  "text": "Профиль Переключить тему Фиды Все фиды 0 ? 0 показано / 0 непрочитано RSS не выбран",
+  "requests": [
+   "GET /app-config/get → 200",
+   "GET /user/find → 200"
+  ],
+  "errors": [],
+  "uncaught": 0,
+  "crash": 0,
+  "afterHotkeyR": {
+   "toasts": [
+    "Пользователь не выбран."
+   ],
+   "requests": []
+  },
+  "settingsPage": {
+   "text": "Профиль Переключить тему Профили Название Действие Конфигурация пользователя — группы: Добавить группу Фиды Экспорт Импорт Забыть прочитанное Настроено фидов: 0. Экспорт сохраняет все группы и настройки фидов в JSON. Конфигурация приложения Изменить конфигурацию приложения Название Значение daysForCleanRssItems 4 daysForSetRead 3 isSetClickedRssToRead Да",
+   "errors": []
+  }
+ },
+ "realConfigAfter": {
+  "id": 2,
+  "appConfigPayload": {
+   "defaultUserId": 41,
+   "daysForSetRead": 3,
+   "daysForCleanRssItems": 4,
+   "isSetClickedRssToRead": true
+  }
+ },
+ "finishedAt": "2026-11-30T17:02:17.112Z"
+}

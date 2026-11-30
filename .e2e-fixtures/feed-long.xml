@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>E2E Long</title><link>http://localhost:8081/</link>
+  <description>long article fixture</description>
+  <item>
+    <title>QA long article</title>
+    <link>http://localhost:8081/article-long.html</link>
+    <guid>qa-long-1</guid>
+    <pubDate>Sun, 29 Nov 2026 12:13:00 GMT</pubDate>
+    <description>very long article for truncation check</description>
+  </item>
+  <item>
+    <title>QA article with inline script</title>
+    <link>http://localhost:8081/article-script.html</link>
+    <guid>qa-script-1</guid>
+    <pubDate>Sun, 29 Nov 2026 12:13:00 GMT</pubDate>
+    <description>page containing inline script and event handler</description>
+  </item>
+</channel></rss>

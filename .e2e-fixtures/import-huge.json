@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "feeds": [
+    { "name": "E2E Huge", "url": "http://localhost:8081/feed-huge.xml", "refreshCronExpression": "", "refreshMinutes": 15 }
+  ]
+}

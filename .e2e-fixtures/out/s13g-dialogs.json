@@ -1,0 +1,57 @@
+{
+ "before": {
+  "dialogs": 0,
+  "focus": "body",
+  "rows": 7
+ },
+ "opened": {
+  "open": true,
+  "attrs": {
+   "role": "dialog",
+   "id": "radix-_r_14_",
+   "data-state": "open",
+   "data-slot": "dialog-content",
+   "class": "bg-background data-[state=open]:an",
+   "tabindex": "-1",
+   "aria-labelledby": "radix-_r_15_",
+   "aria-describedby": "radix-_r_16_",
+   "style": "pointer-events: auto;"
+  },
+  "ariaModal": null,
+  "describedby": "radix-_r_16_",
+  "labelledby": "radix-_r_15_",
+  "anyAriaModal": 0,
+  "ariaHidden": 28,
+  "focus": {
+   "tag": "input",
+   "inDialog": true,
+   "name": "text"
+  },
+  "fields": [
+   {
+    "tag": "input",
+    "type": "text",
+    "aria": null,
+    "labelledby": null,
+    "id": "profile-name-form",
+    "labelFor": true
+   }
+  ]
+ },
+ "tabInside": "10/10",
+ "afterEscape": {
+  "dialogs": 0,
+  "focusTag": "body",
+  "focusName": "QA-User-R Переключить тему",
+  "rows": 7,
+  "nameStillThere": true
+ },
+ "afterCancel": {
+  "clicked": {
+   "clicked": "Отмена"
+  },
+  "dialogs": 0,
+  "focusTag": "body"
+ },
+ "finishedAt": "2026-11-30T15:28:52.799Z"
+}

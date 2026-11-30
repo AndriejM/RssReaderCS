@@ -1,0 +1,610 @@
+{
+ "case": "S5-11 v2",
+ "startedAt": "2026-11-30T16:07:33.643Z",
+ "appConfig": {
+  "defaultUserId": 41,
+  "daysForSetRead": 3,
+  "daysForCleanRssItems": 4,
+  "isSetClickedRssToRead": true
+ },
+ "backendNow": "2026-11-30T15:54:51.7424791",
+ "baselineUnread": {
+  "unread": 42
+ },
+ "import": {
+  "added": 2,
+  "error": null,
+  "ok": true,
+  "skipped": 0,
+  "total": 2
+ },
+ "feeds": {
+  "age": {
+   "uuid": "4b10b0b9-f615-4568-9fea-f5e1649f4f53",
+   "cleanMinutes": null,
+   "nextRunAt": "2026-11-30T18:06:33.690895"
+  },
+  "min": {
+   "uuid": "388739c7-1c69-4fff-998b-69fde165295d",
+   "cleanMinutes": 60,
+   "nextRunAt": "2026-11-30T18:06:33.690895"
+  }
+ },
+ "refresh0": {
+  "age": {
+   "attempt": 1,
+   "added": 0,
+   "busy": false,
+   "error": null,
+   "name": "E2E S5-11b age",
+   "notModified": true,
+   "ok": true,
+   "rssUuid": "4b10b0b9-f615-4568-9fea-f5e1649f4f53",
+   "seen": 0,
+   "skipped": 0
+  },
+  "min": {
+   "attempt": 1,
+   "added": 0,
+   "busy": false,
+   "error": null,
+   "name": "E2E S5-11b min",
+   "notModified": true,
+   "ok": true,
+   "rssUuid": "388739c7-1c69-4fff-998b-69fde165295d",
+   "seen": 0,
+   "skipped": 0
+  }
+ },
+ "t0": "2026-11-30T16:07:41.717Z",
+ "present0": {
+  "S511B AGE 10D": true,
+  "S511B AGE 3.5D": true,
+  "S511B AGE FRESH": true,
+  "S511B MIN 90M": true,
+  "S511B MIN FRESH": true
+ },
+ "unread0": {
+  "unread": 49
+ },
+ "feedState0": {
+  "age": {
+   "cleanMinutes": null,
+   "etag": null,
+   "fetchFailureCount": 0,
+   "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+   "icon": "http://localhost/favicon.ico",
+   "lastCheckedAt": "2026-11-30T17:07:41.7114301",
+   "lastErrorAt": null,
+   "lastErrorCode": null,
+   "lastErrorMessage": null,
+   "lastErrorParams": null,
+   "lastFetchedAt": "2026-11-30T17:07:33.7028974",
+   "lastModified": "Mon, 30 Nov 2026 16:07:33 GMT",
+   "lastOkAt": "2026-11-30T17:07:41.7114301",
+   "name": "E2E S5-11b age",
+   "nextRetryAt": null,
+   "nextRunAt": "2026-11-30T18:06:40.9146423",
+   "refreshCronExpression": "",
+   "refreshMinutes": 59,
+   "url": "http://localhost:8081/feed-clean-age2.xml",
+   "uuid": "4b10b0b9-f615-4568-9fea-f5e1649f4f53"
+  },
+  "min": {
+   "cleanMinutes": 60,
+   "etag": null,
+   "fetchFailureCount": 0,
+   "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+   "icon": "http://localhost/favicon.ico",
+   "lastCheckedAt": "2026-11-30T17:07:41.7164308",
+   "lastErrorAt": null,
+   "lastErrorCode": null,
+   "lastErrorMessage": null,
+   "lastErrorParams": null,
+   "lastFetchedAt": "2026-11-30T17:07:40.9216417",
+   "lastModified": "Mon, 30 Nov 2026 16:07:33 GMT",
+   "lastOkAt": "2026-11-30T17:07:41.7164308",
+   "name": "E2E S5-11b min",
+   "nextRetryAt": null,
+   "nextRunAt": "2026-11-30T18:06:40.9156417",
+   "refreshCronExpression": "",
+   "refreshMinutes": 59,
+   "url": "http://localhost:8081/feed-clean-min2.xml",
+   "uuid": "388739c7-1c69-4fff-998b-69fde165295d"
+  }
+ },
+ "polls": [
+  {
+   "at": "2026-11-30T16:07:56.743Z",
+   "sec": 15,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 51
+  },
+  {
+   "at": "2026-11-30T16:08:11.756Z",
+   "sec": 30,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 52
+  },
+  {
+   "at": "2026-11-30T16:08:26.763Z",
+   "sec": 45,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 52
+  },
+  {
+   "at": "2026-11-30T16:08:41.770Z",
+   "sec": 60,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:08:56.787Z",
+   "sec": 75,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:09:11.810Z",
+   "sec": 90,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:09:26.840Z",
+   "sec": 105,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:09:41.859Z",
+   "sec": 120,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:09:56.872Z",
+   "sec": 135,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:10:11.899Z",
+   "sec": 150,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:10:26.917Z",
+   "sec": 165,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:10:41.927Z",
+   "sec": 180,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:10:56.947Z",
+   "sec": 195,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:11:11.963Z",
+   "sec": 210,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:11:26.972Z",
+   "sec": 225,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:11:41.987Z",
+   "sec": 240,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:11:57.001Z",
+   "sec": 255,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:12:12.019Z",
+   "sec": 270,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:12:27.029Z",
+   "sec": 285,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:12:42.040Z",
+   "sec": 300,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:12:57.056Z",
+   "sec": 315,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:13:12.077Z",
+   "sec": 330,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:13:27.090Z",
+   "sec": 345,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:13:42.106Z",
+   "sec": 360,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:13:57.124Z",
+   "sec": 375,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:14:12.150Z",
+   "sec": 390,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:14:27.169Z",
+   "sec": 405,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:14:42.191Z",
+   "sec": 420,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:14:57.208Z",
+   "sec": 435,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:15:12.223Z",
+   "sec": 450,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:15:27.242Z",
+   "sec": 466,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:15:42.252Z",
+   "sec": 481,
+   "present": {
+    "S511B AGE 10D": true,
+    "S511B AGE 3.5D": true,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": true,
+    "S511B MIN FRESH": true
+   },
+   "unread": 41
+  },
+  {
+   "at": "2026-11-30T16:15:57.270Z",
+   "sec": 496,
+   "present": {
+    "S511B AGE 10D": false,
+    "S511B AGE 3.5D": false,
+    "S511B AGE FRESH": true,
+    "S511B MIN 90M": false,
+    "S511B MIN FRESH": false
+   },
+   "unread": 37
+  }
+ ],
+ "waitSec": 496,
+ "detectedGone": [
+  "S511B AGE 10D",
+  "S511B AGE 3.5D",
+  "S511B MIN 90M",
+  "S511B MIN FRESH"
+ ],
+ "detectedAt": "2026-11-30T16:15:57.270Z",
+ "afterJob": {
+  "AGE_10D_gone": true,
+  "AGE_3_5D_gone": true,
+  "AGE_FRESH_present": true,
+  "MIN_90M_gone": true,
+  "MIN_FRESH_present": false
+ },
+ "reRefresh": {
+  "age": {
+   "attempt": 1,
+   "added": 0,
+   "busy": false,
+   "error": null,
+   "name": "E2E S5-11b age",
+   "notModified": true,
+   "ok": true,
+   "rssUuid": "4b10b0b9-f615-4568-9fea-f5e1649f4f53",
+   "seen": 0,
+   "skipped": 0
+  },
+  "min": {
+   "attempt": 1,
+   "added": 0,
+   "busy": false,
+   "error": null,
+   "name": "E2E S5-11b min",
+   "notModified": true,
+   "ok": true,
+   "rssUuid": "388739c7-1c69-4fff-998b-69fde165295d",
+   "seen": 0,
+   "skipped": 0
+  }
+ },
+ "afterReRefresh": {
+  "AGE_10D_back": false,
+  "AGE_3_5D_back": false,
+  "MIN_90M_back": false
+ },
+ "feedStateAfter": {
+  "age": {
+   "cleanMinutes": null,
+   "etag": null,
+   "fetchFailureCount": 0,
+   "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+   "icon": "http://localhost/favicon.ico",
+   "lastCheckedAt": "2026-11-30T17:15:57.2843491",
+   "lastErrorAt": null,
+   "lastErrorCode": null,
+   "lastErrorMessage": null,
+   "lastErrorParams": null,
+   "lastFetchedAt": "2026-11-30T17:07:33.7028974",
+   "lastModified": "Mon, 30 Nov 2026 16:07:33 GMT",
+   "lastOkAt": "2026-11-30T17:15:57.2843491",
+   "name": "E2E S5-11b age",
+   "nextRetryAt": null,
+   "nextRunAt": "2026-11-30T18:14:25.7467929",
+   "refreshCronExpression": "",
+   "refreshMinutes": 59,
+   "url": "http://localhost:8081/feed-clean-age2.xml",
+   "uuid": "4b10b0b9-f615-4568-9fea-f5e1649f4f53"
+  },
+  "min": {
+   "cleanMinutes": 60,
+   "etag": null,
+   "fetchFailureCount": 0,
+   "groupUuid": "11920541-8af7-45e1-a233-75aacb22bdcb",
+   "icon": "http://localhost/favicon.ico",
+   "lastCheckedAt": "2026-11-30T17:15:57.297848",
+   "lastErrorAt": null,
+   "lastErrorCode": null,
+   "lastErrorMessage": null,
+   "lastErrorParams": null,
+   "lastFetchedAt": "2026-11-30T17:07:40.9216417",
+   "lastModified": "Mon, 30 Nov 2026 16:07:33 GMT",
+   "lastOkAt": "2026-11-30T17:15:57.297848",
+   "name": "E2E S5-11b min",
+   "nextRetryAt": null,
+   "nextRunAt": "2026-11-30T18:14:25.7467929",
+   "refreshCronExpression": "",
+   "refreshMinutes": 59,
+   "url": "http://localhost:8081/feed-clean-min2.xml",
+   "uuid": "388739c7-1c69-4fff-998b-69fde165295d"
+  }
+ },
+ "unreadAfter": {
+  "unread": 37
+ },
+ "finishedAt": "2026-11-30T16:15:57.310Z"
+}

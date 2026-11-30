@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "feeds": [
+    { "name": "E2E Broken", "url": "http://localhost:8081/feed-broken.xml", "refreshCronExpression": "", "refreshMinutes": 15 },
+    { "name": "E2E Unreachable", "url": "http://localhost:9/feed.xml", "refreshCronExpression": "", "refreshMinutes": 15 },
+    { "name": "E2E XSS", "url": "http://localhost:8081/feed-xss.xml", "refreshCronExpression": "", "refreshMinutes": 15 },
+    { "name": "E2E BadLinks", "url": "http://localhost:8081/feed-badlinks.xml", "refreshCronExpression": "", "refreshMinutes": 15 },
+    { "name": "E2E Long", "url": "http://localhost:8081/feed-long.xml", "refreshCronExpression": "", "refreshMinutes": 15 },
+    { "name": "E2E OK", "url": "http://localhost:8081/feed-ok.xml", "refreshCronExpression": "0 */15 * ? * *", "refreshMinutes": 15 }
+  ]
+}

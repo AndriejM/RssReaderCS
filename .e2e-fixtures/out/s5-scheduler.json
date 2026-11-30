@@ -1,0 +1,326 @@
+{
+ "case": "S5-7/8/9/10/12",
+ "startedAt": "2026-11-30T15:59:04.646Z",
+ "s58_import": {
+  "added": 1,
+  "error": null,
+  "ok": true,
+  "skipped": 2,
+  "total": 3
+ },
+ "s58_readAt": "2026-11-30T15:59:04.673Z",
+ "s58": [
+  {
+   "name": "E2E S5-8 cron",
+   "cron": "0 * * * * *",
+   "refreshMinutes": 59,
+   "nextRunAt": "2026-11-30T17:00:00",
+   "nextRunInMin": 0.9
+  }
+ ],
+ "s58_quartz": null,
+ "s57_import": {
+  "added": 1,
+  "error": null,
+  "ok": true,
+  "skipped": 0,
+  "total": 1
+ },
+ "s57_t0": "2026-11-30T15:59:04.696Z",
+ "s57_feed0": {
+  "uuid": "d048c37a-18e5-4cdb-8ef5-69e763fb58f2",
+  "nextRunAt": null,
+  "nextRunInMin": null,
+  "lastCheckedAt": null,
+  "lastOkAt": null
+ },
+ "s57_fixtureChangedAt": "2026-11-30T15:59:09.699Z",
+ "s57_manualRefreshesDuringWait": 0,
+ "s57_watch": [
+  {
+   "sec": 15,
+   "lastCheckedAt": "2026-11-30T16:59:04.7039043",
+   "lastOkAt": "2026-11-30T16:59:04.7039043",
+   "fetchFailures": 0,
+   "hasV1": true,
+   "hasV2": false
+  },
+  {
+   "sec": 30,
+   "lastCheckedAt": "2026-11-30T16:59:04.7039043",
+   "lastOkAt": "2026-11-30T16:59:04.7039043",
+   "fetchFailures": 0,
+   "hasV1": true,
+   "hasV2": false
+  },
+  {
+   "sec": 45,
+   "lastCheckedAt": "2026-11-30T16:59:04.7039043",
+   "lastOkAt": "2026-11-30T16:59:04.7039043",
+   "fetchFailures": 0,
+   "hasV1": true,
+   "hasV2": false
+  },
+  {
+   "sec": 60,
+   "lastCheckedAt": "2026-11-30T17:00:04.7132389",
+   "lastOkAt": "2026-11-30T17:00:04.7132389",
+   "fetchFailures": 0,
+   "hasV1": true,
+   "hasV2": true
+  }
+ ],
+ "s57_autoAppeared": true,
+ "s57_uiNoReload": {
+  "rows": 44,
+  "hasV2": true,
+  "hasV1": true
+ },
+ "s57_uiAfterReload": {
+  "rows": 44,
+  "hasV2": true,
+  "hasV1": true
+ },
+ "s57b_users": [
+  {
+   "id": 1,
+   "userName": "DEFAULT"
+  },
+  {
+   "id": 41,
+   "userName": "QA-User-R"
+  },
+  {
+   "id": 52,
+   "userName": null
+  },
+  {
+   "id": 53,
+   "userName": null
+  }
+ ],
+ "s57b_import": {
+  "added": 1,
+  "error": null,
+  "ok": true,
+  "skipped": 0,
+  "total": 1
+ },
+ "s57b_feed0": {
+  "uuid": "8b5623ec-bb10-4515-ad95-508e47205507",
+  "nextRunAt": null,
+  "lastCheckedAt": null,
+  "lastOkAt": null
+ },
+ "s57b_titles0": [],
+ "s57b_feed1": {
+  "nextRunAt": null,
+  "lastCheckedAt": null,
+  "lastOkAt": null
+ },
+ "s57b_titles1": [],
+ "s59_before": {
+  "currentUser": 41,
+  "u41": {
+   "lastCheckedAt": "2026-11-30T17:01:03.0728485",
+   "lastOkAt": "2026-11-30T17:01:03.0728485",
+   "nextRunAt": "2026-11-30T17:02:03.0718474"
+  },
+  "u52": {
+   "lastCheckedAt": null,
+   "lastOkAt": null,
+   "nextRunAt": null
+  }
+ },
+ "s59_switch": {
+  "status": 200,
+  "body": {
+   "id": 2,
+   "appConfigPayload": {
+    "defaultUserId": 52,
+    "daysForSetRead": 3,
+    "daysForCleanRssItems": 4,
+    "isSetClickedRssToRead": true
+   }
+  }
+ },
+ "s59_u52_armed": {
+  "nextRunAt": "2026-11-30T17:02:27.2913822",
+  "nextRunInMin": 1,
+  "lastCheckedAt": null
+ },
+ "s59_after": {
+  "u41": {
+   "lastCheckedAt": "2026-11-30T17:01:03.0728485",
+   "lastOkAt": "2026-11-30T17:01:03.0728485"
+  },
+  "u52": {
+   "lastCheckedAt": "2026-11-30T17:02:27.3086321",
+   "lastOkAt": "2026-11-30T17:02:27.3086321"
+  },
+  "u52_titles": [
+   "S57 V1",
+   "S57 V2 NEW"
+  ]
+ },
+ "s59_u41_frozen": true,
+ "s59_u52_running": true,
+ "s59_restore": {
+  "status": 200,
+  "body": {
+   "id": 2,
+   "appConfigPayload": {
+    "defaultUserId": 41,
+    "daysForSetRead": 3,
+    "daysForCleanRssItems": 4,
+    "isSetClickedRssToRead": true
+   }
+  }
+ },
+ "s59_restored": 41,
+ "s510_import": {
+  "added": 1,
+  "error": null,
+  "ok": true,
+  "skipped": 0,
+  "total": 1
+ },
+ "s510_uuid": "54bd044c-70b0-4fd2-9a90-308c8d367649",
+ "s510_concurrent": [
+  {
+   "ms": 2,
+   "status": 200,
+   "body": {
+    "added": 0,
+    "busy": true,
+    "error": "Feed is busy",
+    "name": "E2E S5-10 slow",
+    "notModified": false,
+    "ok": false,
+    "rssUuid": "54bd044c-70b0-4fd2-9a90-308c8d367649",
+    "seen": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "ms": 2,
+   "status": 200,
+   "body": {
+    "added": 0,
+    "busy": true,
+    "error": "Feed is busy",
+    "name": "E2E S5-10 slow",
+    "notModified": false,
+    "ok": false,
+    "rssUuid": "54bd044c-70b0-4fd2-9a90-308c8d367649",
+    "seen": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "ms": 2,
+   "status": 200,
+   "body": {
+    "added": 0,
+    "busy": true,
+    "error": "Feed is busy",
+    "name": "E2E S5-10 slow",
+    "notModified": false,
+    "ok": false,
+    "rssUuid": "54bd044c-70b0-4fd2-9a90-308c8d367649",
+    "seen": 0,
+    "skipped": 0
+   }
+  }
+ ],
+ "s510_after": {
+  "added": 0,
+  "busy": true,
+  "error": "Feed is busy",
+  "name": "E2E S5-10 slow",
+  "notModified": false,
+  "ok": false,
+  "rssUuid": "54bd044c-70b0-4fd2-9a90-308c8d367649",
+  "seen": 0,
+  "skipped": 0
+ },
+ "s510_titles": [],
+ "s512_item": {
+  "id": 383,
+  "title": "S57 V2 NEW",
+  "sourceId": "S57_V2",
+  "rssUuid": "d048c37a-18e5-4cdb-8ef5-69e763fb58f2",
+  "status": "NEW"
+ },
+ "s512_markRead": {
+  "status": 404,
+  "body": {
+   "timestamp": "2026-11-30T16:02:48.853Z",
+   "status": 404,
+   "error": "Not Found",
+   "trace": "org.springframework.web.servlet.resource.NoResourceFoundException: No static resource rss/383/mark-read for request '/rss/383/mark-read'.\r\n\tat org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:527)\r\n\tat org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:50)\r\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)\r\n\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)\r\n\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001)\r\n\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:913)\r\n\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)\r\n\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872)\r\n\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)\r\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)\r\n\tat org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)\r\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\r\n\tat org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:131)\r\n\tat org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$2(FilterChainProxy.java:235)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:378)\r\n\tat org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)\r\n\tat org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:101)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:181)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110)\r\n\tat org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)\r\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:91)\r\n\tat org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:76)\r\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)\r\n\tat org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)\r\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)\r\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237)\r\n\tat org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195)\r\n\tat org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:136)\r\n\tat org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)\r\n\tat org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:136)\r\n\tat org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)\r\n\tat org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317)\r\n\tat org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355)\r\n\tat org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272)\r\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\r\n\tat org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)\r\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\r\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\r\n\tat org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)\r\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\r\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\r\n\tat org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)\r\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\r\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\r\n\tat org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)\r\n\tat org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)\r\n\tat org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)\r\n\tat org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)\r\n\tat org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)\r\n\tat org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)\r\n\tat org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)\r\n\tat org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)\r\n\tat org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)\r\n\tat org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)\r\n\tat org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)\r\n\tat org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)\r\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)\r\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)\r\n\tat org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)\r\n\tat java.base/java.lang.Thread.run(Thread.java:1474)\r\n",
+   "message": "No static resource rss/383/mark-read.",
+   "path": "/rss/383/mark-read"
+  }
+ },
+ "s512_afterMarkRead": true,
+ "s512_refresh1": {
+  "added": 0,
+  "busy": false,
+  "error": null,
+  "name": "E2E S5-7 auto",
+  "notModified": true,
+  "ok": true,
+  "rssUuid": "d048c37a-18e5-4cdb-8ef5-69e763fb58f2",
+  "seen": 0,
+  "skipped": 0
+ },
+ "s512_stillAbsentAfterRefresh": false,
+ "s512_forget": {
+  "status": 200,
+  "body": "Read markers forgotten"
+ },
+ "s512_refresh2": {
+  "added": 0,
+  "busy": false,
+  "error": null,
+  "name": "E2E S5-7 auto",
+  "notModified": true,
+  "ok": true,
+  "rssUuid": "d048c37a-18e5-4cdb-8ef5-69e763fb58f2",
+  "seen": 0,
+  "skipped": 0
+ },
+ "s512_backAfterForget": true,
+ "s512_markUnread": {
+  "status": 404,
+  "body": {
+   "timestamp": "2026-11-30T16:02:48.873Z",
+   "status": 404,
+   "error": "Not Found",
+   "trace": "org.springframework.web.servlet.resource.NoResourceFoundException: No static resource rss/383/mark-unread for request '/rss/383/mark-unread'.\r\n\tat org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:527)\r\n\tat org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:50)\r\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)\r\n\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)\r\n\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001)\r\n\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:913)\r\n\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)\r\n\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872)\r\n\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)\r\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)\r\n\tat org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)\r\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\r\n\tat org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:131)\r\n\tat org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$2(FilterChainProxy.java:235)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:378)\r\n\tat org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)\r\n\tat org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:101)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:181)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110)\r\n\tat org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)\r\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:91)\r\n\tat org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:76)\r\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)\r\n\tat org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)\r\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)\r\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\r\n\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)\r\n\tat org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237)\r\n\tat org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195)\r\n\tat org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:136)\r\n\tat org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)\r\n\tat org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:136)\r\n\tat org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)\r\n\tat org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317)\r\n\tat org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355)\r\n\tat org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272)\r\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\r\n\tat org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)\r\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\r\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\r\n\tat org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)\r\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\r\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\r\n\tat org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)\r\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\r\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\r\n\tat org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)\r\n\tat org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)\r\n\tat org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)\r\n\tat org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)\r\n\tat org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)\r\n\tat org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)\r\n\tat org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)\r\n\tat org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)\r\n\tat org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)\r\n\tat org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)\r\n\tat org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)\r\n\tat org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)\r\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)\r\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)\r\n\tat org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)\r\n\tat java.base/java.lang.Thread.run(Thread.java:1474)\r\n",
+   "message": "No static resource rss/383/mark-unread.",
+   "path": "/rss/383/mark-unread"
+  }
+ },
+ "s512_backAfterMarkUnread": true,
+ "cleanup41": {
+  "status": 200,
+  "removed": 3
+ },
+ "cleanup52": {
+  "status": 200,
+  "removed": 1
+ },
+ "cleanupCurrent": 41,
+ "feeds41": [
+  "E2E Broken",
+  "E2E Unreachable",
+  "E2E XSS",
+  "E2E BadLinks",
+  "E2E Huge",
+  "E2E OK renamed"
+ ],
+ "feeds52": [],
+ "finishedAt": "2026-11-30T16:02:49.011Z"
+}

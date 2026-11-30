@@ -1,0 +1,95 @@
+{
+ "case": "S16 домер",
+ "startedAt": "2026-11-30T16:53:02.704Z",
+ "extId": "fhnfmlgegelndeffpkocindmblphfpfk",
+ "users_live": {
+  "options": [
+   ":—",
+   "1:DEFAULT",
+   "41:QA-User"
+  ],
+  "selected": "41"
+ },
+ "users_dead": {
+  "options": [
+   ":—"
+  ],
+  "selected": "",
+  "status": "Users failed: Failed to fetch",
+  "storedUserIdBeforeSave": 41,
+  "afterSave": {
+   "status": "Saved.",
+   "storedUserId": null
+  }
+ },
+ "invalidUrl": {
+  "inputValueAfterTyping": "not a url",
+  "inputCheckValidity": {
+   "valid": false,
+   "badInput": false,
+   "typeMismatch": true
+  },
+  "afterSave": {
+   "status": "Saved.",
+   "stored": "http://localhost:8080",
+   "inputValue": "not a url"
+  }
+ },
+ "check_noUser": {
+  "status": "Checked.",
+  "lastError": "—",
+  "lastUnread": "0",
+  "badge": "",
+  "storedUserId": null
+ },
+ "sound": {
+  "before": {
+   "hasDocument": true,
+   "contexts": [
+    "BACKGROUND",
+    "TAB",
+    "OFFSCREEN_DOCUMENT"
+   ]
+  },
+  "closedManually": {
+   "hasDocument": false,
+   "contexts": [
+    "BACKGROUND",
+    "TAB"
+   ]
+  },
+  "grow": {
+   "after": {
+    "hasDocument": true,
+    "contexts": [
+     "BACKGROUND",
+     "TAB",
+     "OFFSCREEN_DOCUMENT"
+    ]
+   },
+   "notifs": [
+    "rss-chrome:unread:1796057593747:2"
+   ],
+   "swEvents": []
+  }
+ },
+ "backendDown": {
+  "swEvents": [],
+  "badge": "?",
+  "lastError": "Failed to fetch"
+ },
+ "restore": {
+  "backendUrl": "http://localhost:8080",
+  "frontendUrl": "http://localhost:5173",
+  "userId": null,
+  "pollMinutes": 1,
+  "soundEnabled": true,
+  "soundFile": "media/beep.mp3",
+  "soundVolume": 60,
+  "notificationsEnabled": true,
+  "lastUnread": 0,
+  "lastCheckedAt": null,
+  "lastError": null
+ },
+ "finishedAt": "2026-11-30T16:53:19.208Z"
+}

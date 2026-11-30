@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- cachebust 1796055629557 -->
+<rss version="2.0"><channel>
+  <title>E2E S5-11c tz</title><link>http://localhost:8081/</link><description>fixture S5-11 verify</description>
+  <item>
+    <title>S511C NOW</title>
+    <link>http://localhost:8081/article-1.html?i=S511C_NOW</link>
+    <guid>S511C_NOW</guid>
+    <pubDate>Mon, 30 Nov 2026 16:20:29 GMT</pubDate>
+    <description>fixture S511C_NOW</description>
+  </item>
+  <item>
+    <title>S511C 60M</title>
+    <link>http://localhost:8081/article-1.html?i=S511C_60M</link>
+    <guid>S511C_60M</guid>
+    <pubDate>Mon, 30 Nov 2026 15:20:29 GMT</pubDate>
+    <description>fixture S511C_60M</description>
+  </item>
+</channel></rss>

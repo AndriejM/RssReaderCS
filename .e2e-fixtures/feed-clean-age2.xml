@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- cachebust 1796055629557 -->
+<rss version="2.0"><channel>
+  <title>E2E S5-11b age</title><link>http://localhost:8081/</link><description>fixture S5-11 verify</description>
+  <item>
+    <title>S511B AGE 10D</title>
+    <link>http://localhost:8081/article-1.html?i=S511B_AGE_10D</link>
+    <guid>S511B_AGE_10D</guid>
+    <pubDate>Fri, 20 Nov 2026 16:20:36 GMT</pubDate>
+    <description>fixture S511B_AGE_10D</description>
+  </item>
+  <item>
+    <title>S511B AGE 3.5D</title>
+    <link>http://localhost:8081/article-1.html?i=S511B_AGE_3_5D</link>
+    <guid>S511B_AGE_3_5D</guid>
+    <pubDate>Fri, 27 Nov 2026 04:20:36 GMT</pubDate>
+    <description>fixture S511B_AGE_3_5D</description>
+  </item>
+  <item>
+    <title>S511B AGE FRESH</title>
+    <link>http://localhost:8081/article-1.html?i=S511B_AGE_FRESH</link>
+    <guid>S511B_AGE_FRESH</guid>
+    <pubDate>Mon, 30 Nov 2026 16:17:36 GMT</pubDate>
+    <description>fixture S511B_AGE_FRESH</description>
+  </item>
+</channel></rss>

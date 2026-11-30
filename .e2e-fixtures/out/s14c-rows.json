@@ -1,0 +1,92 @@
+{
+ "feed": {
+  "idx": 5,
+  "layout": "three",
+  "feedsW": 219,
+  "headsW": 419,
+  "feedsFont": "16px",
+  "headsFont": "16px",
+  "mainFont": "16px",
+  "rowMinH": "72px",
+  "headOptions": 35,
+  "selectedHead": "E Huge item 01 E2E Huge · 29.11.2026, 12",
+  "selectionKey": "{\"feed\":\"63d7ac79-7b9c-46f6-9cb5-e4b04a413489\",\"rssId\":236}",
+  "contentMinH": "auto"
+ },
+ "afterSelect": {
+  "layout": "three",
+  "feedsW": 219,
+  "headsW": 419,
+  "feedsFont": "16px",
+  "headsFont": "16px",
+  "mainFont": "16px",
+  "rowMinH": "72px",
+  "headOptions": 34,
+  "selectedHead": "E Huge item 01 E2E Huge · 29.11.2026, 12",
+  "selectionKey": "{\"feed\":\"63d7ac79-7b9c-46f6-9cb5-e4b04a413489\",\"rssId\":236}",
+  "contentMinH": "auto"
+ },
+ "put": 200,
+ "s14_1": {
+  "afterReload": {
+   "layout": "three",
+   "feedsW": 249,
+   "headsW": 399,
+   "feedsFont": "20px",
+   "headsFont": "24px",
+   "mainFont": "28px",
+   "rowMinH": "111px",
+   "headOptions": 34,
+   "selectedHead": "E Huge item 01 E2E Huge · 29.11.2026, 12",
+   "selectionKey": "{\"feed\":\"63d7ac79-7b9c-46f6-9cb5-e4b04a413489\",\"rssId\":236}",
+   "contentMinH": "auto"
+  },
+  "server": {
+   "language": "ru",
+   "layout": "three",
+   "readTtlDays": 7,
+   "firstFeedDone": false,
+   "sound": false,
+   "soundFile": null,
+   "soundVolume": 50,
+   "showMessage": true,
+   "fontScales": {
+    "feeds": 125,
+    "headlines": 150,
+    "content": 175
+   },
+   "columnWidths": {
+    "feeds": 250,
+    "headlines": 400
+   },
+   "rowHeights": {
+    "headlines": 111,
+    "content": 333
+   }
+  },
+  "newTab": {
+   "layout": "three",
+   "feedsW": 249,
+   "headsW": 399,
+   "feedsFont": "20px",
+   "headsFont": "24px",
+   "mainFont": "28px",
+   "rowMinH": "111px",
+   "headOptions": 34,
+   "selectedHead": "E Huge item 01 E2E Huge · 29.11.2026, 12",
+   "selectionKey": "{\"feed\":\"63d7ac79-7b9c-46f6-9cb5-e4b04a413489\",\"rssId\":236}",
+   "contentMinH": "auto"
+  }
+ },
+ "restore": 200,
+ "diag": {
+  "url": "/rss-list",
+  "dom": 309,
+  "heapMB": 28.9,
+  "dialogs": 0,
+  "reqs": 10,
+  "uncaught": 0,
+  "errs": 0
+ },
+ "finishedAt": "2026-11-30T14:37:37.235Z"
+}
