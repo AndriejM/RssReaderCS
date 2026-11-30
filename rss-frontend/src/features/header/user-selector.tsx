@@ -24,7 +24,9 @@ export function UserSelector() {
   }
 
   return (
-      <Select defaultValue={appConfig.appConfigPayload.defaultUserId.toString()} onValueChange={changeUser}>
+      // The payload is optional at runtime: a partial or reshaped /app-config/get response
+      // must not blank the header (the suspense read only guarantees the request settled).
+      <Select defaultValue={String(appConfig?.appConfigPayload?.defaultUserId ?? "")} onValueChange={changeUser}>
         <SelectTrigger className="w-[180px]">
           <SelectValue placeholder={t("nav.profile")}/>
         </SelectTrigger>

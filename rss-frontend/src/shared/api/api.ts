@@ -1,4 +1,4 @@
-import axios, {type AxiosError, type AxiosResponse} from 'axios';
+import axios, {type AxiosResponse} from 'axios';
 import type {
   AppConfig,
   FeedExport,
@@ -14,13 +14,57 @@ import type {
   UserSettingsPayload,
 } from "@/shared/model/types.ts";
 
+// A request without a timeout never settles while the backend is stuck, so its XHR,
+// its response body and the error leo-query records for it stay reachable forever.
+const REQUEST_TIMEOUT_MS = 20_000;
+
 // Create an instance of axios with some default configuration
 const apiClient = axios.create({
   baseURL: 'http://localhost:8080',
   headers: {
     'Content-Type': 'application/json',
   },
+  timeout: REQUEST_TIMEOUT_MS,
 });
+
+/**
+ * API failure that carries only the status, the message and a short label.
+ *
+ * Never let the raw AxiosError escape: it keeps the request config, the
+ * XMLHttpRequest and the parsed response body alive, and leo-query appends every
+ * failure it ever saw to `query.errors` without a limit. Repeated failures of a big
+ * request (`/rss/list` returns thousands of items) therefore grew the heap until the
+ * tab and the machine ran out of memory.
+ */
+export class ApiError extends Error {
+  readonly status: number | null;
+  readonly kind: 'http' | 'timeout' | 'network' | 'unknown';
+  readonly url: string;
+
+  constructor(message: string, kind: ApiError['kind'], status: number | null, url: string) {
+    super(message);
+    this.name = 'ApiError';
+    this.kind = kind;
+    this.status = status;
+    this.url = url;
+  }
+}
+
+const toApiError = (error: unknown, method: string, url: string): ApiError => {
+  if (axios.isAxiosError(error)) {
+    const status = error.response?.status ?? null;
+    const kind = status !== null ? 'http' as const
+      : error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT' ? 'timeout' as const
+      : 'network' as const;
+    // Only the summary: dumping the error object serialises the whole response into
+    // the console, which DevTools and remote debugging keep as separate entries.
+    console.error(`api ${method} ${url} failed: ${kind}${status !== null ? ` ${status}` : ''}`);
+    return new ApiError(error.message, kind, status, url);
+  }
+  const message = error instanceof Error ? error.message : String(error);
+  console.error(`api ${method} ${url} failed: ${message}`);
+  return new ApiError(message, 'unknown', null, url);
+};
 
 // Define a generic API function
 type UserIdGetter = () => { userId: number | null };
@@ -35,11 +79,7 @@ export const apiRequest = async <T = unknown, P = unknown>(url: string, method: 
     //console.log("response:" + JSON.stringify(response));
     return await response.data;
   } catch (error: unknown) {
-    //console.log("error1:" + JSON.stringify(err));
-    const message = (error as AxiosError<{ message: string }>).response?.data?.message;
-    console.log(`Error while posting ${url}. ${message ?? ''}`, 'error');
-//    notification(`Error while posting ${url}. ${message ?? ''}`, 'error');
-    throw error;
+    throw toApiError(error, method, url);
   }
 };
 

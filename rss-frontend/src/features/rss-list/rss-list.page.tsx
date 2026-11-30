@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from "react";
+import {ErrorBoundary} from "react-error-boundary";
 import {toast} from "sonner";
 import {useRssListAllStore, useRssListAllStoreAsync} from "@/shared/storage/rss-list-all-store.ts";
 import {useRssContentStore} from "@/shared/storage/rss-content-store.ts";
@@ -115,6 +116,7 @@ function RssListPage() {
     const [fullTextError, setFullTextError] = useState<string | null>(null);
     const [shortcutsOpen, setShortcutsOpen] = useState(false);
     const searchRef = useRef<HTMLInputElement>(null);
+    const refreshingAllRef = useRef(false);
     const lastDeleted = useRef<number | null>(null);
 
     const userId = appConfig?.appConfigPayload?.defaultUserId ?? null;
@@ -385,6 +387,13 @@ function RssListPage() {
     }, []);
 
     const refreshAll = useCallback(async () => {
+        // A full refresh is expensive server-side and the button already disables
+        // itself while one runs; without this guard the R hotkey could start several
+        // at once, each of which invalidates and reloads every list.
+        if (refreshingAllRef.current) {
+            return;
+        }
+        refreshingAllRef.current = true;
         setRefreshingAll(true);
         try {
             const result = await refreshAllFeeds(() => ({userId}))();
@@ -403,6 +412,7 @@ function RssListPage() {
         } catch {
             toast.error(t("reader.refreshError"));
         } finally {
+            refreshingAllRef.current = false;
             setRefreshingAll(false);
         }
     }, [invalidate, refreshUnread, userId, t]);
@@ -563,17 +573,23 @@ function RssListPage() {
 
     const contentPane = (
         <main className="grow overflow-y-auto p-4" style={{fontSize: `${fontScales.content}%`}}>
-            <RssContent
-                rssId={activeId}
-                item={selected}
-                fullText={fullText}
-                fullTextLoading={fullTextLoading}
-                fullTextError={fullTextError}
-                onFullText={loadFullText}
-                onMarkRead={markRead}
-                onMarkUnread={markUnread}
-                onDelete={deleteItem}
-            />
+            {/* The reader query throws when its request fails and RssContent reads it
+                in its own render, so the boundary has to sit above it. Below the hook
+                (as inside RssContent) nothing can catch it any more, and without any
+                boundary at all the failure reached React Router and replaced the page. */}
+            <ErrorBoundary fallback={<div>{t("reader.errorLoading")}</div>}>
+                <RssContent
+                    rssId={activeId}
+                    item={selected}
+                    fullText={fullText}
+                    fullTextLoading={fullTextLoading}
+                    fullTextError={fullTextError}
+                    onFullText={loadFullText}
+                    onMarkRead={markRead}
+                    onMarkUnread={markUnread}
+                    onDelete={deleteItem}
+                />
+            </ErrorBoundary>
         </main>
     );
 
