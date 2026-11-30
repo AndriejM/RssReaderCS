@@ -2229,11 +2229,11 @@ DEF-59. Формулировки «как заведено» остаются в
 | DEF-54 | Подписи кнопок-переключателей макета не переводятся (ключи в словарях есть) | P2 | S13-8 | FAIL |
 | DEF-55 | Язык, выбранный в UI, теряется при перезагрузке (конфиг с бэкенда перезаписывает) | P2 | S13-8, S14-1 | FAIL (подтверждён 30.11, §18.1) |
 | DEF-56 | Контраст палитры Tailwind v4: `--border` 1,26:1, meta выбранной строки 4,01…4,35:1 | P2 | S13-9 | FAIL |
-| DEF-57 | `vite-ui-theme` не валидируется: мусор попадает в `<html class>` | P3 | S14-4 | FAIL — новый, §18.7 |
-| DEF-58 | Пустой ответ 200 от `/rss/rss/{id}` ломает панель контента (`<a href={функция}>`) | P2 | S15-2 | FAIL — новый, §19.7 |
-| DEF-59 | В экране ошибки показывается сырое сообщение axios вместо локализованного текста | P3 | S15-6 | FAIL — новый, §19.7 |
+| DEF-57 | `vite-ui-theme` не валидируется: мусор попадает в `<html class>` | P3 | S14-4 | FIXED — новый, §18.7 |
+| DEF-58 | Пустой ответ 200 от `/rss/rss/{id}` ломает панель контента (`<a href={функция}>`) | P2 | S15-2 | FIXED — новый, §19.7 |
+| DEF-59 | В экране ошибки показывается сырое сообщение axios вместо локализованного текста | P3 | S15-6 | FIXED — новый, §19.7 |
 | DEF-60 | Панель контента не объявляется при смене записи: нет `aria-live` и `aria-activedescendant` | P3 | S13-4 | FAIL — новый, §21.5 |
-| DEF-61 | Поздний ответ «Полный текст» перетирает панель уже другой записи (нет отмены/сверки id) | P2 | S4-13 | FAIL — новый, §22.4 |
+| DEF-61 | Поздний ответ «Полный текст» перетирает панель уже другой записи (нет отмены/сверки id) | P2 | S4-13 | FIXED — новый, §22.4 |
 | DEF-62 | `pubDate` из ленты сохраняется без пересчёта таймзоны: возраст записей завышен на смещение зоны сервера | P2 | S5-11 | FAIL — новый, §23.5 |
 | DEF-63 | Фид с невалидным cron и без `refreshMinutes` не планируется и не обновляется молча (`nextRunAt=null`) | P2 | S5-8 | FAIL — новый, §23.2 |
 | DEF-64 | Удалённые джобкой чистки записи возвращаются в ленту как непрочитанные (read-маркер не пишется) | P3 | S5-11 | FAIL — новый, §23.5 |
@@ -2242,7 +2242,7 @@ DEF-59. Формулировки «как заведено» остаются в
 | DEF-67 | «Check now» показывает `Checked.` и при HTTP 500, и когда запрос к бэкенду не уходил | P3 | S16-2 | FAIL — новый, §24.2 |
 | DEF-68 | Дедупликация вкладки по точному URL → клик по иконке открывает новую вкладку (редирект `/`) | P3 | S16-5 | FAIL — новый, §24.5 |
 | DEF-69 | `lastUnread: null` нормализуется в `0` → первый опрос после сохранения даёт ложное уведомление | P3 | S16-6 | FAIL — новый, §24.6 |
-| DEF-70 | Висячий `defaultUserId` на удалённый профиль роняет весь UI (`reading 'groups'`) | P2 | S11-7 | FAIL — новый, §25.2 |
+| DEF-70 | Висячий `defaultUserId` на удалённый профиль роняет весь UI (`reading 'groups'`) | P2 | S11-7 | FIXED — новый, §25.2 |
 
 ### 20.2. Разбивка
 
@@ -2290,6 +2290,9 @@ DEF-38, DEF-40.
 после §14.4 это хотя бы предсказуемый экран с «Повторить», но колонки всё равно пустеют — DEF-39).
 Дешёвые точечные правки, которые можно сделать прямо сейчас: **DEF-57** (валидация темы),
 **DEF-59** (локализация текста ошибки), **DEF-58** (проверка формы ответа в `rss-content.tsx:33`).
+
+> **30.11, вечер:** DEF-57, DEF-58, DEF-59, DEF-61 и DEF-70 исправлены — детали в §27.
+> Остальные из списка «дешёвых» (DEF-65…DEF-69 в `rss-chrome`) пока открыты.
 
 ---
 
@@ -2986,3 +2989,95 @@ UI/полей в приложении). Зарегистрировано **DEF-1
 `.e2e-fixtures/shots/settings-groups-clipped.png`).
 Служебный `package.json`, созданный `npm init` при установке `playwright-core` для харнесов,
 удалён — зависимости харнесов живут в `.e2e-fixtures/`.
+
+---
+
+## 27. Правки «дешёвых» дефектов (30.11.2026, вечер)
+
+Замеры не повторялись: все пять дефектов уже воспроизведены и описаны, поэтому прогон — только
+регрессия автотестов. Чинили в порядке §20.5 + DEF-61 и DEF-70 как самые грубые из списка.
+
+### 27.1. DEF-70 — висячий `defaultUserId` больше не роняет UI
+
+`features/rss-list/rss-list.page.tsx:221` — `userConfig?.userConfigPayload.groups.flatMap(…)`
+проверял только сам конфиг, поэтому `userConfigPayload` без `groups` (или `groups` без
+`rssConfigs`) давал `Cannot read properties of undefined (reading 'groups')` и всю страницу
+уводил в error-границу. Цепочка стала полностью опциональной, итог — пустой список фидов
+вместо падения. Отдельный тест: «shows an empty feed list instead of crashing when there is no
+user config».
+
+### 27.2. DEF-61 — отмена и сверка id у «Полного текста»
+
+Двойная защита в `features/rss-list/rss-list.page.tsx`:
+
+| Механизм | Где | Что делает |
+|---|---|---|
+| `AbortController` | `:124`, `:395…400` | перед новым запросом предыдущий прерывается, а не дожидается ответа |
+| `signal` в запросе | `shared/api/api.ts:206` (`getRssFullText(itemId, config)`) | axios реально отменяет XHR; `ApiError.kind` пополнился значением `'cancelled'` (`:41`, `:57`) — отменённый запрос не логируется и не показывается пользователю |
+| `shownIdRef` | `:125`, `:274`, `:404`, `:412` | ответ пишется в панель только если он относится к текущей выбранной записи |
+| `cancelFullText()` в `select()` | `:282…285`, `:299` | смена записи снимает висящий запрос сразу, не дожидаясь его прихода |
+| индикатор загрузки | `:420…424` | `setFullTextLoading(false)` выполняет только тот запрос, что остался текущим, — поздний ответ не гасит спиннер нового |
+
+Хук размонтирования отменяет запрос при уходе со страницы (`:136`). Два теста: «drops a
+full-text answer of an item that is no longer selected» и «cancels the running full-text
+request when another item is selected».
+
+### 27.3. DEF-58 — пустое тело ответа больше не считается записью
+
+Причина была двойная, исправлены оба конца.
+
+**Бэкенд** (раньше Spring сериализовал `null` как `200` с пустым телом):
+
+| Ручка | Было | Стало |
+|---|---|---|
+| `GET /rss/rss/{id}` (`RssController`) | `200` + пустое тело | `404` |
+| `GET /user-config/find/{id}` (`UserConfigController`) | `200` + пустое тело | `404` |
+| `GET /user-config/{id}/settings` (`UserConfigController`) | `200` + пустое тело | `404` |
+
+Контроллеры переведены на `ResponseEntity`; тест `itemEndpointReturnsEmptyBodyWhenMissing`
+переименован в `itemEndpointReturnsNotFoundWhenMissing`, добавлен новый
+`controller/UserConfigControllerTest.java` (5 кейсов: `find`/`find/{id}`/`{id}/settings` и оба
+`404`).
+
+**Фронтенд** — `shared/api/api.ts`: `emptyBodyAsNull` (`:82`) приводит `""`/`undefined` к
+`null`, `apiRequestOne` (`:110`) дополнительно ловит `404` и тоже отдаёт `null`, так что
+ушедший id перестаёт быть ошибкой запроса. На него переведены `getUserConfigById`,
+`getUserSettingsById` и `getRssById`. В `features/rss-list/rss-content.tsx` добавлена страховка
+на форме ответа: `display` принимает только объект, а `link` — только непустую строку, иначе
+показывается `reader.linkNotAvailable`. Именно `"".link` (то есть `String.prototype.link`,
+функция) и попадал раньше в `<a href>`.
+
+### 27.4. DEF-57 — значение темы из `localStorage` валидируется
+
+`shared/ui/components/theme/theme-provider.tsx`: список `THEMES` + `parseTheme(value, fallback)`
+(«не наш» значение → fallback). Применяется и при чтении из хранилища на старте, и в обработчике
+`storage` — причём там fallback равен текущей теме, так что мусор из соседней вкладки теперь
+просто игнорируется. Новый `theme-provider.test.tsx` (4 кейса, в т. ч. «storage event с
+неизвестным значением»).
+
+### 27.5. DEF-59 — экран ошибки говорит по-человечески
+
+`app/route-error.tsx`: `describeError` выбирает текст по `ApiError.kind`
+(`http` / `timeout` / `network` / `unknown`), а не печатает сырое сообщение axios. Исходное
+сообщение сохранено в `title` — оно по-прежнему доступно наведением для поддержки.
+Не-`ApiError` (например «No route matches URL») показывается как есть. Добавлены ключи
+`routeError.http` / `routeError.timeout` / `routeError.network` / `routeError.unknown` во все
+7 словарей `shared/i18n/i18n.ts` (тест «одинаковые ключи во всех языках» это покрывает).
+Новый `route-error.test.tsx` (6 кейсов).
+
+### 27.6. Регрессия
+
+| Проверка | Результат |
+|---|---|
+| `npx tsc -b --pretty false` | ошибок нет |
+| `npx eslint .` | замечаний нет |
+| `npx vitest run` | 49 тестов, 7 файлов — все зелёные (было 36; +13 новых) |
+| `npm run build` | успешно |
+| `mvn test` (JDK 25, Maven 3.10.2) | Tests run: 146, Failures: 0, Errors: 0 — BUILD SUCCESS |
+
+Изменённые файлы: `rss-frontend/src/shared/api/api.ts`, `features/rss-list/rss-list.page.tsx`,
+`features/rss-list/rss-content.tsx`, `app/route-error.tsx`, `shared/i18n/i18n.ts`,
+`shared/ui/components/theme/theme-provider.tsx`; тесты — `rss-list.page.test.tsx` (+3),
+`theme-provider.test.tsx` и `route-error.test.tsx` (новые). Бэкенд: `RssController.java`,
+`UserConfigController.java`, `RssControllerTest.java`, `UserConfigControllerTest.java` (новый).
+Как договаривались, правки **не закоммичены**.
