@@ -67,8 +67,12 @@ export const GroupModify = () => {
   }
 
   useEffect(() => {
+    if (!open) {
+      form.clearErrors();
+      return;
+    }
     form.reset({ name: group?.name ?? "" });
-  }, [group, form]);
+  }, [open, group, form]);
 
   return (
       <Dialog open={open} onOpenChange={closeGroupModify}>

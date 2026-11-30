@@ -88,12 +88,16 @@ export const AppConfigModify = () => {
   }
 
   useEffect(() => {
+    if (!open) {
+      form.clearErrors();
+      return;
+    }
     form.reset({
       daysForCleanRssItems: appConfig?.appConfigPayload?.daysForCleanRssItems ?? 4,
       daysForSetRead: appConfig?.appConfigPayload?.daysForSetRead ?? 1,
       isSetClickedRssToRead: appConfig?.appConfigPayload?.isSetClickedRssToRead ?? true,
     });
-  }, [appConfig, form]);
+  }, [open, appConfig, form]);
 
   return (
       <Dialog open={open} onOpenChange={closeAppConfigModify}>

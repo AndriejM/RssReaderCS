@@ -102,6 +102,10 @@ export const RssModify = () => {
   }
 
   useEffect(() => {
+    if (!open) {
+      form.clearErrors();
+      return;
+    }
     form.reset({
       name: rssConfig?.name ?? "",
       url: rssConfig?.url ?? "",
@@ -109,13 +113,13 @@ export const RssModify = () => {
       refreshMinutes: rssConfig?.refreshMinutes?.toString() ?? "",
       cleanMinutes: rssConfig?.cleanMinutes?.toString() ?? "",
     });
-  }, [rssConfig, form]);
+  }, [open, rssConfig, form]);
 
   return (
       <Dialog open={open} onOpenChange={closeRssModify}>
         <DialogContent className="sm:max-w-[425px]">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8" noValidate>
               <DialogHeader>
                 <DialogTitle>{title}</DialogTitle>
                 <DialogDescription>{description}</DialogDescription>
