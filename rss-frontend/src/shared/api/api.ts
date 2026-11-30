@@ -1,4 +1,4 @@
-import axios, {type AxiosResponse} from 'axios';
+import axios, {type AxiosRequestConfig, type AxiosResponse} from 'axios';
 import type {
   AppConfig,
   FeedExport,
@@ -38,7 +38,7 @@ const apiClient = axios.create({
  */
 export class ApiError extends Error {
   readonly status: number | null;
-  readonly kind: 'http' | 'timeout' | 'network' | 'unknown';
+  readonly kind: 'http' | 'timeout' | 'network' | 'cancelled' | 'unknown';
   readonly url: string;
 
   constructor(message: string, kind: ApiError['kind'], status: number | null, url: string) {
@@ -51,6 +51,11 @@ export class ApiError extends Error {
 }
 
 const toApiError = (error: unknown, method: string, url: string): ApiError => {
+  // A cancelled request is expected (see `signal` in apiRequest): the caller has
+  // already moved on, so it is neither logged nor reported to the user.
+  if (axios.isCancel(error)) {
+    return new ApiError('Request cancelled', 'cancelled', null, url);
+  }
   if (axios.isAxiosError(error)) {
     const status = error.response?.status ?? null;
     const kind = status !== null ? 'http' as const
@@ -69,17 +74,47 @@ const toApiError = (error: unknown, method: string, url: string): ApiError => {
 // Define a generic API function
 type UserIdGetter = () => { userId: number | null };
 
-export const apiRequest = async <T = unknown, P = unknown>(url: string, method: 'GET' | 'POST' | 'PUT' | 'DELETE', data?: P): Promise<T> => {
+/**
+ * Spring serialises a `null` return value as HTTP 200 with an empty body, and axios
+ * hands that body over as `""`. `"" ?? fallback` keeps the empty string, so a record
+ * the server does not have used to win over the real one downstream (DEF-58).
+ */
+const emptyBodyAsNull = <T>(data: T): T | null =>
+  data === null || data === undefined || data === "" ? null : data;
+
+export const apiRequest = async <T = unknown, P = unknown>(
+  url: string,
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE',
+  data?: P,
+  config?: AxiosRequestConfig,
+): Promise<T> => {
   try {
     const response: AxiosResponse<T> = await apiClient({
       method,
       url,
       data,
+      ...config,
     });
     //console.log("response:" + JSON.stringify(response));
     return await response.data;
   } catch (error: unknown) {
     throw toApiError(error, method, url);
+  }
+};
+
+/**
+ * GET of a single record. Both an empty body and, since the backend started answering
+ * correctly, a 404 mean "there is no such record" — the caller gets `null` instead of
+ * a failed query, so a stale id cannot take the whole page down (DEF-58, DEF-70).
+ */
+const apiRequestOne = async <T>(url: string, config?: AxiosRequestConfig): Promise<T | null> => {
+  try {
+    return emptyBodyAsNull(await apiRequest<T>(url, "GET", undefined, config));
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) {
+      return null;
+    }
+    throw error;
   }
 };
 
@@ -111,7 +146,7 @@ export const getUserConfig = () => {
 export const getUserConfigById = (get: UserIdGetter) => async () => {
   const userId = get().userId;
   if (!userId) {return null}
-  return await apiRequest<UserConfig>(`/user-config/find/${userId}`, "GET");
+  return await apiRequestOne<UserConfig>(`/user-config/find/${userId}`);
 }
 export const saveUserConfig = (userConfig: UserConfig) => {
   return apiRequest<void, UserConfig>("/user-config/save", "POST", userConfig);
@@ -125,7 +160,7 @@ export const saveUserSettings = (userId: number, settings: UserSettingsPayload) 
 export const getUserSettingsById = (get: UserIdGetter) => async () => {
   const userId = get().userId;
   if (!userId) {return null}
-  return await apiRequest<UserSettingsPayload>(`/user-config/${userId}/settings`, "GET");
+  return await apiRequestOne<UserSettingsPayload>(`/user-config/${userId}/settings`);
 }
 export const saveUserSettingsById = (get: UserIdGetter) => async (settings: UserSettingsPayload) => {
   const userId = get().userId;
@@ -146,7 +181,7 @@ export const getRssUnreadCount = (get: UserIdGetter) => async () => {
   return await apiRequest<RssUnreadCount>(`/rss/unread-count/${userId}`, "GET");
 }
 export const getRssById = (itemId: number) => {
-  return apiRequest<RssItem>(`/rss/rss/${itemId}`, "GET");
+  return apiRequestOne<RssItem>(`/rss/rss/${itemId}`);
 }
 export const setStatusRssRead = async (itemId: number) => {
   await apiRequest<RssItem, number>(`/rss/rss/${itemId}/set-status-read`, "PUT");
@@ -168,8 +203,9 @@ export const restoreRssItem = (itemId: number) => {
   return apiRequest<RssItem, number>(`/rss/rss/${itemId}/restore`, "POST");
 }
 
-export const getRssFullText = (itemId: number) => {
-  return apiRequest<RssFullText, number>(`/rss/rss/${itemId}/full-text`, "POST");
+/** `config.signal` lets the caller drop a full-text request that is no longer wanted. */
+export const getRssFullText = (itemId: number, config?: AxiosRequestConfig) => {
+  return apiRequest<RssFullText, number>(`/rss/rss/${itemId}/full-text`, "POST", undefined, config);
 }
 
 export const refreshFeed = (get: UserIdGetter) => async (rssUuid: string) => {

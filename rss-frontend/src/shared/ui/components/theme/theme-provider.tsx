@@ -7,6 +7,17 @@ type ThemeProviderProps = {
   storageKey?: string
 }
 
+const THEMES: readonly Theme[] = ["light", "dark", "system"]
+
+/**
+ * Whatever is in storage is not necessarily a theme: the key is plain localStorage
+ * and can hold anything. An unvalidated value used to land in <html class> verbatim,
+ * leaving the page without any theme (DEF-57).
+ */
+function parseTheme(value: unknown, fallback: Theme): Theme {
+  return THEMES.includes(value as Theme) ? (value as Theme) : fallback
+}
+
 export function ThemeProvider({
                                 children,
                                 defaultTheme = "system",
@@ -14,7 +25,7 @@ export function ThemeProvider({
                                 ...props
                               }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(
-      () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
+      () => parseTheme(localStorage.getItem(storageKey), defaultTheme)
   )
 
   useEffect(() => {
@@ -37,8 +48,8 @@ export function ThemeProvider({
 
   useEffect(() => {
     const handler = (event: StorageEvent) => {
-      if (event.key === storageKey && event.newValue) {
-        setTheme(event.newValue as Theme)
+      if (event.key === storageKey) {
+        setTheme((current) => parseTheme(event.newValue, current))
       }
     }
     window.addEventListener("storage", handler)

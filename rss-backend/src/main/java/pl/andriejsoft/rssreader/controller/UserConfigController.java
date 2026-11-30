@@ -2,6 +2,7 @@ package pl.andriejsoft.rssreader.controller;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,9 +33,11 @@ public class UserConfigController {
   }
 
   @GetMapping("/find/{id}")
-  public UserConfigDto findById(@PathVariable Long id) {
-
-    return userConfigService.findConfigById(id);
+  public ResponseEntity<UserConfigDto> findById(@PathVariable Long id) {
+    UserConfigDto config = userConfigService.findConfigById(id);
+    // 200 with an empty body for a missing profile made the client treat `""` as a
+    // config; a dangling defaultUserId then took the whole UI down (DEF-58, DEF-70).
+    return config == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(config);
   }
 
   @PostMapping("/save")
@@ -50,8 +53,9 @@ public class UserConfigController {
   }
 
   @GetMapping("/{id}/settings")
-  public UserSettingsPayload findSettings(@PathVariable Long id) {
-    return userConfigService.findSettingsById(id);
+  public ResponseEntity<UserSettingsPayload> findSettings(@PathVariable Long id) {
+    UserSettingsPayload settings = userConfigService.findSettingsById(id);
+    return settings == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(settings);
   }
 
   @PutMapping("/{id}/settings")

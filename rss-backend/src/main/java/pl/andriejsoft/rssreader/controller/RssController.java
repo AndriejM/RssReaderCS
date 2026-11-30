@@ -2,6 +2,7 @@ package pl.andriejsoft.rssreader.controller;
 
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -43,8 +44,11 @@ public class RssController {
   }
 
   @GetMapping("/rss/{id}")
-  public RssItemDto getRssById(@PathVariable Long id) {
-    return rssService.getRssItemsById(id);
+  public ResponseEntity<RssItemDto> getRssById(@PathVariable Long id) {
+    RssItemDto item = rssService.getRssItemsById(id);
+    // A null return value used to be serialised as 200 with an empty body, which the
+    // client read as `""` and treated as a record (DEF-58).
+    return item == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(item);
   }
 
   @PutMapping("/rss/{id}/set-status-read")

@@ -83,11 +83,11 @@ class RssControllerTest {
   }
 
   @Test
-  void itemEndpointReturnsEmptyBodyWhenMissing() throws Exception {
+  void itemEndpointReturnsNotFoundWhenMissing() throws Exception {
     when(rssService.getRssItemsById(42L)).thenReturn(null);
 
     mockMvc.perform(get("/rss/rss/42"))
-        .andExpect(status().isOk())
+        .andExpect(status().isNotFound())
         .andExpect(result -> assertThat(result.getResponse().getContentAsString()).isEmpty());
   }
 

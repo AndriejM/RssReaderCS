@@ -30,8 +30,12 @@ export function RssContent(props: RssContentProps) {
         updateRssId(props.rssId);
     }, [props.rssId, updateRssId]);
 
-    const display = rss ?? props.item;
+    // A malformed answer — an empty body reads as `""` — used to win here, because
+    // `??` does not drop an empty string. `"".link` is String.prototype.link, a
+    // function, and it ended up as <a href> (DEF-58).
+    const display = rss && typeof rss === "object" ? rss : props.item;
     const isRead = display?.status === 'READ';
+    const link = typeof display?.link === "string" && display.link ? display.link : null;
 
     const description = useMemo(
         () => parse(DOMPurify.sanitize(display?.itemPayload?.description || display?.description || "")),
@@ -91,8 +95,8 @@ export function RssContent(props: RssContentProps) {
                             )}
                         </div>
                         <div>
-                            {display?.link ? (
-                                <RssLink link={display.link}/>
+                            {link ? (
+                                <RssLink link={link}/>
                             ) : (
                                 <span>{t("reader.linkNotAvailable")}</span>
                             )}

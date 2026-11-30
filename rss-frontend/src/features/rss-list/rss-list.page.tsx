@@ -118,6 +118,22 @@ function RssListPage() {
     const searchRef = useRef<HTMLInputElement>(null);
     const refreshingAllRef = useRef(false);
     const lastDeleted = useRef<number | null>(null);
+    // Full text is fetched per item, and the answers can arrive in any order: without
+    // a guard the answer of the previously selected item overwrote the panel of the
+    // one selected now (DEF-61). `shownIdRef` mirrors what the content panel shows.
+    const fullTextRequest = useRef<AbortController | null>(null);
+    const shownIdRef = useRef<number | null>(null);
+
+    const cancelFullText = useCallback(() => {
+        if (!fullTextRequest.current) {
+            return;
+        }
+        fullTextRequest.current.abort();
+        fullTextRequest.current = null;
+        setFullTextLoading(false);
+    }, []);
+
+    useEffect(() => () => fullTextRequest.current?.abort(), []);
 
     const userId = appConfig?.appConfigPayload?.defaultUserId ?? null;
     const refreshUnread = useUnreadBadge(userId);
@@ -200,7 +216,9 @@ function RssListPage() {
     }, []);
 
     const feeds = useMemo(() => {
-        const list = userConfig?.userConfigPayload.groups.flatMap((group) => group.rssConfigs) ?? [];
+        // A user config of `null` (no user selected) or a payload the server sent
+        // without `groups` must not take the page down — the reader just shows no feeds.
+        const list = userConfig?.userConfigPayload?.groups?.flatMap((group) => group.rssConfigs ?? []) ?? [];
         return list.map((feed) => ({
             uuid: feed.uuid,
             name: feed.name,
@@ -252,9 +270,19 @@ function RssListPage() {
         [rssList, activeId]
     );
 
+    useEffect(() => {
+        shownIdRef.current = activeId;
+    }, [activeId]);
+
     const totalUnread = rssList.length;
 
     const select = useCallback(async (item: RssItem) => {
+        // Switching to another item makes an in-flight full-text answer worthless,
+        // so it is cancelled instead of being ignored only when it arrives.
+        if (item.id !== shownIdRef.current) {
+            cancelFullText();
+        }
+        shownIdRef.current = item.id;
         setRssId(item.id);
         setFullText(null);
         setFullTextError(null);
@@ -268,7 +296,7 @@ function RssListPage() {
                 toast.error(t("reader.markReadError"));
             }
         }
-    }, [appConfig, invalidate, refreshUnread, t]);
+    }, [appConfig, cancelFullText, invalidate, refreshUnread, t]);
 
     const move = useCallback((delta: number) => {
         if (filtered.length === 0) {
@@ -364,21 +392,37 @@ function RssListPage() {
         if (item.id === null) {
             return;
         }
+        cancelFullText();
+        const controller = new AbortController();
+        fullTextRequest.current = controller;
         setFullTextLoading(true);
         setFullTextError(null);
         try {
-            const result = await getRssFullText(item.id);
+            const result = await getRssFullText(item.id, {signal: controller.signal});
+            // Either this request was cancelled by a newer one, or the panel moved on
+            // to another item while it was in flight — in both cases the answer is stale.
+            if (controller.signal.aborted || shownIdRef.current !== item.id) {
+                return;
+            }
             setFullText(result);
             if (result.error) {
                 setFullTextError(result.error);
             }
         } catch {
+            if (controller.signal.aborted || shownIdRef.current !== item.id) {
+                return;
+            }
             setFullText(null);
             setFullTextError(t("reader.fullTextError"));
         } finally {
-            setFullTextLoading(false);
+            // Only the request that is still the current one may touch the indicator,
+            // otherwise a late answer clears the spinner of the request that replaced it.
+            if (fullTextRequest.current === controller) {
+                fullTextRequest.current = null;
+                setFullTextLoading(false);
+            }
         }
-    }, [t]);
+    }, [cancelFullText, t]);
 
     const openOriginal = useCallback((item: RssItem) => {
         if (item.link) {

@@ -1,19 +1,34 @@
 import {useRouteError} from "react-router-dom";
 import {useI18n} from "@/shared/i18n/use-i18n.ts";
+import {ApiError} from "@/shared/api/api.ts";
 import {Button} from "@/shared/ui/kit/button.tsx";
 
-const describeError = (error: unknown): string => {
-    if (error instanceof Error) {
-        return error.message;
+type Translate = (key: string, params?: Record<string, string | number>) => string;
+
+/**
+ * The visible text is chosen from `ApiError.kind`, because the raw axios summary
+ * ("Request failed with status code 500", "Network Error") explains nothing to a
+ * user. The original message is kept as a tooltip so it is still one hover away
+ * for support (DEF-59).
+ */
+const describeError = (error: unknown, t: Translate): { message: string; detail: string } => {
+    const detail = error instanceof Error
+        ? error.message
+        : typeof error === "string"
+            ? error
+            : error && typeof (error as Response).status === "number"
+                ? `${(error as Response).status} ${(error as Response).statusText ?? ""}`.trim()
+                : "";
+
+    if (error instanceof ApiError) {
+        const key = error.kind === "http" ? "routeError.http"
+            : error.kind === "timeout" ? "routeError.timeout"
+                : error.kind === "network" ? "routeError.network"
+                    : "routeError.unknown";
+        return {message: t(key, {status: error.status ?? ""}), detail};
     }
-    if (typeof error === "string") {
-        return error;
-    }
-    const response = error as Response | null;
-    if (response && typeof response.status === "number") {
-        return `${response.status} ${response.statusText ?? ""}`.trim();
-    }
-    return "";
+
+    return {message: detail, detail};
 };
 
 /**
@@ -22,14 +37,21 @@ const describeError = (error: unknown): string => {
  */
 export function AppErrorView({error}: { error?: unknown }) {
     const {t} = useI18n();
-    const message = describeError(error);
+    const {message, detail} = describeError(error, t);
 
     // Reload instead of useNavigate: this view is also rendered above the router,
     // where navigation hooks are not available.
     return (
         <div className="space-y-3 p-6" role="alert">
             <h2 className="text-lg font-medium">{t("routeError.title")}</h2>
-            {message && <p className="break-words text-sm text-muted-foreground">{message}</p>}
+            {message && (
+                <p
+                    className="break-words text-sm text-muted-foreground"
+                    title={detail && detail !== message ? detail : undefined}
+                >
+                    {message}
+                </p>
+            )}
             <Button onClick={() => window.location.reload()}>{t("routeError.retry")}</Button>
         </div>
     );

@@ -8,7 +8,7 @@ import { useAppConfigStore } from "@/shared/storage/app-config-store.ts";
 import { useRssListAllStore } from "@/shared/storage/rss-list-all-store.ts";
 import { useSettingsStore } from "@/shared/storage/settings-store.ts";
 import { userConfigStore } from "@/shared/storage/user-config-store.ts";
-import type { AppConfig, RssItem, UserConfig } from "@/shared/model/types.ts";
+import type { AppConfig, RssFullText, RssItem, UserConfig } from "@/shared/model/types.ts";
 
 const { toastMock, currentSettings, saveUserSettingsInner } = vi.hoisted(() => ({
   toastMock: Object.assign(vi.fn(), {
@@ -331,5 +331,78 @@ describe("reader page", () => {
 
     expect(await screen.findByTestId("reader-root")).toHaveAttribute("data-layout", "split");
     expect(screen.queryByRole("listbox", { name: "Feeds" })).not.toBeInTheDocument();
+  });
+
+  it("drops a full-text answer of an item that is no longer selected", async () => {
+    const deferred = <T,>() => {
+      let resolve!: (value: T) => void;
+      const promise = new Promise<T>((r) => {
+        resolve = r;
+      });
+      return { promise, resolve };
+    };
+    const fullText = (id: number, text: string): RssFullText => ({
+      id,
+      link: `https://a.example/${id}`,
+      title: `Item ${id}`,
+      text,
+      paragraphs: 1,
+      truncated: false,
+    });
+    const slow = deferred<RssFullText>();
+    const fast = deferred<RssFullText>();
+    vi.mocked(api.getRssFullText).mockImplementation((id: number) => (id === 1 ? slow.promise : fast.promise));
+
+    renderPage();
+    await screen.findByText("Beta story");
+
+    // Item 1 starts loading full text...
+    fireEvent.click(screen.getByText("Alpha news"));
+    fireEvent.keyDown(window, { key: "f", code: "KeyF" });
+    await waitFor(() =>
+      expect(api.getRssFullText).toHaveBeenCalledWith(1, expect.objectContaining({ signal: expect.anything() })),
+    );
+
+    // ...then the user moves to item 2, which answers first.
+    fireEvent.click(screen.getByText("Beta story"));
+    fireEvent.keyDown(window, { key: "f", code: "KeyF" });
+    await waitFor(() => expect(api.getRssFullText).toHaveBeenCalledTimes(2));
+
+    fast.resolve(fullText(2, "beta full text"));
+    slow.resolve(fullText(1, "alpha full text"));
+
+    expect(await screen.findByText("beta full text")).toBeInTheDocument();
+    expect(screen.queryByText("alpha full text")).not.toBeInTheDocument();
+  });
+
+  it("cancels the running full-text request when another item is selected", async () => {
+    const pending = new Promise<RssFullText>(() => undefined);
+    vi.mocked(api.getRssFullText).mockImplementation(() => pending);
+
+    renderPage();
+    await screen.findByText("Beta story");
+
+    fireEvent.click(screen.getByText("Alpha news"));
+    fireEvent.keyDown(window, { key: "f", code: "KeyF" });
+    await waitFor(() => expect(api.getRssFullText).toHaveBeenCalledTimes(1));
+
+    const signal = vi.mocked(api.getRssFullText).mock.calls[0][1]?.signal;
+    expect(signal?.aborted).toBe(false);
+
+    fireEvent.click(screen.getByText("Beta story"));
+
+    await waitFor(() => expect(signal?.aborted).toBe(true));
+  });
+
+  it("shows an empty feed list instead of crashing when there is no user config", async () => {
+    userConfigStore.getState().getUserConfig.setValue(null);
+
+    renderPage();
+
+    expect(await screen.findByTestId("reader-root")).toBeInTheDocument();
+    const feeds = within(screen.getByRole("listbox", { name: "Feeds" }));
+    expect(feeds.getByRole("option", { name: /All feeds/ })).toBeInTheDocument();
+    expect(feeds.queryByRole("option", { name: /Feed One/ })).not.toBeInTheDocument();
+    expect(screen.getByText("Beta story")).toBeInTheDocument();
   });
 });
