@@ -42,7 +42,7 @@ const installPatch = () => {
     const cfg = () => {
         try { return JSON.parse(sessionStorage.getItem("__mock") || "{}"); } catch { return {}; }
     };
-    const st = window.__h = { reqs: [], errs: [], uncaught: 0, marks: [] };
+    const st = window.__h = { reqs: [], errs: [], uncaught: 0, uncaughtShown: 0, marks: [] };
     const pick = (key, p) => {
         const c = cfg()[key];
         if (!c) return undefined;
@@ -60,6 +60,10 @@ const installPatch = () => {
         st.uncaught++;
         const r = e.reason;
         note("unhandled: " + ((r && (r.message || r.name)) || String(r)));
+        // Этот слушатель навешан раньше слушателя приложения (main.tsx глушит ApiError),
+        // поэтому defaultPrevented здесь ещё false. Считаем после всех обработчиков:
+        // uncaughtShown — то, что действительно попало бы в консоль.
+        setTimeout(() => { if (!e.defaultPrevented) st.uncaughtShown++; }, 0);
     });
     const brief = (x) => {
         if (x == null) return String(x);
@@ -166,6 +170,7 @@ const DIAG = () => {
         dialogs: document.querySelectorAll('[role="dialog"]').length,
         reqs: window.__h ? window.__h.reqs.length : -1,
         uncaught: window.__h ? window.__h.uncaught : -1,
+        uncaughtShown: window.__h ? window.__h.uncaughtShown : -1,
         errs: window.__h ? window.__h.errs.length : -1,
     };
 };

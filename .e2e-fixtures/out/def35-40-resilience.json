@@ -1,0 +1,149 @@
+{
+ "a0": [
+  {
+   "list": 1,
+   "userConfig": 1,
+   "settings": 1,
+   "feeds": 4,
+   "headlines": 188,
+   "routeError": false
+  },
+  {
+   "list": 1,
+   "userConfig": 1,
+   "settings": 1,
+   "feeds": 4,
+   "headlines": 188,
+   "routeError": false
+  },
+  {
+   "list": 1,
+   "userConfig": 1,
+   "settings": 1,
+   "feeds": 4,
+   "headlines": 188,
+   "routeError": false
+  }
+ ],
+ "a": {
+  "toast": true,
+  "routeError": false,
+  "rawTypeError": false,
+  "headerButtons": 1,
+  "feedsListbox": 1
+ },
+ "aSnap": {
+  "url": "/rss-list",
+  "dom": 95,
+  "heapMB": 49.5,
+  "dialogs": 0,
+  "reqs": 6,
+  "uncaught": 12,
+  "uncaughtShown": 0,
+  "errs": 17,
+  "at": "A-500"
+ },
+ "a2": {
+  "routeError": false,
+  "rawTypeError": false,
+  "preTags": 0,
+  "buttons": 10
+ },
+ "a2Snap": {
+  "url": "/rss-list",
+  "dom": 86,
+  "heapMB": 27.1,
+  "dialogs": 0,
+  "reqs": 2,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0,
+  "at": "A2-empty"
+ },
+ "b": {
+  "routeError": false,
+  "listError": true,
+  "retryButton": 1,
+  "feedOptions": 4,
+  "listReqs": [
+   "500@119",
+   "500@165",
+   "500@1200",
+   "500@3241",
+   "500@7281"
+  ],
+  "retry": {
+   "restoredHeadlines": 188,
+   "errorGone": true
+  }
+ },
+ "bSnap": {
+  "url": "/rss-list",
+  "dom": 104,
+  "heapMB": 28.1,
+  "dialogs": 0,
+  "reqs": 11,
+  "uncaught": 14,
+  "uncaughtShown": 0,
+  "errs": 19,
+  "at": "B-500"
+ },
+ "bSnap2": {
+  "url": "/rss-list",
+  "dom": 1073,
+  "heapMB": 30.9,
+  "dialogs": 0,
+  "reqs": 13,
+  "uncaught": 14,
+  "uncaughtShown": 0,
+  "errs": 19,
+  "at": "B-retry"
+ },
+ "c": {
+  "routeError": false,
+  "contentError": true,
+  "contentRetry": 1,
+  "headlineOptions": 188
+ },
+ "cSnap": {
+  "url": "/rss-list",
+  "dom": 1043,
+  "heapMB": 32.9,
+  "dialogs": 0,
+  "reqs": 13,
+  "uncaught": 5,
+  "uncaughtShown": 0,
+  "errs": 11,
+  "at": "C-500"
+ },
+ "c2": {
+  "routeError": false,
+  "rawTypeError": false,
+  "headlineOptions": 188,
+  "bodyChars": 22113
+ },
+ "c2Snap": {
+  "url": "/rss-list",
+  "dom": 1072,
+  "heapMB": 34.2,
+  "dialogs": 0,
+  "reqs": 9,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 2,
+  "at": "C2-404"
+ },
+ "errs": [
+  "console.error: api GET /rss/rss/405 failed: http 404",
+  "console.error: api PUT /rss/rss/405/set-status-read failed: http 404"
+ ],
+ "console": [],
+ "uncaughtShown": {
+  "aSnap": 0,
+  "a2Snap": 0,
+  "bSnap": 0,
+  "cSnap": 0,
+  "c2Snap": 0
+ },
+ "finishedAt": "2026-11-30T21:17:52.408Z"
+}
