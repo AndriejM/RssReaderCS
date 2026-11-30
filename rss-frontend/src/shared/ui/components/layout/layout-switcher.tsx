@@ -1,7 +1,7 @@
 import {Columns2, Columns3, PanelLeft} from "lucide-react";
 import {Button} from "@/shared/ui/kit/button.tsx";
 import {Tooltip, TooltipContent, TooltipTrigger} from "@/shared/ui/kit/tooltip.tsx";
-import {useSettingsStore, useSettingsStoreAsync} from "@/shared/storage/settings-store.ts";
+import {useSettingsStore, useSettingsStoreValue} from "@/shared/storage/settings-store.ts";
 import {useI18n} from "@/shared/i18n/use-i18n.ts";
 import {LAYOUTS, resolveLayout, type Layout} from "@/shared/model/layout.ts";
 
@@ -12,7 +12,9 @@ const LAYOUT_ICONS = {
 } as const;
 
 export function LayoutSwitcher() {
-    const settings = useSettingsStoreAsync((state) => state.getUserSettings);
+    // Non-suspense read: the switcher lives in the header, a failed settings request
+    // must not take the page down — resolveLayout falls back to the default layout.
+    const {value: settings} = useSettingsStoreValue((state) => state.getUserSettings);
     const saveSettings = useSettingsStore((state) => state.saveUserSettings.trigger);
     const {t} = useI18n();
 

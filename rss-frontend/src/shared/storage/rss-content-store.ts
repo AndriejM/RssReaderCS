@@ -23,3 +23,6 @@ export const useRssContentStore = create<RssContentStore>((set, get) => ({
 }));
 
 export const useRssContentStoreAsync = hook(useRssContentStore);
+// Non-suspense variant: a failed GET /rss/rss/{id} must show an error in the content
+// panel only — the headline list has to stay alive (DEF-40).
+export const useRssContentStoreValue = hook(useRssContentStore, false);

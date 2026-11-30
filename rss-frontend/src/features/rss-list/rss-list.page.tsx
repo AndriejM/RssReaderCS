@@ -1,11 +1,11 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {ErrorBoundary} from "react-error-boundary";
 import {toast} from "sonner";
-import {useRssListAllStore, useRssListAllStoreAsync} from "@/shared/storage/rss-list-all-store.ts";
+import {useRssListAllStore, useRssListAllStoreValue} from "@/shared/storage/rss-list-all-store.ts";
 import {useRssContentStore} from "@/shared/storage/rss-content-store.ts";
-import {useAppConfigStoreAsync} from "@/shared/storage/app-config-store.ts";
-import {useSettingsStore, useSettingsStoreAsync} from "@/shared/storage/settings-store.ts";
-import {userConfigStoreAsync} from "@/shared/storage/user-config-store.ts";
+import {useAppConfigStoreValue} from "@/shared/storage/app-config-store.ts";
+import {useSettingsStore, useSettingsStoreValue} from "@/shared/storage/settings-store.ts";
+import {userConfigStore, userConfigStoreValue} from "@/shared/storage/user-config-store.ts";
 import {Button} from "@/shared/ui/kit/button.tsx";
 import {Input} from "@/shared/ui/kit/input.tsx";
 import {Tooltip, TooltipContent, TooltipTrigger} from "@/shared/ui/kit/tooltip.tsx";
@@ -98,14 +98,31 @@ function readSelection(userId: number | null): {feed: string; rssId: number | nu
 }
 
 function RssListPage() {
-    const rssList = useRssListAllStoreAsync((state) => state.getRssList);
-    const appConfig = useAppConfigStoreAsync((state) => state.appConfig);
-    const userConfig = userConfigStoreAsync((state) => state.getUserConfig);
-    const settings = useSettingsStoreAsync((state) => state.getUserSettings);
+    // Every read here is the non-suspense variant on purpose. The suspense hook throws a
+    // failed query into this render, and one dead endpoint then replaced the whole reader
+    // with the route error element (DEF-38, DEF-40). Here each column owns its error:
+    // a failed list shows a message with a retry in the headlines column, while feeds —
+    // loaded from a separate query — stay navigable (DEF-37, DEF-39).
+    const {value: rssListValue, error: rssListError} = useRssListAllStoreValue((state) => state.getRssList);
+    const {value: appConfig} = useAppConfigStoreValue((state) => state.appConfig);
+    const {value: userConfig, error: userConfigError} = userConfigStoreValue((state) => state.getUserConfig);
+    const {value: settings} = useSettingsStoreValue((state) => state.getUserSettings);
     const saveSettings = useSettingsStore((state) => state.saveUserSettings.trigger);
 
     const updateUserId = useRssListAllStore((state) => state.updateUserId);
     const {t} = useI18n();
+
+    // While the list query is loading or failed there is simply no array yet.
+    const rssList = useMemo(() => rssListValue ?? [], [rssListValue]);
+
+    // trigger() rejects once leo-query has exhausted its retries — the error is already
+    // on the query for the UI to show, so the rejection itself must not escape.
+    const reloadList = useCallback(() => {
+        void useRssListAllStore.getState().getRssList.trigger().catch(() => undefined);
+    }, []);
+    const reloadUserConfig = useCallback(() => {
+        void userConfigStore.getState().getUserConfig.trigger().catch(() => undefined);
+    }, []);
 
     const [rssId, setRssId] = useState<number | null>(null);
     const [selectedFeed, setSelectedFeed] = useState<string>(ALL_FEEDS);
@@ -583,7 +600,13 @@ function RssListPage() {
                 </span>
             </div>
             <div className="grow overflow-y-auto" role="listbox" aria-label={t("reader.headlines")}>
-                {filtered.map((item) => (
+                {rssListError ? (
+                    <div className="flex flex-col items-start gap-2 p-3" role="alert">
+                        <span className="text-sm text-destructive">{t("reader.loadingError")}</span>
+                        <Button size="sm" variant="outline" onClick={reloadList}>{t("common.retry")}</Button>
+                    </div>
+                ) : (
+                    filtered.map((item) => (
                     <button
                         key={item.id ?? item.link}
                         type="button"
@@ -610,17 +633,17 @@ function RssListPage() {
                             </span>
                         </span>
                     </button>
-                ))}
+                    ))
+                )}
             </div>
         </aside>
     );
 
     const contentPane = (
         <main className="grow overflow-y-auto p-4" style={{fontSize: `${fontScales.content}%`}}>
-            {/* The reader query throws when its request fails and RssContent reads it
-                in its own render, so the boundary has to sit above it. Below the hook
-                (as inside RssContent) nothing can catch it any more, and without any
-                boundary at all the failure reached React Router and replaced the page. */}
+            {/* Last resort only: the queries no longer throw into this render (they are
+                read without suspense), so what can still reach here is a render error of
+                the content itself, e.g. while sanitising a malformed description. */}
             <ErrorBoundary fallback={<div>{t("reader.errorLoading")}</div>}>
                 <RssContent
                     rssId={activeId}
@@ -680,6 +703,12 @@ function RssListPage() {
                             <span>{t("reader.allFeeds")}</span>
                             <span className="text-xs text-muted-foreground">{totalUnread}</span>
                         </button>
+                        {userConfigError && (
+                            <div className="flex flex-col items-start gap-2 p-3" role="alert">
+                                <span className="text-sm text-destructive">{t("reader.feedsError")}</span>
+                                <Button size="sm" variant="outline" onClick={reloadUserConfig}>{t("common.retry")}</Button>
+                            </div>
+                        )}
                         {feeds.map((feed) => (
                             <button
                                 key={feed.uuid}

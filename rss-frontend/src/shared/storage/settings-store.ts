@@ -58,7 +58,9 @@ if (typeof window !== "undefined") {
 }
 
 export const useSettingsStore = create<SettingsStore>((set, get) => ({
-  getUserSettings: query(getUserSettingsById(get), (s) => [s.saveUserSettings, s.userId]),
+  // Same guard as in rss-list-all-store.ts (DEF-72): the mount-time run with userId=null
+  // would eat the real run through the 300 ms debounce and leave the layout on defaults.
+  getUserSettings: query(getUserSettingsById(get), (s) => [s.saveUserSettings, s.userId], {initialValue: null}),
   saveUserSettings: effect(async (settings: UserSettingsPayload) => {
     await saveUserSettingsById(get)(settings);
     broadcastSettings(settings);
@@ -68,3 +70,6 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
 }));
 
 export const useSettingsStoreAsync = hook(useSettingsStore);
+// Non-suspense variant for the shell (header, reader): a failed settings request must
+// not take the page down — the layout simply falls back to its defaults.
+export const useSettingsStoreValue = hook(useSettingsStore, false);

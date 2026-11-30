@@ -6,7 +6,7 @@ import { useAppConfigStore } from "@/shared/storage/app-config-store.ts";
 import { useSettingsStore } from "@/shared/storage/settings-store.ts";
 import { userConfigStore } from "@/shared/storage/user-config-store.ts";
 
-const { appConfig, settings } = vi.hoisted(() => ({
+const { appConfig, settings, toastMock } = vi.hoisted(() => ({
   appConfig: {
     id: 1,
     appConfigPayload: {
@@ -25,7 +25,10 @@ const { appConfig, settings } = vi.hoisted(() => ({
     columnWidths: { feeds: 220, headlines: 420 },
     rowHeights: { headlines: 72, content: 320 },
   },
+  toastMock: { error: vi.fn() },
 }));
+
+vi.mock("sonner", () => ({ toast: toastMock }));
 
 vi.mock("@/shared/api/api.ts", () => ({
   getAppConfig: vi.fn(async () => appConfig),
@@ -54,5 +57,19 @@ describe("settings bootstrap", () => {
     );
 
     await waitFor(() => expect(userConfigStore.getState().userId).toBe(1));
+  });
+
+  it("surfaces a toast instead of crashing when the app config query fails", async () => {
+    // DEF-35: a failed GET /app-config/get used to throw through the suspense hook and
+    // blank the whole app. The bootstrap now reads without suspense and reports.
+    useAppConfigStore.setState((s) => ({
+      appConfig: { ...s.appConfig, value: undefined, error: new Error("boom"), isLoading: false, __needsLoad: false },
+    }));
+
+    render(<SettingsBootstrap />);
+
+    await waitFor(() =>
+      expect(toastMock.error).toHaveBeenCalledWith("Could not load the application configuration."),
+    );
   });
 });

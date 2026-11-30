@@ -1,11 +1,11 @@
-import {useEffect, useMemo, Suspense} from "react";
+import {useCallback, useEffect, useMemo} from "react";
 import {ErrorBoundary} from 'react-error-boundary';
 import parse from "html-react-parser";
 import DOMPurify from "dompurify";
 import {CheckCheck, CircleDot, FileText, Trash2} from "lucide-react";
 import {Button} from "@/shared/ui/kit/button.tsx";
 import {Tooltip, TooltipContent, TooltipTrigger} from "@/shared/ui/kit/tooltip.tsx";
-import {useRssContentStore, useRssContentStoreAsync} from "@/shared/storage/rss-content-store.ts";
+import {useRssContentStore, useRssContentStoreValue} from "@/shared/storage/rss-content-store.ts";
 import {useI18n} from "@/shared/i18n/use-i18n.ts";
 import type {RssFullText, RssItem} from "@/shared/model/types.ts";
 
@@ -24,7 +24,15 @@ export type RssContentProps = {
 export function RssContent(props: RssContentProps) {
     const {t} = useI18n();
     const updateRssId = useRssContentStore((state) => state.updateRssId);
-    const rss = useRssContentStoreAsync((state) => state.rss);
+    // Non-suspense read: a failed GET /rss/rss/{id} must only fail this panel — the
+    // headline list next to it has to stay alive (DEF-40).
+    const {value: rss, error: rssError} = useRssContentStoreValue((state) => state.rss);
+
+    // trigger() rejects once the retries are exhausted; the error is already on the
+    // query for the UI, so the rejection itself must not escape.
+    const reloadRss = useCallback(() => {
+        void useRssContentStore.getState().rss.trigger().catch(() => undefined);
+    }, []);
 
     useEffect(() => {
         updateRssId(props.rssId);
@@ -46,82 +54,87 @@ export function RssContent(props: RssContentProps) {
         return <div>{t("reader.noRss")}</div>;
     }
 
+    if (rssError) {
+        return (
+            <div className="flex flex-col items-start gap-2" role="alert">
+                <span className="text-sm text-destructive">{t("reader.errorLoading")}</span>
+                <Button size="sm" variant="outline" onClick={reloadRss}>{t("common.retry")}</Button>
+            </div>
+        );
+    }
+
     return (
-        <>
-            <ErrorBoundary fallback={<div>{t("reader.errorLoading")}</div>}>
-                <Suspense fallback={<div>{t("common.loading")}</div>}>
-                    <div className="space-y-4">
-                        <div className="flex flex-wrap gap-2">
-                            {display && (
-                                <Tooltip>
-                                    <TooltipTrigger asChild>
-                                        <Button size="icon-sm" variant="outline" aria-label={t("reader.fullText")} onClick={() => props.onFullText(display)}>
-                                            <FileText/>
-                                        </Button>
-                                    </TooltipTrigger>
-                                    <TooltipContent>
-                                        <p>{t("reader.fullText")}</p>
-                                    </TooltipContent>
-                                </Tooltip>
-                            )}
-                            {display && (
-                                <Tooltip>
-                                    <TooltipTrigger asChild>
-                                        <Button
-                                            size="icon-sm"
-                                            variant="outline"
-                                            aria-label={isRead ? t("reader.markUnread") : t("reader.markRead")}
-                                            onClick={() => isRead ? props.onMarkUnread(display) : props.onMarkRead(display)}
-                                        >
-                                            {isRead ? <CircleDot/> : <CheckCheck/>}
-                                        </Button>
-                                    </TooltipTrigger>
-                                    <TooltipContent>
-                                        <p>{isRead ? t("reader.markUnread") : t("reader.markRead")}</p>
-                                    </TooltipContent>
-                                </Tooltip>
-                            )}
-                            {display && (
-                                <Tooltip>
-                                    <TooltipTrigger asChild>
-                                        <Button size="icon-sm" variant="destructive" aria-label={t("common.delete")} onClick={() => props.onDelete(display)}>
-                                            <Trash2/>
-                                        </Button>
-                                    </TooltipTrigger>
-                                    <TooltipContent>
-                                        <p>{t("common.delete")}</p>
-                                    </TooltipContent>
-                                </Tooltip>
-                            )}
-                        </div>
-                        <div>
-                            {link ? (
-                                <RssLink link={link}/>
-                            ) : (
-                                <span>{t("reader.linkNotAvailable")}</span>
-                            )}
-                        </div>
-                        {props.fullTextLoading && <div>{t("reader.loadingFullText")}</div>}
-                        {props.fullTextError && <div className="text-destructive">{props.fullTextError}</div>}
-                        {props.fullText && (
-                            <div className="space-y-2">
-                                <div className="whitespace-pre-wrap">{props.fullText.text}</div>
-                                {props.fullText.truncated && (
-                                    <p className="text-xs text-muted-foreground">{t("reader.fullTextTruncated")}</p>
-                                )}
-                            </div>
+        <ErrorBoundary fallback={<div>{t("reader.errorLoading")}</div>}>
+            <div className="space-y-4">
+                <div className="flex flex-wrap gap-2">
+                    {display && (
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button size="icon-sm" variant="outline" aria-label={t("reader.fullText")} onClick={() => props.onFullText(display)}>
+                                    <FileText/>
+                                </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p>{t("reader.fullText")}</p>
+                            </TooltipContent>
+                        </Tooltip>
+                    )}
+                    {display && (
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button
+                                    size="icon-sm"
+                                    variant="outline"
+                                    aria-label={isRead ? t("reader.markUnread") : t("reader.markRead")}
+                                    onClick={() => isRead ? props.onMarkUnread(display) : props.onMarkRead(display)}
+                                >
+                                    {isRead ? <CircleDot/> : <CheckCheck/>}
+                                </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p>{isRead ? t("reader.markUnread") : t("reader.markRead")}</p>
+                            </TooltipContent>
+                        </Tooltip>
+                    )}
+                    {display && (
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button size="icon-sm" variant="destructive" aria-label={t("common.delete")} onClick={() => props.onDelete(display)}>
+                                    <Trash2/>
+                                </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p>{t("common.delete")}</p>
+                            </TooltipContent>
+                        </Tooltip>
+                    )}
+                </div>
+                <div>
+                    {link ? (
+                        <RssLink link={link}/>
+                    ) : (
+                        <span>{t("reader.linkNotAvailable")}</span>
+                    )}
+                </div>
+                {props.fullTextLoading && <div>{t("reader.loadingFullText")}</div>}
+                {props.fullTextError && <div className="text-destructive">{props.fullTextError}</div>}
+                {props.fullText && (
+                    <div className="space-y-2">
+                        <div className="whitespace-pre-wrap">{props.fullText.text}</div>
+                        {props.fullText.truncated && (
+                            <p className="text-xs text-muted-foreground">{t("reader.fullTextTruncated")}</p>
                         )}
-                        <div>
-                            {display ? (
-                                description
-                            ) : (
-                                <span>{t("reader.noDescription")}</span>
-                            )}
-                        </div>
                     </div>
-                </Suspense>
-            </ErrorBoundary>
-        </>
+                )}
+                <div>
+                    {display ? (
+                        description
+                    ) : (
+                        <span>{t("reader.noDescription")}</span>
+                    )}
+                </div>
+            </div>
+        </ErrorBoundary>
     );
 }
 

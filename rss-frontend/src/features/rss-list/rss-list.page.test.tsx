@@ -5,6 +5,7 @@ import { Component as RssListPage } from "@/features/rss-list/rss-list.page.tsx"
 import { LayoutSwitcher } from "@/shared/ui/components/layout/layout-switcher.tsx";
 import * as api from "@/shared/api/api.ts";
 import { useAppConfigStore } from "@/shared/storage/app-config-store.ts";
+import { useRssContentStore } from "@/shared/storage/rss-content-store.ts";
 import { useRssListAllStore } from "@/shared/storage/rss-list-all-store.ts";
 import { useSettingsStore } from "@/shared/storage/settings-store.ts";
 import { userConfigStore } from "@/shared/storage/user-config-store.ts";
@@ -139,6 +140,8 @@ beforeEach(() => {
   currentSettings.layout = "three";
   useSettingsStore.getState().getUserSettings.setValue({ ...currentSettings });
   userConfigStore.getState().getUserConfig.setValue(userConfig);
+  useRssContentStore.setState({ rssId: null });
+  useRssContentStore.getState().rss.setValue(null);
   vi.mocked(api.getRssById).mockImplementation(async (id: number) => items.find((i) => i.id === id) ?? items[0]);
 });
 
@@ -395,7 +398,12 @@ describe("reader page", () => {
   });
 
   it("shows an empty feed list instead of crashing when there is no user config", async () => {
-    userConfigStore.getState().getUserConfig.setValue(null);
+    // `setState`, not `setValue`: leo-query compares the new value against the value the
+    // query was created with, so now that the query starts from `initialValue: null`
+    // (DEF-72) a `setValue(null)` looks like a no-op and leaves the fixture in place.
+    userConfigStore.setState((s) => ({
+      getUserConfig: {...s.getUserConfig, value: null, error: undefined, isLoading: false, __needsLoad: false},
+    }));
 
     renderPage();
 
@@ -404,5 +412,57 @@ describe("reader page", () => {
     expect(feeds.getByRole("option", { name: /All feeds/ })).toBeInTheDocument();
     expect(feeds.queryByRole("option", { name: /Feed One/ })).not.toBeInTheDocument();
     expect(screen.getByText("Beta story")).toBeInTheDocument();
+  });
+
+  it("shows an error with retry in the headlines column when the list query fails, keeping feeds alive", async () => {
+    // The error state leo-query leaves behind after its retries are exhausted: no
+    // value, an error, and no pending load — the page must render it, not crash (DEF-38).
+    useRssListAllStore.setState((s) => ({
+      getRssList: { ...s.getRssList, value: undefined, error: new Error("boom"), isLoading: false, __needsLoad: false },
+    }));
+
+    renderPage();
+
+    expect(await screen.findByText("Could not load headlines.")).toBeInTheDocument();
+    // DEF-39: feed navigation comes from the user config query and survives the failure.
+    const feeds = within(screen.getByRole("listbox", { name: "Feeds" }));
+    expect(feeds.getByText("Feed One")).toBeInTheDocument();
+    expect(feeds.getByText("Feed Two")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(await screen.findByText("Beta story")).toBeInTheDocument();
+    expect(screen.queryByText("Could not load headlines.")).not.toBeInTheDocument();
+  });
+
+  it("shows an error with retry in the feeds column when the user config query fails, keeping headlines alive", async () => {
+    userConfigStore.setState((s) => ({
+      getUserConfig: { ...s.getUserConfig, value: null, error: new Error("boom"), isLoading: false, __needsLoad: false },
+    }));
+
+    renderPage();
+
+    const feeds = within(screen.getByRole("listbox", { name: "Feeds" }));
+    expect(await feeds.findByText("Could not load feeds.")).toBeInTheDocument();
+    expect(screen.getByText("Beta story")).toBeInTheDocument();
+
+    fireEvent.click(feeds.getByRole("button", { name: "Retry" }));
+    await waitFor(() => expect(feeds.queryByText("Could not load feeds.")).not.toBeInTheDocument());
+    expect(feeds.getByText("Feed One")).toBeInTheDocument();
+  });
+
+  it("shows an error with retry in the content panel when the item query fails, keeping the list alive", async () => {
+    // The rssId is pre-set so selecting the first headline does not re-trigger the
+    // query and mask the error state before it can be asserted.
+    useRssContentStore.setState({ rssId: 2 });
+    useRssContentStore.setState((s) => ({
+      rss: { ...s.rss, value: null, error: new Error("boom"), isLoading: false, __needsLoad: false },
+    }));
+
+    renderPage();
+
+    expect(await screen.findByText("Error loading ...")).toBeInTheDocument();
+    // DEF-40: only the content panel failed — the headline list is intact.
+    const headlines = screen.getByRole("listbox", { name: "Headlines" });
+    expect(headlines.querySelectorAll('[role="option"]')).toHaveLength(3);
   });
 });

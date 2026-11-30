@@ -18,3 +18,6 @@ export const useUserStore = create<UserStore>(() => ({
 }));
 
 export const useUserStoreAsync = hook(useUserStore);
+// Non-suspense variant for the header: a failed GET /user/find must leave the profile
+// selector empty rather than blank the whole app.
+export const useUserStoreValue = hook(useUserStore, false);

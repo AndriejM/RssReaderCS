@@ -1,5 +1,5 @@
-import {useUserStoreAsync} from "@/shared/storage/user-store.ts";
-import {useAppConfigStore, useAppConfigStoreAsync} from "@/shared/storage/app-config-store.ts";
+import {useUserStoreValue} from "@/shared/storage/user-store.ts";
+import {useAppConfigStore, useAppConfigStoreValue} from "@/shared/storage/app-config-store.ts";
 import {
   Select,
   SelectContent,
@@ -11,8 +11,10 @@ import {useI18n} from "@/shared/i18n/use-i18n.ts";
 
 export function UserSelector() {
   const {t} = useI18n();
-  const user = useUserStoreAsync((state) => state.getUser);
-  const appConfig = useAppConfigStoreAsync((state) => state.appConfig);
+  // Non-suspense reads: the selector lives in the header above every page, so a failed
+  // GET /user/find or /app-config/get must leave it empty, not blank the whole app.
+  const {value: users} = useUserStoreValue((state) => state.getUser);
+  const {value: appConfig} = useAppConfigStoreValue((state) => state.appConfig);
   const setCurrentUser = useAppConfigStore((state) => state.setCurrentUser.trigger);
 
   function refreshPage(){
@@ -31,7 +33,7 @@ export function UserSelector() {
           <SelectValue placeholder={t("nav.profile")}/>
         </SelectTrigger>
         <SelectContent>
-          {user.map((u) => {
+          {(users ?? []).map((u) => {
                 return (
                     <SelectItem key={u.id} value={u.id.toString()}>{u.userName}</SelectItem>
                 )
