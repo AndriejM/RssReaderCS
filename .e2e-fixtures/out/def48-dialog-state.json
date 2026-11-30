@@ -1,0 +1,89 @@
+{
+ "steps": [
+  {
+   "label": "1 после сабмита",
+   "s": {
+    "dialogs": 1,
+    "msgs": 2,
+    "dialogMsgs": 2,
+    "values": [
+     "Q",
+     "not-a-url",
+     "",
+     "",
+     ""
+    ],
+    "invalid": 2
+   }
+  },
+  {
+   "label": "2 после Escape",
+   "s": {
+    "dialogs": 0,
+    "msgs": 0,
+    "dialogMsgs": 0,
+    "values": [],
+    "invalid": 0
+   }
+  },
+  {
+   "label": "3 повторное открытие",
+   "s": {
+    "dialogs": 1,
+    "msgs": 0,
+    "dialogMsgs": 0,
+    "values": [
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "invalid": 0
+   }
+  },
+  {
+   "label": "4 сабмит пустой",
+   "s": {
+    "dialogs": 1,
+    "msgs": 2,
+    "dialogMsgs": 2,
+    "values": [
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "invalid": 2
+   }
+  },
+  {
+   "label": "5 после Отмена",
+   "s": {
+    "dialogs": 0,
+    "msgs": 0,
+    "dialogMsgs": 0,
+    "values": [],
+    "invalid": 0
+   }
+  },
+  {
+   "label": "6 открытие после Отмена",
+   "s": {
+    "dialogs": 1,
+    "msgs": 0,
+    "dialogMsgs": 0,
+    "values": [
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "invalid": 0
+   }
+  }
+ ],
+ "finishedAt": "2026-11-30T19:23:37.736Z"
+}

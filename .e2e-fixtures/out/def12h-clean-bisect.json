@@ -1,0 +1,131 @@
+{
+ "steps": [
+  {
+   "label": "A name",
+   "native": {
+    "check": true,
+    "bad": [],
+    "values": [
+     "text=Q",
+     "text=",
+     "text=",
+     "number=",
+     "number="
+    ]
+   },
+   "after": {
+    "ev": [
+     "submit"
+    ],
+    "msgs": 2,
+    "invalid": 2
+   }
+  },
+  {
+   "label": "B name+url",
+   "native": {
+    "check": true,
+    "bad": [],
+    "values": [
+     "text=Q",
+     "text=not-a-url",
+     "text=",
+     "number=",
+     "number="
+    ]
+   },
+   "after": {
+    "ev": [
+     "submit"
+    ],
+    "msgs": 2,
+    "invalid": 2
+   }
+  },
+  {
+   "label": "C +cron",
+   "native": {
+    "check": true,
+    "bad": [],
+    "values": [
+     "text=Q",
+     "text=not-a-url",
+     "text=abc",
+     "number=",
+     "number="
+    ]
+   },
+   "after": {
+    "ev": [
+     "submit"
+    ],
+    "msgs": 3,
+    "invalid": 3
+   }
+  },
+  {
+   "label": "D +minutes=-1",
+   "native": {
+    "check": false,
+    "bad": [
+     "refreshMinutes"
+    ],
+    "values": [
+     "text=Q",
+     "text=not-a-url",
+     "text=abc",
+     "number=-1",
+     "number="
+    ]
+   },
+   "after": {
+    "ev": [],
+    "msgs": 0,
+    "invalid": 0
+   }
+  },
+  {
+   "label": "E minutes=-1 only",
+   "native": {
+    "check": false,
+    "bad": [
+     "refreshMinutes"
+    ],
+    "values": [
+     "text=",
+     "text=",
+     "text=",
+     "number=-1",
+     "number="
+    ]
+   },
+   "after": {
+    "ev": [],
+    "msgs": 0,
+    "invalid": 0
+   }
+  },
+  {
+   "label": "F url + minutes=-1",
+   "native": {
+    "check": false,
+    "bad": [
+     "refreshMinutes"
+    ],
+    "values": [
+     "text=",
+     "text=not-a-url",
+     "text=",
+     "number=-1",
+     "number="
+    ]
+   },
+   "after": {
+    "ev": [],
+    "msgs": 0,
+    "invalid": 0
+   }
+  }
+ ],
+ "finishedAt": "2026-11-30T19:14:41.771Z"
+}

@@ -1,0 +1,84 @@
+{
+ "setup": {
+  "form": true,
+  "formsInDialog": 1,
+  "formsInDoc": 1,
+  "btnType": "submit",
+  "btnDisabled": false,
+  "btnFormAttr": null,
+  "btnParentTag": "DIV.flex flex-col-revers",
+  "portalParent": "body",
+  "rootChildren": [
+   "DIV#"
+  ],
+  "dialogParentTag": "BODY"
+ },
+ "afterClick": {
+  "ev": [
+   "btn click(prevented=false,form=space-y-8)",
+   "submit(trusted=true,prevented=false)"
+  ],
+  "msgs": 2
+ },
+ "afterRequestSubmit": {
+  "ev": [
+   "btn click(prevented=false,form=space-y-8)",
+   "submit(trusted=true,prevented=false)",
+   "submit(trusted=true,prevented=false)"
+  ],
+  "msgs": 2
+ },
+ "afterPwClick": {
+  "ev": [
+   "btn click(prevented=false,form=space-y-8)",
+   "submit(trusted=true,prevented=false)",
+   "submit(trusted=true,prevented=false)",
+   "btn click(prevented=false,form=space-y-8)",
+   "submit(trusted=true,prevented=false)"
+  ],
+  "msgs": 2
+ },
+ "dbg": [
+  "[dbg12] FormMessage cleanMinutes null",
+  "[dbg12] FormMessage cleanMinutes null",
+  "[dbg12] state {\"e\":{\"name\":{\"message\":\"Название должно быть не короче 2 символов.\",\"type\":\"too_small\",\"ref\":{}},\"url\":{\"message\":\"Введите корректный url.\",\"type\":\"invalid_format\",\"ref\":{}}},\"s\":true,\"",
+  "[dbg12] FormMessage name {\"message\":\"Название должно быть не короче 2 символов.\",\"type\":\"too_small\",\"ref\":{}}",
+  "[dbg12] FormMessage name {\"message\":\"Название должно быть не короче 2 символов.\",\"type\":\"too_small\",\"ref\":{}}",
+  "[dbg12] react click in form",
+  "[dbg12] FormMessage name {\"message\":\"Название должно быть не короче 2 символов.\",\"type\":\"too_small\",\"ref\":{}}",
+  "[dbg12] FormMessage name {\"message\":\"Название должно быть не короче 2 символов.\",\"type\":\"too_small\",\"ref\":{}}",
+  "[dbg12] FormMessage url {\"message\":\"Введите корректный url.\",\"type\":\"invalid_format\",\"ref\":{}}",
+  "[dbg12] FormMessage url {\"message\":\"Введите корректный url.\",\"type\":\"invalid_format\",\"ref\":{}}",
+  "[dbg12] FormMessage refreshCronExpression null",
+  "[dbg12] FormMessage refreshCronExpression null",
+  "[dbg12] FormMessage refreshMinutes null",
+  "[dbg12] FormMessage refreshMinutes null",
+  "[dbg12] FormMessage cleanMinutes null",
+  "[dbg12] FormMessage cleanMinutes null",
+  "[dbg12] state {\"e\":{\"name\":{\"message\":\"Название должно быть не короче 2 символов.\",\"type\":\"too_small\",\"ref\":{}},\"url\":{\"message\":\"Введите корректный url.\",\"type\":\"invalid_format\",\"ref\":{}}},\"s\":true,\"",
+  "[dbg12] invalid {\"name\":{\"message\":\"Название должно быть не короче 2 символов.\",\"type\":\"too_small\",\"ref\":{}},\"url\":{\"message\":\"Введите корректный url.\",\"type\":\"invalid_format\",\"ref\":{}}}",
+  "[dbg12] FormMessage name {\"message\":\"Название должно быть не короче 2 символов.\",\"type\":\"too_small\",\"ref\":{}}",
+  "[dbg12] FormMessage name {\"message\":\"Название должно быть не короче 2 символов.\",\"type\":\"too_small\",\"ref\":{}}",
+  "[dbg12] FormMessage url {\"message\":\"Введите корректный url.\",\"type\":\"invalid_format\",\"ref\":{}}",
+  "[dbg12] FormMessage url {\"message\":\"Введите корректный url.\",\"type\":\"invalid_format\",\"ref\":{}}",
+  "[dbg12] FormMessage refreshCronExpression null",
+  "[dbg12] FormMessage refreshCronExpression null",
+  "[dbg12] FormMessage refreshMinutes null",
+  "[dbg12] FormMessage refreshMinutes null",
+  "[dbg12] FormMessage cleanMinutes null",
+  "[dbg12] FormMessage cleanMinutes null",
+  "[dbg12] state {\"e\":{\"name\":{\"message\":\"Название должно быть не короче 2 символов.\",\"type\":\"too_small\",\"ref\":{}},\"url\":{\"message\":\"Введите корректный url.\",\"type\":\"invalid_format\",\"ref\":{}}},\"s\":true,\"",
+  "[dbg12] FormMessage name {\"message\":\"Название должно быть не короче 2 символов.\",\"type\":\"too_small\",\"ref\":{}}",
+  "[dbg12] FormMessage name {\"message\":\"Название должно быть не короче 2 символов.\",\"type\":\"too_small\",\"ref\":{}}",
+  "[dbg12] FormMessage url {\"message\":\"Введите корректный url.\",\"type\":\"invalid_format\",\"ref\":{}}",
+  "[dbg12] FormMessage url {\"message\":\"Введите корректный url.\",\"type\":\"invalid_format\",\"ref\":{}}",
+  "[dbg12] FormMessage refreshCronExpression null",
+  "[dbg12] FormMessage refreshCronExpression null",
+  "[dbg12] FormMessage refreshMinutes null",
+  "[dbg12] FormMessage refreshMinutes null",
+  "[dbg12] FormMessage cleanMinutes null",
+  "[dbg12] FormMessage cleanMinutes null",
+  "[dbg12] state {\"e\":{\"name\":{\"message\":\"Название должно быть не короче 2 символов.\",\"type\":\"too_small\",\"ref\":{}},\"url\":{\"message\":\"Введите корректный url.\",\"type\":\"invalid_format\",\"ref\":{}}},\"s\":true,\""
+ ],
+ "finishedAt": "2026-11-30T18:54:05.638Z"
+}

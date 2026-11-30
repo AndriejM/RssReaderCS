@@ -1,0 +1,141 @@
+{
+ "steps": [
+  {
+   "t": 500,
+   "hidden": {
+    "present": false,
+    "vis": "visible"
+   }
+  },
+  {
+   "t": 1500,
+   "hidden": {
+    "present": false,
+    "vis": "visible"
+   }
+  },
+  {
+   "t": 3000,
+   "hidden": {
+    "present": false,
+    "vis": "visible"
+   }
+  }
+ ],
+ "visibilityBeforeSubmit": "visible",
+ "afterFocus": {
+  "present": false,
+  "vis": "visible"
+ },
+ "saved": [
+  {
+   "id": 1,
+   "userConfigPayload": {
+    "defaultCronExpression": null,
+    "groups": [
+     {
+      "uuid": "fcebb29b-4ffd-45c5-a942-e4dab1b11b2a",
+      "name": "Torrents",
+      "rssConfigs": [
+       {
+        "uuid": "2463e11b-181a-4ed4-aaa6-e1ecb68bd3bd",
+        "name": "Rutor",
+        "url": "http://alt.rutor.info/rss.php?full=1",
+        "refreshCronExpression": "",
+        "refreshMinutes": 15,
+        "cleanMinutes": 2400,
+        "icon": "http://alt.rutor.info/favicon.ico",
+        "lastCheckedAt": "2026-11-30T20:34:36.4705326",
+        "lastOkAt": "2026-11-30T20:34:36.4705326",
+        "lastErrorAt": null,
+        "lastErrorCode": null,
+        "lastErrorParams": null,
+        "lastErrorMessage": null,
+        "fetchFailureCount": 0,
+        "nextRunAt": "2026-11-30T20:49:35.4219469",
+        "nextRetryAt": null,
+        "etag": null,
+        "lastModified": null,
+        "lastFetchedAt": "2026-11-30T20:34:36.4705326"
+       },
+       {
+        "uuid": "754f6ed3-f757-49d6-87c3-e3aa41dc2a84",
+        "name": "HARNESS DEF-13",
+        "url": "http://localhost:8081/feed-ok.xml",
+        "refreshCronExpression": "",
+        "refreshMinutes": null,
+        "cleanMinutes": null,
+        "icon": null,
+        "lastCheckedAt": null,
+        "lastOkAt": null,
+        "lastErrorAt": null,
+        "lastErrorCode": null,
+        "lastErrorParams": null,
+        "lastErrorMessage": null,
+        "fetchFailureCount": null,
+        "nextRunAt": null,
+        "nextRetryAt": null,
+        "etag": null,
+        "lastModified": null,
+        "lastFetchedAt": null
+       },
+       {
+        "uuid": "d2bb6195-c81f-49aa-b9e4-da0fc376028f",
+        "name": "NNM-Club",
+        "url": "http://nnmclub.to/forum/rssp.xml",
+        "refreshCronExpression": "",
+        "refreshMinutes": 15,
+        "cleanMinutes": 2400,
+        "icon": "http://nnmclub.to/favicon.ico",
+        "lastCheckedAt": "2026-11-30T20:34:35.6070629",
+        "lastOkAt": "2026-11-30T20:34:35.6070629",
+        "lastErrorAt": null,
+        "lastErrorCode": null,
+        "lastErrorParams": null,
+        "lastErrorMessage": null,
+        "fetchFailureCount": 0,
+        "nextRunAt": "2026-11-30T20:49:35.4229465",
+        "nextRetryAt": null,
+        "etag": "\"6b0dcd59-14581\"",
+        "lastModified": "Mon, 30 Nov 2026 19:24:09 GMT",
+        "lastFetchedAt": "2026-11-30T20:31:59.6633146"
+       }
+      ]
+     }
+    ],
+    "settings": {
+     "language": "ru",
+     "layout": "three",
+     "readTtlDays": 7,
+     "firstFeedDone": false,
+     "sound": false,
+     "soundFile": null,
+     "soundVolume": 50,
+     "showMessage": true,
+     "fontScales": {
+      "feeds": 100,
+      "headlines": 100,
+      "content": 100
+     },
+     "columnWidths": {
+      "feeds": 376,
+      "headlines": 420
+     },
+     "rowHeights": {
+      "headlines": 72,
+      "content": 474
+     }
+    }
+   },
+   "userName": "DEFAULT"
+  }
+ ],
+ "renameApplied": false,
+ "restoredIds": [
+  {
+   "id": 1,
+   "status": 200
+  }
+ ],
+ "finishedAt": "2026-11-30T19:34:39.312Z"
+}

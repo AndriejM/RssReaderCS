@@ -1,0 +1,447 @@
+{
+ "buttons": [
+  "Читалка",
+  "Настройки",
+  "Переключить тему",
+  "Новый профиль",
+  "Переименовать профиль",
+  "Удалить профиль",
+  "Добавить группу",
+  "Экспорт",
+  "Импорт",
+  "Забыть прочитанное",
+  "Изменить конфигурацию приложения"
+ ],
+ "lang": "ru",
+ "addBtn": {
+  "found": true,
+  "label": "Добавить rss-ленту"
+ },
+ "ids": [
+  "_r_2o_-form-item",
+  "_r_2p_-form-item",
+  "_r_2q_-form-item",
+  "_r_2r_-form-item",
+  "_r_2s_-form-item"
+ ],
+ "beforeSubmit": {
+  "open": true,
+  "messages": [],
+  "messageCount": 0,
+  "items": [
+   {
+    "label": "Название",
+    "value": "Q",
+    "ariaInvalid": "false",
+    "describedby": "_r_2o_-form-item-description",
+    "msgText": null,
+    "labelDataError": "false"
+   },
+   {
+    "label": "Url",
+    "value": "not-a-url",
+    "ariaInvalid": "false",
+    "describedby": "_r_2p_-form-item-description",
+    "msgText": null,
+    "labelDataError": "false"
+   },
+   {
+    "label": "Cron-выражение",
+    "value": "abc",
+    "ariaInvalid": "false",
+    "describedby": "_r_2q_-form-item-description",
+    "msgText": null,
+    "labelDataError": "false"
+   },
+   {
+    "label": "Обновление, минут",
+    "value": "-1",
+    "ariaInvalid": "false",
+    "describedby": "_r_2r_-form-item-description",
+    "msgText": null,
+    "labelDataError": "false"
+   },
+   {
+    "label": "Очистка, минут",
+    "value": "",
+    "ariaInvalid": "false",
+    "describedby": "_r_2s_-form-item-description",
+    "msgText": null,
+    "labelDataError": "false"
+   }
+  ],
+  "dialogText": "Добавить rss-ленту Добавить rss-ленту Название Введите название rss. Url Введите url rss. Cron-выражение Введите cron-выражение обновления. Обновление, минут Необязательная замена интервала обновления. Очистка, минут Необязательная замена очистки для фида. Отмена Добавить Закрыть"
+ },
+ "formIdentity": {
+  "formInDom": true,
+  "sameNode": true,
+  "btnFormIsDialogForm": true,
+  "btnFormClass": "space-y-8",
+  "formsInDialog": 1,
+  "formsInDoc": 1,
+  "formResetAttr": false
+ },
+ "clickInfo": {
+  "dialogs": 1,
+  "dialogParent": "BODY",
+  "hasForm": true,
+  "btns": [
+   "button:Отмена",
+   "submit:Добавить",
+   "button:Закрыть"
+  ],
+  "clicked": true,
+  "after": {
+   "connected": true,
+   "owner": "space-y-8",
+   "disabled": false,
+   "formNoValidate": true
+  }
+ },
+ "samples": [
+  {
+   "t": 2582,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 2650,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 2713,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 2776,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 2852,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 2916,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 2979,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3042,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3118,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3180,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3243,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3305,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3367,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3430,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3492,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3554,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3632,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3695,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3757,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3821,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3882,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 3946,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 4022,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 4084,
+   "msgs": 4,
+   "invalid": 4
+  },
+  {
+   "t": 4147,
+   "msgs": 4,
+   "invalid": 4
+  }
+ ],
+ "afterButton": {
+  "open": true,
+  "messages": [
+   {
+    "id": "_r_2o_-form-item-message",
+    "text": "Название должно быть не короче 2 символов.",
+    "visible": true
+   },
+   {
+    "id": "_r_2p_-form-item-message",
+    "text": "Введите корректный url.",
+    "visible": true
+   },
+   {
+    "id": "_r_2q_-form-item-message",
+    "text": "Cron-выражение некорректно.",
+    "visible": true
+   },
+   {
+    "id": "_r_2r_-form-item-message",
+    "text": "Invalid string: must match pattern /^\\d+$/",
+    "visible": true
+   }
+  ],
+  "messageCount": 4,
+  "items": [
+   {
+    "label": "Название",
+    "value": "Q",
+    "ariaInvalid": "true",
+    "describedby": "_r_2o_-form-item-description _r_2o_-form-item-message",
+    "msgText": "Название должно быть не короче 2 символов.",
+    "labelDataError": "true"
+   },
+   {
+    "label": "Url",
+    "value": "not-a-url",
+    "ariaInvalid": "true",
+    "describedby": "_r_2p_-form-item-description _r_2p_-form-item-message",
+    "msgText": "Введите корректный url.",
+    "labelDataError": "true"
+   },
+   {
+    "label": "Cron-выражение",
+    "value": "abc",
+    "ariaInvalid": "true",
+    "describedby": "_r_2q_-form-item-description _r_2q_-form-item-message",
+    "msgText": "Cron-выражение некорректно.",
+    "labelDataError": "true"
+   },
+   {
+    "label": "Обновление, минут",
+    "value": "-1",
+    "ariaInvalid": "true",
+    "describedby": "_r_2r_-form-item-description _r_2r_-form-item-message",
+    "msgText": "Invalid string: must match pattern /^\\d+$/",
+    "labelDataError": "true"
+   },
+   {
+    "label": "Очистка, минут",
+    "value": "",
+    "ariaInvalid": "false",
+    "describedby": "_r_2s_-form-item-description",
+    "msgText": null,
+    "labelDataError": "false"
+   }
+  ],
+  "dialogText": "Добавить rss-ленту Добавить rss-ленту Название Введите название rss. Название должно быть не короче 2 символов. Url Введите url rss. Введите корректный url. Cron-выражение Введите cron-выражение обновления. Cron-выражение некорректно. Обновление, минут Необязательная замена интервала обновления. Invalid string: must match pattern /^\\d+$/ Очистка, минут Необязательная замена очистки для фида. Отмен"
+ },
+ "ev": [
+  "doc click(target=BUTTON.submit, prevented=false, bubbles=true)",
+  "early submit(prevented=false)",
+  "late submit(prevented=false)"
+ ],
+ "reqsAfterButton": 0,
+ "afterEnter": {
+  "open": true,
+  "messages": [
+   {
+    "id": "_r_2o_-form-item-message",
+    "text": "Название должно быть не короче 2 символов.",
+    "visible": true
+   },
+   {
+    "id": "_r_2p_-form-item-message",
+    "text": "Введите корректный url.",
+    "visible": true
+   },
+   {
+    "id": "_r_2q_-form-item-message",
+    "text": "Cron-выражение некорректно.",
+    "visible": true
+   },
+   {
+    "id": "_r_2r_-form-item-message",
+    "text": "Invalid string: must match pattern /^\\d+$/",
+    "visible": true
+   }
+  ],
+  "messageCount": 4,
+  "items": [
+   {
+    "label": "Название",
+    "value": "Q",
+    "ariaInvalid": "true",
+    "describedby": "_r_2o_-form-item-description _r_2o_-form-item-message",
+    "msgText": "Название должно быть не короче 2 символов.",
+    "labelDataError": "true"
+   },
+   {
+    "label": "Url",
+    "value": "not-a-url",
+    "ariaInvalid": "true",
+    "describedby": "_r_2p_-form-item-description _r_2p_-form-item-message",
+    "msgText": "Введите корректный url.",
+    "labelDataError": "true"
+   },
+   {
+    "label": "Cron-выражение",
+    "value": "abc",
+    "ariaInvalid": "true",
+    "describedby": "_r_2q_-form-item-description _r_2q_-form-item-message",
+    "msgText": "Cron-выражение некорректно.",
+    "labelDataError": "true"
+   },
+   {
+    "label": "Обновление, минут",
+    "value": "-1",
+    "ariaInvalid": "true",
+    "describedby": "_r_2r_-form-item-description _r_2r_-form-item-message",
+    "msgText": "Invalid string: must match pattern /^\\d+$/",
+    "labelDataError": "true"
+   },
+   {
+    "label": "Очистка, минут",
+    "value": "",
+    "ariaInvalid": "false",
+    "describedby": "_r_2s_-form-item-description",
+    "msgText": null,
+    "labelDataError": "false"
+   }
+  ],
+  "dialogText": "Добавить rss-ленту Добавить rss-ленту Название Введите название rss. Название должно быть не короче 2 символов. Url Введите url rss. Введите корректный url. Cron-выражение Введите cron-выражение обновления. Cron-выражение некорректно. Обновление, минут Необязательная замена интервала обновления. Invalid string: must match pattern /^\\d+$/ Очистка, минут Необязательная замена очистки для фида. Отмен"
+ },
+ "afterFixUrl": {
+  "open": true,
+  "messages": [
+   {
+    "id": "_r_2o_-form-item-message",
+    "text": "Название должно быть не короче 2 символов.",
+    "visible": true
+   },
+   {
+    "id": "_r_2q_-form-item-message",
+    "text": "Cron-выражение некорректно.",
+    "visible": true
+   },
+   {
+    "id": "_r_2r_-form-item-message",
+    "text": "Invalid string: must match pattern /^\\d+$/",
+    "visible": true
+   }
+  ],
+  "messageCount": 3,
+  "items": [
+   {
+    "label": "Название",
+    "value": "Q",
+    "ariaInvalid": "true",
+    "describedby": "_r_2o_-form-item-description _r_2o_-form-item-message",
+    "msgText": "Название должно быть не короче 2 символов.",
+    "labelDataError": "true"
+   },
+   {
+    "label": "Url",
+    "value": "http://localhost:808",
+    "ariaInvalid": "false",
+    "describedby": "_r_2p_-form-item-description",
+    "msgText": null,
+    "labelDataError": "false"
+   },
+   {
+    "label": "Cron-выражение",
+    "value": "abc",
+    "ariaInvalid": "true",
+    "describedby": "_r_2q_-form-item-description _r_2q_-form-item-message",
+    "msgText": "Cron-выражение некорректно.",
+    "labelDataError": "true"
+   },
+   {
+    "label": "Обновление, минут",
+    "value": "-1",
+    "ariaInvalid": "true",
+    "describedby": "_r_2r_-form-item-description _r_2r_-form-item-message",
+    "msgText": "Invalid string: must match pattern /^\\d+$/",
+    "labelDataError": "true"
+   },
+   {
+    "label": "Очистка, минут",
+    "value": "",
+    "ariaInvalid": "false",
+    "describedby": "_r_2s_-form-item-description",
+    "msgText": null,
+    "labelDataError": "false"
+   }
+  ],
+  "dialogText": "Добавить rss-ленту Добавить rss-ленту Название Введите название rss. Название должно быть не короче 2 символов. Url Введите url rss. Cron-выражение Введите cron-выражение обновления. Cron-выражение некорректно. Обновление, минут Необязательная замена интервала обновления. Invalid string: must match pattern /^\\d+$/ Очистка, минут Необязательная замена очистки для фида. Отмена Добавить Закрыть"
+ },
+ "diag": {
+  "dialogs": 1,
+  "dom": 286
+ },
+ "errs": [],
+ "uncaught": 0,
+ "console": [
+  "warning: No `HydrateFallback` element provided to render during initial hydration"
+ ],
+ "dbg": [],
+ "finishedAt": "2026-11-30T19:18:52.394Z"
+}

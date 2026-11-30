@@ -1,0 +1,131 @@
+{
+ "steps": [
+  {
+   "label": "A: name only",
+   "native": {
+    "check": true,
+    "invalid": [],
+    "values": [
+     "text=Q",
+     "text=",
+     "text=",
+     "number=",
+     "number="
+    ]
+   },
+   "after": {
+    "ev": [
+     "submit"
+    ],
+    "msgs": 2,
+    "invalid": 2
+   }
+  },
+  {
+   "label": "B: name+url",
+   "native": {
+    "check": true,
+    "invalid": [],
+    "values": [
+     "text=Q",
+     "text=not-a-url",
+     "text=",
+     "number=",
+     "number="
+    ]
+   },
+   "after": {
+    "ev": [
+     "submit"
+    ],
+    "msgs": 2,
+    "invalid": 2
+   }
+  },
+  {
+   "label": "C: +cron",
+   "native": {
+    "check": true,
+    "invalid": [],
+    "values": [
+     "text=Q",
+     "text=not-a-url",
+     "text=abc",
+     "number=",
+     "number="
+    ]
+   },
+   "after": {
+    "ev": [
+     "submit"
+    ],
+    "msgs": 3,
+    "invalid": 3
+   }
+  },
+  {
+   "label": "D: +minutes",
+   "native": {
+    "check": false,
+    "invalid": [
+     "refreshMinutes"
+    ],
+    "values": [
+     "text=Q",
+     "text=not-a-url",
+     "text=abc",
+     "number=-1",
+     "number="
+    ]
+   },
+   "after": {
+    "ev": [],
+    "msgs": 4,
+    "invalid": 4
+   }
+  },
+  {
+   "label": "E: url only",
+   "native": {
+    "check": false,
+    "invalid": [
+     "refreshMinutes"
+    ],
+    "values": [
+     "text=Q",
+     "text=not-a-url",
+     "text=abc",
+     "number=-1",
+     "number="
+    ]
+   },
+   "after": {
+    "ev": [],
+    "msgs": 4,
+    "invalid": 4
+   }
+  },
+  {
+   "label": "F: minutes only",
+   "native": {
+    "check": false,
+    "invalid": [
+     "refreshMinutes"
+    ],
+    "values": [
+     "text=Q",
+     "text=not-a-url",
+     "text=abc",
+     "number=-1",
+     "number="
+    ]
+   },
+   "after": {
+    "ev": [],
+    "msgs": 4,
+    "invalid": 4
+   }
+  }
+ ],
+ "finishedAt": "2026-11-30T19:08:59.645Z"
+}

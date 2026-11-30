@@ -1,0 +1,140 @@
+{
+ "steps": [],
+ "openState": {
+  "overlay": 1,
+  "animIn": "enter",
+  "animDuration": "0.2s",
+  "transitionDuration": "0.2s",
+  "classes": "bg-background data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg duration-200 sm:max-w-[425px]"
+ },
+ "trace": {
+  "frames": 289,
+  "changes": [
+   {
+    "t": 0,
+    "dialog": "open/1/enter",
+    "overlay": "open/1"
+   },
+   {
+    "t": 151,
+    "dialog": null,
+    "overlay": null
+   }
+  ],
+  "last": {
+   "t": 2515,
+   "dialog": null,
+   "overlay": null
+  }
+ },
+ "saved": [
+  {
+   "id": 1,
+   "userConfigPayload": {
+    "defaultCronExpression": null,
+    "groups": [
+     {
+      "uuid": "fcebb29b-4ffd-45c5-a942-e4dab1b11b2a",
+      "name": "Torrents",
+      "rssConfigs": [
+       {
+        "uuid": "2463e11b-181a-4ed4-aaa6-e1ecb68bd3bd",
+        "name": "Rutor",
+        "url": "http://alt.rutor.info/rss.php?full=1",
+        "refreshCronExpression": "",
+        "refreshMinutes": 15,
+        "cleanMinutes": 2400,
+        "icon": "http://alt.rutor.info/favicon.ico",
+        "lastCheckedAt": "2026-11-30T20:36:07.3796095",
+        "lastOkAt": "2026-11-30T20:36:07.3796095",
+        "lastErrorAt": null,
+        "lastErrorCode": null,
+        "lastErrorParams": null,
+        "lastErrorMessage": null,
+        "fetchFailureCount": 0,
+        "nextRunAt": "2026-11-30T20:51:07.0768729",
+        "nextRetryAt": null,
+        "etag": null,
+        "lastModified": null,
+        "lastFetchedAt": "2026-11-30T20:36:07.3796095"
+       },
+       {
+        "uuid": "754f6ed3-f757-49d6-87c3-e3aa41dc2a84",
+        "name": "HARNESS DEF-13",
+        "url": "http://localhost:8081/feed-ok.xml",
+        "refreshCronExpression": "",
+        "refreshMinutes": null,
+        "cleanMinutes": null,
+        "icon": null,
+        "lastCheckedAt": null,
+        "lastOkAt": null,
+        "lastErrorAt": null,
+        "lastErrorCode": null,
+        "lastErrorParams": null,
+        "lastErrorMessage": null,
+        "fetchFailureCount": null,
+        "nextRunAt": null,
+        "nextRetryAt": null,
+        "etag": null,
+        "lastModified": null,
+        "lastFetchedAt": null
+       },
+       {
+        "uuid": "d2bb6195-c81f-49aa-b9e4-da0fc376028f",
+        "name": "NNM-Club",
+        "url": "http://nnmclub.to/forum/rssp.xml",
+        "refreshCronExpression": "",
+        "refreshMinutes": 15,
+        "cleanMinutes": 2400,
+        "icon": "http://nnmclub.to/favicon.ico",
+        "lastCheckedAt": "2026-11-30T20:36:07.2306082",
+        "lastOkAt": "2026-11-30T20:36:07.2306082",
+        "lastErrorAt": null,
+        "lastErrorCode": null,
+        "lastErrorParams": null,
+        "lastErrorMessage": null,
+        "fetchFailureCount": 0,
+        "nextRunAt": "2026-11-30T20:51:07.0778783",
+        "nextRetryAt": null,
+        "etag": "\"6b0dcd59-14581\"",
+        "lastModified": "Mon, 30 Nov 2026 19:24:09 GMT",
+        "lastFetchedAt": "2026-11-30T20:31:59.6633146"
+       }
+      ]
+     }
+    ],
+    "settings": {
+     "language": "ru",
+     "layout": "three",
+     "readTtlDays": 7,
+     "firstFeedDone": false,
+     "sound": false,
+     "soundFile": null,
+     "soundVolume": 50,
+     "showMessage": true,
+     "fontScales": {
+      "feeds": 100,
+      "headlines": 100,
+      "content": 100
+     },
+     "columnWidths": {
+      "feeds": 376,
+      "headlines": 420
+     },
+     "rowHeights": {
+      "headlines": 72,
+      "content": 474
+     }
+    }
+   },
+   "userName": "DEFAULT"
+  }
+ ],
+ "restoredIds": [
+  {
+   "id": 1,
+   "status": 200
+  }
+ ],
+ "finishedAt": "2026-11-30T19:36:09.713Z"
+}

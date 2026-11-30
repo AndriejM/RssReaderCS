@@ -1,0 +1,39 @@
+{
+ "steps": [
+  {
+   "label": "+300ms",
+   "s": {
+    "present": false
+   }
+  },
+  {
+   "label": "+700ms",
+   "s": {
+    "present": false
+   }
+  },
+  {
+   "label": "+1500ms",
+   "s": {
+    "present": false
+   }
+  },
+  {
+   "label": "+3000ms",
+   "s": {
+    "present": false
+   }
+  }
+ ],
+ "saveReqs": [
+  "POST http://localhost:8080/user-config/save"
+ ],
+ "saveStatuses": [
+  200
+ ],
+ "saved": null,
+ "savedHasFeed": false,
+ "restore": "no snapshot",
+ "afterRestore": false,
+ "finishedAt": "2026-11-30T19:32:02.494Z"
+}
