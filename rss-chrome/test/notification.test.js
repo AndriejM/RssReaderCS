@@ -12,7 +12,7 @@ after(() => {
 });
 
 function withStoredSettings(chrome, settings) {
-  chrome.storage.local.get = async () => ({settings});
+  chrome.__store.settings = settings;
 }
 
 function savedSettings(chrome) {

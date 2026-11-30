@@ -11,7 +11,11 @@ export function spy(impl = () => undefined) {
 }
 
 export function createChromeMock() {
+  // A real storage returns what was last written, and background.js reads the settings
+  // back after every poll — a fixed stub would hide those writes from the caller.
+  const store = {};
   const chrome = {
+    __store: store,
     runtime: {
       onInstalled: {addListener: spy()},
       onStartup: {addListener: spy()},
@@ -28,8 +32,8 @@ export function createChromeMock() {
     },
     storage: {
       local: {
-        get: spy(async () => ({})),
-        set: spy(async () => {}),
+        get: spy(async (key) => (key === undefined ? {...store} : {[key]: store[key]})),
+        set: spy(async (value) => Object.assign(store, value)),
       },
       onChanged: {addListener: spy()},
     },

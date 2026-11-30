@@ -33,10 +33,11 @@ chrome.action.onClicked.addListener(async (tab) => {
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message?.type !== MSG_POLL_NOW) return false;
 
+  // The settings are sent back in every case: after a failure the Options page has to
+  // show the new badge state, `lastCheckedAt` and `lastError`.
   void poll()
-    .then(loadSettings)
-    .then((settings) => sendResponse({ ok: true, settings }))
-    .catch((error) => sendResponse({ ok: false, error: error?.message ?? String(error) }));
+    .then(async (result) => sendResponse({ ...result, settings: await loadSettings() }))
+    .catch((error) => sendResponse({ ok: false, skipped: false, error: error?.message ?? String(error) }));
 
   return true;
 });
@@ -55,13 +56,19 @@ async function syncAlarm() {
   await chrome.alarms.create(ALARM_NAME, { periodInMinutes: settings.pollMinutes });
 }
 
+/**
+ * Result of one poll: `ok` only when the backend actually answered, `skipped` when there
+ * was nothing to ask. `poll()` never rejects — the alarm path calls it without a handler —
+ * so the caller has to read the result instead of assuming success (DEF-67).
+ */
 async function poll() {
   const settings = await loadSettings();
 
   if (!settings.userId || !settings.backendUrl) {
     await setBadge('');
     await saveSettings({ ...settings, lastError: null });
-    return;
+    const reason = settings.userId ? 'no backend URL configured' : 'no profile selected';
+    return { ok: false, skipped: true, error: `Nothing to check: ${reason}.` };
   }
 
   try {
@@ -87,13 +94,17 @@ async function poll() {
       await playSound(settings);
       if (settings.notificationsEnabled) await notifyUnread(unread - previous);
     }
+
+    return { ok: true, skipped: false, error: null };
   } catch (error) {
+    const message = error?.message ?? String(error);
     await saveSettings({
       ...settings,
       lastCheckedAt: new Date().toISOString(),
-      lastError: error?.message ?? String(error),
+      lastError: message,
     });
     await setBadge('?');
+    return { ok: false, skipped: false, error: message };
   }
 }
 

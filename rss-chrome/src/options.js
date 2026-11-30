@@ -1,4 +1,4 @@
-import { SOUND_FILES, loadSettings, saveSettings } from './lib/settings.js';
+import { SOUND_FILES, loadSettings, normalizeSettings, saveSettings } from './lib/settings.js';
 
 const MSG_POLL_NOW = 'rss-chrome:poll-now';
 
@@ -23,6 +23,9 @@ const els = {
 };
 
 let settings = await loadSettings();
+// False while the profile list is unknown (backend down, list not fetched yet). While it
+// is false the select cannot be trusted, and readForm() keeps the stored profile (DEF-66).
+let usersLoaded = false;
 
 els.soundFile.innerHTML = SOUND_FILES.map((file) => {
   const label = file.replace('media/', '').replace('.mp3', '');
@@ -33,34 +36,32 @@ render(settings);
 await loadUsers(settings.backendUrl);
 
 els.save.addEventListener('click', async () => {
-  const next = readForm();
-  await saveSettings(next);
-  settings = next;
-  render(settings);
-  await loadUsers(next.backendUrl);
+  if (!(await persistForm())) return;
+  await loadUsers(settings.backendUrl);
   setStatus('Saved.');
 });
 
 els.check.addEventListener('click', async () => {
-  const next = readForm();
-  await saveSettings(next);
-  settings = next;
+  if (!(await persistForm())) return;
   setStatus('Checking...');
 
   const response = await chrome.runtime.sendMessage({ type: MSG_POLL_NOW });
-  if (response?.ok) {
+  if (response?.settings) {
     settings = response.settings;
     render(settings);
+  }
+
+  if (response?.ok) {
     setStatus('Checked.');
+  } else if (response?.skipped) {
+    setStatus(response.error ?? 'Nothing to check.');
   } else {
-    setStatus(response?.error ?? 'Check failed.');
+    setStatus(`Check failed: ${response?.error ?? 'unknown error'}`);
   }
 });
 
 els.open.addEventListener('click', async () => {
-  const next = readForm();
-  await saveSettings(next);
-  settings = next;
+  if (!(await persistForm())) return;
   await chrome.tabs.create({ url: settings.frontendUrl || chrome.runtime.getURL('src/options.html') });
 });
 
@@ -92,12 +93,42 @@ function render(next) {
   els.lastError.textContent = next.lastError ?? '—';
 }
 
+/**
+ * Validates the URL fields before anything is written to storage. A rejected value used to
+ * be replaced by the built-in default inside `normalizeSettings`, so the page reported
+ * `Saved.` while the extension went on polling a different backend (DEF-65).
+ */
+function invalidUrlField() {
+  if (!els.backendUrl.checkValidity()) return 'Backend URL';
+  if (!els.frontendUrl.checkValidity()) return 'Frontend URL';
+  return null;
+}
+
+/** @returns {Promise<boolean>} false when the form was refused and nothing was saved. */
+async function persistForm() {
+  const invalid = invalidUrlField();
+  if (invalid) {
+    setStatus(`${invalid} is not a valid http(s) URL — nothing was saved.`);
+    return false;
+  }
+
+  const next = readForm();
+  await saveSettings(next);
+  // What storage holds, not what was typed: the fields then show the same address the
+  // extension will actually poll.
+  settings = normalizeSettings(next);
+  render(settings);
+  return true;
+}
+
 function readForm() {
   return {
     ...settings,
     backendUrl: els.backendUrl.value,
     frontendUrl: els.frontendUrl.value,
-    userId: els.userId.value ? Number(els.userId.value) : null,
+    // An empty select means "the list never loaded", not "the user chose no profile":
+    // one Save click used to wipe a working profile (DEF-66).
+    userId: usersLoaded ? (els.userId.value ? Number(els.userId.value) : null) : settings.userId,
     pollMinutes: Number(els.pollMinutes.value),
     soundEnabled: els.soundEnabled.checked,
     soundFile: els.soundFile.value,
@@ -109,6 +140,7 @@ function readForm() {
 async function loadUsers(backendUrl) {
   const previous = String(settings.userId ?? els.userId.value ?? '');
   els.userId.innerHTML = '<option value="">—</option>';
+  usersLoaded = false;
 
   if (!backendUrl) return;
 
@@ -126,11 +158,20 @@ async function loadUsers(backendUrl) {
         .map((user) => `<option value="${escapeHtml(user.id)}">${escapeHtml(user.userName ?? String(user.id))}</option>`)
         .join('');
 
+    usersLoaded = true;
     if ([...els.userId.options].some((option) => option.value === previous)) {
       els.userId.value = previous;
     }
   } catch (error) {
     setStatus(`Users failed: ${error.message}`);
+    // Keep showing the stored profile: it is still selected, only the list is missing.
+    if (previous) {
+      const option = document.createElement('option');
+      option.value = previous;
+      option.textContent = `#${previous} (list unavailable)`;
+      els.userId.append(option);
+      els.userId.value = previous;
+    }
   }
 }
 

@@ -16,8 +16,10 @@ export const SOUND_FILES = [
 ];
 
 export const DEFAULT_SETTINGS = {
-  backendUrl: 'http://localhost:8080',
-  frontendUrl: 'http://localhost:5173',
+  // Empty on purpose: the extension cannot guess where the backend and the frontend run,
+  // and guessing used to look like a saved setting (DEF-65).
+  backendUrl: '',
+  frontendUrl: '',
   userId: null,
   pollMinutes: 1,
   soundEnabled: true,
@@ -35,27 +37,37 @@ function clampInt(value, min, max, fallback) {
   return Math.min(max, Math.max(min, Math.round(number)));
 }
 
-function normalizeUrl(value, fallback) {
+/**
+ * `null` means "not a usable http(s) URL". Returning the built-in default here instead
+ * made a rejected value look like a saved setting: Options said `Saved.`, storage held
+ * `http://localhost:8080` and the field still showed what the user had typed (DEF-65).
+ */
+export function parseUrl(value) {
   const raw = String(value ?? '').trim();
-  if (!raw) return '';
+  if (!raw) return null;
 
   try {
     const url = new URL(raw);
-    if (url.protocol !== 'http:' && url.protocol !== 'https:') return fallback;
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
     return `${url.origin}${url.pathname.replace(/\/+$/, '')}`;
   } catch {
-    return fallback;
+    return null;
   }
 }
 
 export function normalizeSettings(raw = {}) {
   const source = raw && typeof raw === 'object' ? raw : {};
   const userId = Number(source.userId);
-  const lastUnread = Number(source.lastUnread);
+  // `Number(null)` is 0, so a "never polled yet" marker used to come back as a real
+  // count of zero and the first poll after a save announced N new items (DEF-69).
+  const lastUnread =
+    source.lastUnread === null || source.lastUnread === undefined || source.lastUnread === ''
+      ? null
+      : Number(source.lastUnread);
 
   return {
-    backendUrl: normalizeUrl(source.backendUrl, DEFAULT_SETTINGS.backendUrl),
-    frontendUrl: normalizeUrl(source.frontendUrl, DEFAULT_SETTINGS.frontendUrl),
+    backendUrl: parseUrl(source.backendUrl) ?? DEFAULT_SETTINGS.backendUrl,
+    frontendUrl: parseUrl(source.frontendUrl) ?? DEFAULT_SETTINGS.frontendUrl,
     userId: Number.isFinite(userId) && userId > 0 ? userId : null,
     pollMinutes: clampInt(source.pollMinutes, 1, 60, DEFAULT_SETTINGS.pollMinutes),
     soundEnabled: source.soundEnabled !== false,

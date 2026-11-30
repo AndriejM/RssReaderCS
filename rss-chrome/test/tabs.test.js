@@ -60,6 +60,31 @@ test('focusOrCreateTab falls back to create when activation fails', async () => 
   assert.equal(chrome.tabs.create.calls.length, 1);
 });
 
+test('focusOrCreateTab matches a tab the app redirected to another path', async () => {
+  const chrome = createChromeMock();
+  // The frontend answers `/` with `/rss-list`, so the stored tab url is never the target.
+  chrome.tabs.query = async () => [{id: 7, windowId: 10, url: 'http://localhost:5173/rss-list'}];
+
+  const target = await focusOrCreateTab('http://localhost:5173/');
+
+  assert.equal(target.id, 7);
+  assert.deepEqual(chrome.tabs.update.calls[0], [7, {active: true}]);
+  assert.equal(chrome.tabs.create.calls.length, 0);
+});
+
+test('focusOrCreateTab does not match another app on a similar origin', async () => {
+  const chrome = createChromeMock();
+  chrome.tabs.query = async () => [
+    {id: 8, windowId: 10, url: 'http://localhost:51730/rss-list'},
+    {id: 9, windowId: 10, url: 'https://localhost:5173/rss-list'},
+  ];
+
+  const tab = await focusOrCreateTab('http://localhost:5173/');
+
+  assert.equal(tab.url, 'http://localhost:5173/');
+  assert.equal(chrome.tabs.create.calls.length, 1);
+});
+
 test('focusOrCreateTab ignores non-http urls', async () => {
   const chrome = createChromeMock();
 
