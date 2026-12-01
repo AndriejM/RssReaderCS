@@ -1,0 +1,199 @@
+{
+ "settingsBefore": {
+  "status": 200,
+  "language": "ru"
+ },
+ "d36": {
+  "samples": [
+   {
+    "skeletons": 7,
+    "statuses": 2,
+    "alerts": 0,
+    "loadingText": true,
+    "feeds": 1,
+    "headlines": 0,
+    "reqs": [],
+    "atMs": 700
+   },
+   {
+    "skeletons": 7,
+    "statuses": 2,
+    "alerts": 0,
+    "loadingText": true,
+    "feeds": 1,
+    "headlines": 0,
+    "reqs": [],
+    "atMs": 1400
+   },
+   {
+    "skeletons": 7,
+    "statuses": 2,
+    "alerts": 0,
+    "loadingText": true,
+    "feeds": 1,
+    "headlines": 0,
+    "reqs": [],
+    "atMs": 2100
+   }
+  ],
+  "afterLoad": {
+   "skeletons": 0,
+   "statuses": 0,
+   "alerts": 0,
+   "loadingText": false,
+   "feeds": 4,
+   "headlines": 141,
+   "reqs": [
+    "GET /rss/list/1=200@2916",
+    "GET /user-config/find/1=200@2994"
+   ]
+  }
+ },
+ "d36Snap": {
+  "url": "/rss-list",
+  "dom": 838,
+  "heapMB": 35,
+  "dialogs": 0,
+  "reqs": 8,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0,
+  "at": "d36-loaded"
+ },
+ "d41": {
+  "refreshAllPosts": 1,
+  "listGets": 1,
+  "unreadGets": 1,
+  "itemGets": 1,
+  "totalAfter": 4,
+  "refreshReqs": [
+   "POST=200@4685"
+  ],
+  "summaryToasts": 0,
+  "spinIcon": 0,
+  "btnDisabled": false
+ },
+ "d41Snap": {
+  "url": "/rss-list",
+  "dom": 838,
+  "heapMB": 37.4,
+  "dialogs": 0,
+  "reqs": 12,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0,
+  "at": "d41-hotkey"
+ },
+ "d55": {
+  "a_before": {
+   "htmlLang": "ru",
+   "ls": "ru"
+  },
+  "a_setLocal": {
+   "htmlLang": "pl",
+   "ls": "pl"
+  },
+  "a_afterReload": {
+   "htmlLang": "ru",
+   "ls": "ru",
+   "serverLang": null
+  },
+  "a_server": {
+   "status": 200,
+   "body": {
+    "language": "ru",
+    "layout": "three",
+    "readTtlDays": 7,
+    "firstFeedDone": false,
+    "sound": false,
+    "soundFile": null,
+    "soundVolume": 50,
+    "showMessage": true,
+    "fontScales": {
+     "feeds": 100,
+     "headlines": 100,
+     "content": 100
+    },
+    "columnWidths": {
+     "feeds": 376,
+     "headlines": 420
+    },
+    "rowHeights": {
+     "headlines": 72,
+     "content": 474
+    }
+   }
+  },
+  "a_serverLang": "ru",
+  "b_comboFound": 1,
+  "b_comboText": "RU",
+  "b_uiPath": "done",
+  "b_popupOptions": 7,
+  "b_afterSelect": {
+   "htmlLang": "ru",
+   "ls": "ru",
+   "saveEnabled": true
+  },
+  "b_savedToast": true,
+  "b_serverAfterSave": {
+   "status": 200,
+   "body": {
+    "language": "pl",
+    "layout": "three",
+    "readTtlDays": 7,
+    "firstFeedDone": false,
+    "sound": false,
+    "soundFile": null,
+    "soundVolume": 50,
+    "showMessage": true,
+    "fontScales": {
+     "feeds": 100,
+     "headlines": 100,
+     "content": 100
+    },
+    "columnWidths": {
+     "feeds": 376,
+     "headlines": 420
+    },
+    "rowHeights": {
+     "headlines": 72,
+     "content": 474
+    }
+   }
+  },
+  "b_serverLangAfterSave": "pl",
+  "b_afterReload": {
+   "htmlLang": "pl",
+   "ls": "pl",
+   "feedsHeader": "Kanały"
+  }
+ },
+ "d55Snap": {
+  "url": "/rss-list",
+  "dom": 838,
+  "heapMB": 44.7,
+  "dialogs": 0,
+  "reqs": 8,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0,
+  "at": "d55-lang"
+ },
+ "restore": {
+  "status": 200,
+  "language": "ru"
+ },
+ "restoreSnap": {
+  "url": "/rss-list",
+  "dom": 838,
+  "heapMB": 44.7,
+  "dialogs": 0,
+  "reqs": 8,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0,
+  "at": "restored"
+ },
+ "errs": [],
+ "finishedAt": "2026-12-01T16:50:32.640Z"
+}
