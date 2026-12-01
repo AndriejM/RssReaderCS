@@ -66,6 +66,13 @@ export function RssContent(props: RssContentProps) {
     return (
         <ErrorBoundary fallback={<div>{t("reader.errorLoading")}</div>}>
             <div className="space-y-4">
+                {/* DEF-60: содержимое панели менялось молча — скринригер объявлял только
+                    счётчик в колонке заголовков. aria-live висит на этой невидимой строке,
+                    а не на <main>: сделай мы живым регионом всю панель, каждое перемещение
+                    стрелкой озвучивало бы весь текст статьи. */}
+                <div className="sr-only" aria-live="polite">
+                    {display?.title ? `${t("reader.opened")}: ${display.title}` : t("reader.noRss")}
+                </div>
                 <div className="flex flex-wrap gap-2">
                     {display && (
                         <Tooltip>

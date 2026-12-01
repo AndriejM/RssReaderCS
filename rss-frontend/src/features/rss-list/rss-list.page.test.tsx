@@ -569,4 +569,29 @@ describe("reader page", () => {
     expect(screen.getByRole("main")).toBeInTheDocument();
     expect(screen.getAllByRole("complementary")).toHaveLength(2);
   });
+
+  it("announces the opened item in the content panel", async () => {
+    // DEF-60: the panel changed silently — there was no aria-live anywhere, so a
+    // screen reader only heard the «shown / unread» counter of the headlines column.
+    renderPage();
+    await screen.findByText("Beta story");
+
+    fireEvent.click(within(screen.getByRole("listbox", { name: "Headlines" })).getByRole("option", { name: /Beta story/ }));
+
+    const live = await screen.findByText("Opened: Beta story");
+    expect(live).toHaveAttribute("aria-live", "polite");
+  });
+
+  it("moves focus to the headline selected with the arrow keys", async () => {
+    // DEF-60: arrows changed aria-selected but left the focus where it was, so the
+    // new item was never announced. Roving focus instead of aria-activedescendant.
+    renderPage();
+    await screen.findByText("Beta story");
+
+    fireEvent.keyDown(window, { key: "ArrowDown", code: "ArrowDown" });
+
+    const option = await screen.findByRole("option", { name: /Alpha news/ });
+    await waitFor(() => expect(option).toHaveAttribute("aria-selected", "true"));
+    expect(option).toHaveFocus();
+  });
 });

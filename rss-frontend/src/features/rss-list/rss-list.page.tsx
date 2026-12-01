@@ -143,6 +143,9 @@ function RssListPage() {
     const [fullTextError, setFullTextError] = useState<string | null>(null);
     const [shortcutsOpen, setShortcutsOpen] = useState(false);
     const searchRef = useRef<HTMLInputElement>(null);
+    const headlinesListRef = useRef<HTMLDivElement | null>(null);
+    // DEF-60: the option the keyboard is pointing at, while focus should follow it.
+    const focusHeadlineRef = useRef<{index: number} | null>(null);
     const refreshingAllRef = useRef(false);
     const lastDeleted = useRef<number | null>(null);
     // Full text is fetched per item, and the answers can arrive in any order: without
@@ -347,8 +350,50 @@ function RssListPage() {
         const nextItem = filtered[nextIndex];
         if (nextItem) {
             void select(nextItem);
+            // DEF-60: selection moved, but focus stayed where it was — a screen reader
+            // never announced the new item. Roving focus rather than aria-activedescendant:
+            // the options are real <button role="option">, so focus costs nothing and the
+            // list keeps working with clicks and Tab as before. The focusing itself is
+            // done by the effect below: `select` can invalidate the list (marking the item
+            // read drops it from the answer), and focusing here would be undone by the
+            // re-render that follows.
+            focusHeadlineRef.current = {index: nextIndex};
         }
     }, [filtered, activeId, select]);
+
+    useEffect(() => {
+        const pending = focusHeadlineRef.current;
+        if (!pending) {
+            return;
+        }
+        const list = headlinesListRef.current;
+        const active = document.activeElement as HTMLElement | null;
+        if (!list || filtered.length === 0) {
+            focusHeadlineRef.current = null;
+            return;
+        }
+        if (active && active !== document.body && !list.contains(active)) {
+            // Focus went to another control (Tab, click) — the keyboard is not in the
+            // list any more, so it must not be pulled back.
+            focusHeadlineRef.current = null;
+            return;
+        }
+        let index = filtered.findIndex((item) => item.id === activeId);
+        if (index < 0) {
+            // The item left the list while it was being read — focus the option that
+            // took its place instead of dropping the focus to <body>.
+            index = Math.min(pending.index, filtered.length - 1);
+        }
+        const option = list.querySelector<HTMLElement>(`[data-rss-option-index="${index}"]`);
+        if (!option) {
+            return; // the column is still rendering — try again on the next render
+        }
+        pending.index = index;
+        if (option !== document.activeElement) {
+            option.focus();
+            option.scrollIntoView({block: "nearest"});
+        }
+    }, [filtered, activeId, headlinesLoading]);
 
     const markRead = useCallback(async (item: RssItem) => {
         if (item.id === null) {
@@ -621,7 +666,7 @@ function RssListPage() {
                     {filtered.length} {t("reader.shown")} / {totalUnread} {t("reader.unread")}
                 </span>
             </div>
-            <div className="grow overflow-y-auto" role="listbox" aria-label={t("reader.headlines")}>
+            <div ref={headlinesListRef} className="grow overflow-y-auto" role="listbox" aria-label={t("reader.headlines")}>
                 {rssListError ? (
                     <div className="flex flex-col items-start gap-2 p-3" role="alert">
                         <span className="text-sm text-destructive">{t("reader.loadingError")}</span>
@@ -637,11 +682,12 @@ function RssListPage() {
                         ))}
                     </div>
                 ) : (
-                    filtered.map((item) => (
+                    filtered.map((item, index) => (
                     <button
                         key={item.id ?? item.link}
                         type="button"
                         role="option"
+                        data-rss-option-index={index}
                         aria-selected={item.id === activeId}
                         aria-current={item.id === activeId ? "true" : undefined}
                         onClick={() => void select(item)}
