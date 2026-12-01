@@ -21,7 +21,7 @@ import {RssContent} from "@/features/rss-list/rss-content.tsx";
 import {FeedIcon} from "@/shared/ui/components/feed/feed-icon.tsx";
 import {resolveLayout} from "@/shared/model/layout.ts";
 import {cn} from "@/shared/lib/css";
-import {useDragHeight, useDragWidth} from "@/shared/lib/use-column-resize.ts";
+import {resizeMax, useDragHeight, useDragWidth, useKeyboardResize} from "@/shared/lib/use-column-resize.ts";
 import {useUnreadBadge} from "@/shared/lib/use-unread-badge.ts";
 import {
     deleteRssItem,
@@ -36,6 +36,15 @@ import {useI18n} from "@/shared/i18n/use-i18n.ts";
 import type {RssFullText, RssItem} from "@/shared/model/types.ts";
 
 const ALL_FEEDS = "__all__";
+
+// Минимумы колонок и id панелей. id нужны разделителям для aria-controls: без них
+// splitter'у не на что ссылаться, и скринригер не говорит, что именно меняется.
+const MIN_FEEDS_WIDTH = 160;
+const MIN_HEADLINES_WIDTH = 240;
+const MIN_CONTENT_HEIGHT = 120;
+const FEEDS_PANE_ID = "reader-feeds-pane";
+const HEADLINES_PANE_ID = "reader-headlines-pane";
+const CONTENT_PANE_ID = "reader-content-pane";
 
 const SHORTCUTS: {keys: string; label: string}[] = [
     {keys: "/", label: "Focus search"},
@@ -224,9 +233,12 @@ function RssListPage() {
     const commitHeadlinesWidth = useCallback((value: number) => persistWidths({headlines: value}), [persistWidths]);
     const commitContentHeight = useCallback((value: number) => persistContentHeight(value), [persistContentHeight]);
 
-    const onFeedsResize = useDragWidth(getFeedsWidth, 160, setFeedsWidth, commitFeedsWidth);
-    const onHeadlinesResize = useDragWidth(getHeadlinesWidth, 240, setHeadlinesWidth, commitHeadlinesWidth);
-    const onContentResize = useDragHeight(getContentHeight, 120, setContentHeight, commitContentHeight);
+    const onFeedsResize = useDragWidth(getFeedsWidth, MIN_FEEDS_WIDTH, setFeedsWidth, commitFeedsWidth);
+    const onHeadlinesResize = useDragWidth(getHeadlinesWidth, MIN_HEADLINES_WIDTH, setHeadlinesWidth, commitHeadlinesWidth);
+    const onContentResize = useDragHeight(getContentHeight, MIN_CONTENT_HEIGHT, setContentHeight, commitContentHeight);
+    const onFeedsResizeKey = useKeyboardResize("x", getFeedsWidth, MIN_FEEDS_WIDTH, setFeedsWidth, commitFeedsWidth);
+    const onHeadlinesResizeKey = useKeyboardResize("x", getHeadlinesWidth, MIN_HEADLINES_WIDTH, setHeadlinesWidth, commitHeadlinesWidth);
+    const onContentResizeKey = useKeyboardResize("y", getContentHeight, MIN_CONTENT_HEIGHT, setContentHeight, commitContentHeight);
 
     const invalidate = useCallback(() => {
         useRssListAllStore.getState().getRssList.markStale();
@@ -571,6 +583,7 @@ function RssListPage() {
 
     const headlinesPane = (
         <aside
+            id={HEADLINES_PANE_ID}
             className="flex shrink-0 flex-col border-r"
             style={isOutlook
                 ? {height: effectiveWidths.content, flexBasis: effectiveWidths.content, fontSize: `${fontScales.headlines}%`}
@@ -658,7 +671,7 @@ function RssListPage() {
     );
 
     const contentPane = (
-        <main className="grow overflow-y-auto p-4" style={{fontSize: `${fontScales.content}%`}}>
+        <main id={CONTENT_PANE_ID} className="grow overflow-y-auto p-4" style={{fontSize: `${fontScales.content}%`}}>
             {/* Last resort only: the queries no longer throw into this render (they are
                 read without suspense), so what can still reach here is a render error of
                 the content itself, e.g. while sanitising a malformed description. */}
@@ -681,20 +694,32 @@ function RssListPage() {
     const headlinesSeparator = (
         <div
             onPointerDown={onHeadlinesResize}
+            onKeyDown={onHeadlinesResizeKey}
             role="separator"
+            tabIndex={0}
             aria-orientation="vertical"
-            aria-label={t("reader.headlines")}
-            className="w-1 shrink-0 cursor-col-resize bg-border hover:bg-primary/40"
+            aria-label={t("reader.resizeHeadlines")}
+            aria-controls={HEADLINES_PANE_ID}
+            aria-valuenow={Math.round(effectiveWidths.headlines)}
+            aria-valuemin={MIN_HEADLINES_WIDTH}
+            aria-valuemax={resizeMax("x")}
+            className="w-1 shrink-0 cursor-col-resize bg-border hover:bg-primary/40 focus-visible:bg-primary/60 focus-visible:outline-none"
         />
     );
 
     const contentSeparator = (
         <div
             onPointerDown={onContentResize}
+            onKeyDown={onContentResizeKey}
             role="separator"
+            tabIndex={0}
             aria-orientation="horizontal"
-            aria-label={t("reader.headlines")}
-            className="h-1 shrink-0 cursor-row-resize bg-border hover:bg-primary/40"
+            aria-label={t("reader.resizeHeadlinesHeight")}
+            aria-controls={HEADLINES_PANE_ID}
+            aria-valuenow={Math.round(effectiveWidths.content)}
+            aria-valuemin={MIN_CONTENT_HEIGHT}
+            aria-valuemax={resizeMax("y")}
+            className="h-1 shrink-0 cursor-row-resize bg-border hover:bg-primary/40 focus-visible:bg-primary/60 focus-visible:outline-none"
         />
     );
 
@@ -703,6 +728,7 @@ function RssListPage() {
             {showFeeds && (
                 <>
                     <aside
+                        id={FEEDS_PANE_ID}
                         className="flex shrink-0 flex-col border-r"
                         style={{width: effectiveWidths.feeds, fontSize: `${fontScales.feeds}%`}}
                     >
@@ -760,9 +786,16 @@ function RssListPage() {
                     </aside>
                     <div
                         onPointerDown={onFeedsResize}
+                        onKeyDown={onFeedsResizeKey}
                         role="separator"
+                        tabIndex={0}
                         aria-orientation="vertical"
-                        className="w-1 shrink-0 cursor-col-resize bg-border hover:bg-primary/40"
+                        aria-label={t("reader.resizeFeeds")}
+                        aria-controls={FEEDS_PANE_ID}
+                        aria-valuenow={Math.round(effectiveWidths.feeds)}
+                        aria-valuemin={MIN_FEEDS_WIDTH}
+                        aria-valuemax={resizeMax("x")}
+                        className="w-1 shrink-0 cursor-col-resize bg-border hover:bg-primary/40 focus-visible:bg-primary/60 focus-visible:outline-none"
                     />
                 </>
             )}

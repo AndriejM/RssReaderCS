@@ -508,4 +508,54 @@ describe("reader page", () => {
     expect(headlines.querySelectorAll('[data-slot="skeleton"]')).toHaveLength(0);
     expect(within(headlines).queryByText("Loading...")).not.toBeInTheDocument();
   });
+
+  it("exposes the column splitters as keyboard-accessible separators", async () => {
+    // DEF-6 / DEF-50: the separators were pointer-only — role=separator with no
+    // tabindex and no aria-value*, and the feeds one had no accessible name at all.
+    renderPage();
+    await screen.findByText("Beta story");
+
+    const feeds = screen.getByRole("separator", { name: "Resize feeds column" });
+    const headlines = screen.getByRole("separator", { name: "Resize headlines column" });
+
+    expect(feeds).toHaveAttribute("tabindex", "0");
+    expect(feeds).toHaveAttribute("aria-orientation", "vertical");
+    expect(feeds).toHaveAttribute("aria-valuemin", "160");
+    expect(feeds).toHaveAttribute("aria-valuenow", "220");
+    expect(feeds).toHaveAttribute("aria-controls", "reader-feeds-pane");
+    expect(headlines).toHaveAttribute("tabindex", "0");
+    expect(headlines).toHaveAttribute("aria-controls", "reader-headlines-pane");
+    expect(Number(headlines.getAttribute("aria-valuemax"))).toBeGreaterThan(Number(headlines.getAttribute("aria-valuemin")));
+  });
+
+  it("resizes the feeds column with the arrow keys and saves once", async () => {
+    renderPage();
+    await screen.findByText("Beta story");
+    const feeds = screen.getByRole("separator", { name: "Resize feeds column" });
+
+    fireEvent.keyDown(feeds, { key: "ArrowRight" });
+
+    expect(feeds).toHaveAttribute("aria-valuenow", "236");
+    expect(document.getElementById("reader-feeds-pane")).toHaveStyle({width: "236px"});
+    // Held-down arrow must not put a PUT on the wire for every keypress.
+    expect(saveUserSettingsInner).not.toHaveBeenCalled();
+
+    await waitFor(() => expect(saveUserSettingsInner).toHaveBeenCalledTimes(1));
+    expect(JSON.stringify(saveUserSettingsInner.mock.calls)).toContain('"feeds":236');
+  });
+
+  it("clamps keyboard resizing to the range and ignores unrelated keys", async () => {
+    renderPage();
+    await screen.findByText("Beta story");
+    const feeds = screen.getByRole("separator", { name: "Resize feeds column" });
+
+    fireEvent.keyDown(feeds, { key: "Home" });
+    expect(feeds).toHaveAttribute("aria-valuenow", "160");
+
+    fireEvent.keyDown(feeds, { key: "ArrowLeft" });
+    expect(feeds).toHaveAttribute("aria-valuenow", "160");
+
+    fireEvent.keyDown(feeds, { key: "a" });
+    expect(feeds).toHaveAttribute("aria-valuenow", "160");
+  });
 });
