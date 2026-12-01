@@ -40,6 +40,13 @@ node s15-perf.js # любой харнес; имя файла = имя отчё�
 6. Состояние бэкенда замерять только по наблюдаемым side effects API (`nextRunAt`,
    `added/seen/skipped/notModified/busy`, `lastCheckedAt/lastOkAt`, счётчики непрочитанного) —
    файлов логов и H2-консоли в стенде нет.
+7. Харнес, который что-то меняет, обязан снять состояние до и вернуть его в `finally`:
+   профиль — `GET /user-config/{id}/settings` → `PUT`/`POST /user-config/save`, конфигурация
+   приложения — `GET /app-config/get` → `POST /app-config/save`. Примеры: `a11y-survey.js`
+   (ширины колонок), `def20-keyboard-scroll.js` (`isSetClickedRssToRead`).
+8. CDP-сессия допустима **только на чтение**: `def52-ax-tree.js` снимает
+   `Accessibility.getFullAXTree`, потому что имена контролов эвристика по DOM считает неверно
+   (§32.4 отчёта). Перехват трафика (`Fetch`) по-прежнему запрещён пунктом 1.
 
 ## Уборка после прогонов
 

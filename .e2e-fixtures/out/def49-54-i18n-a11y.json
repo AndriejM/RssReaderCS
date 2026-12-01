@@ -1,0 +1,124 @@
+{
+ "settingsBefore": {
+  "status": 200,
+  "language": "ru"
+ },
+ "d54": {
+  "before": {
+   "htmlLang": "ru",
+   "buttons": [
+    {
+     "label": "Три панели",
+     "pressed": "true"
+    },
+    {
+     "label": "Outlook",
+     "pressed": "false"
+    },
+    {
+     "label": "Разделённая",
+     "pressed": "false"
+    }
+   ]
+  },
+  "comboFound": 1,
+  "comboText": "RU",
+  "plOption": 1,
+  "afterSelectNoReload": {
+   "htmlLang": "ru",
+   "buttons": []
+  },
+  "saveFound": 1,
+  "savedToast": true,
+  "afterSaveNoReload": {
+   "htmlLang": "pl",
+   "buttons": []
+  },
+  "afterNav": {
+   "htmlLang": "pl",
+   "buttons": [
+    {
+     "label": "Trzy panele",
+     "pressed": "true"
+    },
+    {
+     "label": "Outlook",
+     "pressed": "false"
+    },
+    {
+     "label": "Podzielony",
+     "pressed": "false"
+    }
+   ]
+  }
+ },
+ "d49": {
+  "section": {
+   "tag": "ol",
+   "attrs": {
+    "dir": "ltr",
+    "tabindex": "-1",
+    "class": "toaster group",
+    "data-sonner-toaster": "true",
+    "data-sonner-theme": "light",
+    "data-y-position": "bottom",
+    "data-x-position": "right",
+    "style": "--front-toast-height: 52.642860412597656px; --width: 356px; --gap: 14px; --normal-bg: var(--popover); --normal-text: var(--popover-foreground); --normal-border: var(--border); --border-radius: var(--radius); --offset-top: 24px; --offset-right: 24px; --offset-bottom: 24px; --offset-left: 24px; --mobile-offset-top: 16px; --mobile-offset-right: 16px; --mobile-offset-bottom: 16px; --mobile-offset-left: 16px;"
+   },
+   "text": "Настройки сохранены."
+  },
+  "list": null,
+  "toast": {
+   "tag": "li",
+   "attrs": {
+    "tabindex": "0",
+    "class": "",
+    "data-sonner-toast": "",
+    "data-styled": "true",
+    "data-mounted": "true",
+    "data-promise": "false",
+    "data-swiped": "false",
+    "data-removed": "false",
+    "data-visible": "true",
+    "data-y-position": "bottom",
+    "data-x-position": "right",
+    "data-index": "0",
+    "data-front": "true",
+    "data-swiping": "false",
+    "data-dismissible": "true",
+    "data-type": "success",
+    "data-swipe-out": "false",
+    "data-expanded": "false",
+    "style": "--index: 0; --toasts-before: 0; --z-index: 1; --offset: 0px; --initial-height: 52.642860412597656px;"
+   },
+   "text": "Настройки сохранены."
+  },
+  "toastCount": 1,
+  "liveRegions": [
+   {
+    "tag": "section",
+    "role": null,
+    "live": "polite",
+    "label": "Notifications alt+T",
+    "own": false
+   }
+  ]
+ },
+ "d54Snap": {
+  "url": "/settings",
+  "dom": 183,
+  "heapMB": 46.1,
+  "dialogs": 0,
+  "reqs": 6,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0,
+  "at": "d54-after-save"
+ },
+ "restore": {
+  "status": 200,
+  "language": "ru"
+ },
+ "errs": [],
+ "finishedAt": "2026-12-01T17:15:17.262Z"
+}

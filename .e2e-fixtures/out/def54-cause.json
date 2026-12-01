@@ -1,0 +1,75 @@
+{
+ "before": {
+  "htmlLang": "en",
+  "stored": "en",
+  "buttons": [
+   "Three panels",
+   "Outlook",
+   "Split"
+  ]
+ },
+ "b_storageEvent": {
+  "htmlLang": "de",
+  "stored": "de",
+  "buttons": [
+   "Drei Bereiche",
+   "Outlook",
+   "Geteilt"
+  ]
+ },
+ "b_backToRu": {
+  "htmlLang": "ru",
+  "stored": "ru",
+  "buttons": [
+   "Три панели",
+   "Outlook",
+   "Разделённая"
+  ]
+ },
+ "a_import": {
+  "moduleLanguageAfterSet": "de",
+  "htmlLang": "de",
+  "stored": "de"
+ },
+ "a_afterImportSetLanguage": {
+  "htmlLang": "de",
+  "stored": "de",
+  "buttons": [
+   "Drei Bereiche",
+   "Outlook",
+   "Geteilt"
+  ]
+ },
+ "c_storageAfterImport": {
+  "htmlLang": "de",
+  "stored": "de",
+  "buttons": [
+   "Drei Bereiche",
+   "Outlook",
+   "Geteilt"
+  ]
+ },
+ "restored": {
+  "htmlLang": "ru",
+  "stored": "ru",
+  "buttons": [
+   "Три панели",
+   "Outlook",
+   "Разделённая"
+  ]
+ },
+ "snap": {
+  "url": "/rss-list",
+  "dom": 853,
+  "heapMB": 33.4,
+  "dialogs": 0,
+  "reqs": 7,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0,
+  "at": "end"
+ },
+ "uncaughtShown": 0,
+ "errs": [],
+ "finishedAt": "2026-12-01T17:21:49.517Z"
+}

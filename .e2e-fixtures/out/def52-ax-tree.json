@@ -1,0 +1,135 @@
+{
+ "reader": {
+  "total": 1534,
+  "notIgnored": 1133,
+  "landmarks": {
+   "region": 1,
+   "banner": 1,
+   "complementary": 2,
+   "main": 1,
+   "navigation": 1
+  },
+  "headings": [
+   {
+    "name": "Читалка"
+   }
+  ],
+  "namedCount": 119,
+  "unnamed": [
+   {
+    "role": "link",
+    "name": "",
+    "focusable": true,
+    "dom": "#1000"
+   }
+  ],
+  "separators": [
+   {
+    "name": "Изменить ширину колонки фидов",
+    "focusable": true,
+    "valuenow": 376,
+    "orientation": "vertical"
+   },
+   {
+    "name": "Изменить ширину колонки заголовков",
+    "focusable": true,
+    "valuenow": 420,
+    "orientation": "vertical"
+   }
+  ]
+ },
+ "readerComboboxes": [
+  {
+   "tag": "button",
+   "ariaLabel": "Профиль",
+   "labelledby": null,
+   "text": "DEFAULT",
+   "nearLabel": null,
+   "outer": "<button type=\"button\" role=\"combobox\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-"
+  }
+ ],
+ "readerTabStops": [
+  {
+   "tag": "button",
+   "role": "option",
+   "label": "",
+   "separator": false
+  },
+  {
+   "tag": "button",
+   "role": "option",
+   "label": "",
+   "separator": false
+  },
+  {
+   "tag": "button",
+   "role": "option",
+   "label": "",
+   "separator": false
+  },
+  {
+   "tag": "div",
+   "role": "separator",
+   "label": "Изменить ширину колонки фидов",
+   "separator": true
+  }
+ ],
+ "settings": {
+  "total": 229,
+  "notIgnored": 178,
+  "landmarks": {
+   "region": 1,
+   "banner": 1,
+   "main": 1,
+   "navigation": 1
+  },
+  "headings": [
+   {
+    "name": "Настройки"
+   },
+   {
+    "name": "Torrents"
+   }
+  ],
+  "namedCount": 19,
+  "unnamed": [],
+  "separators": []
+ },
+ "settingsComboboxes": [
+  {
+   "tag": "button",
+   "ariaLabel": "Профиль",
+   "labelledby": null,
+   "text": "DEFAULT",
+   "nearLabel": null,
+   "outer": "<button type=\"button\" role=\"combobox\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-"
+  },
+  {
+   "tag": "button",
+   "ariaLabel": "Тема",
+   "labelledby": null,
+   "text": "Тёмная",
+   "nearLabel": "Тема",
+   "outer": "<button type=\"button\" role=\"combobox\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-"
+  },
+  {
+   "tag": "button",
+   "ariaLabel": "Язык",
+   "labelledby": null,
+   "text": "RU",
+   "nearLabel": "Язык",
+   "outer": "<button type=\"button\" role=\"combobox\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-"
+  },
+  {
+   "tag": "button",
+   "ariaLabel": "Раскладка",
+   "labelledby": null,
+   "text": "Три панели",
+   "nearLabel": "Раскладка",
+   "outer": "<button type=\"button\" role=\"combobox\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-"
+  }
+ ],
+ "uncaughtShown": 0,
+ "errs": [],
+ "finishedAt": "2026-12-01T18:02:38.506Z"
+}

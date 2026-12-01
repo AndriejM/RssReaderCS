@@ -1,0 +1,94 @@
+{
+ "settingsBefore": {
+  "status": 200,
+  "language": "ru"
+ },
+ "readerBefore": {
+  "htmlLang": "ru",
+  "stored": "ru",
+  "buttons": [
+   {
+    "label": "Три панели",
+    "pressed": "true"
+   },
+   {
+    "label": "Outlook",
+    "pressed": "false"
+   },
+   {
+    "label": "Разделённая",
+    "pressed": "false"
+   }
+  ]
+ },
+ "readerMounted": 3,
+ "change": {
+  "ok": true,
+  "from": "RU",
+  "to": "pl",
+  "toast": true
+ },
+ "switchWaitMs": 2,
+ "readerAfter": {
+  "htmlLang": "pl",
+  "stored": "pl",
+  "buttons": [
+   {
+    "label": "Trzy panele",
+    "pressed": "true"
+   },
+   {
+    "label": "Outlook",
+    "pressed": "false"
+   },
+   {
+    "label": "Podzielony",
+    "pressed": "false"
+   }
+  ]
+ },
+ "readerNavigationType": 0,
+ "d54Snap": {
+  "url": "/rss-list",
+  "dom": 863,
+  "reqs": 8,
+  "uncaughtShown": 0,
+  "at": "after"
+ },
+ "headerLabels": [
+  "Czytnik",
+  "Ustawienia"
+ ],
+ "restoreChange": {
+  "ok": true,
+  "from": "PL",
+  "to": "ru",
+  "toast": true
+ },
+ "readerRestored": {
+  "htmlLang": "ru",
+  "stored": "ru",
+  "buttons": [
+   {
+    "label": "Три панели",
+    "pressed": "true"
+   },
+   {
+    "label": "Outlook",
+    "pressed": "false"
+   },
+   {
+    "label": "Разделённая",
+    "pressed": "false"
+   }
+  ]
+ },
+ "ruBackInReader": true,
+ "errs": [],
+ "uncaughtShown": 0,
+ "settingsAfter": {
+  "status": 200,
+  "language": "ru"
+ },
+ "finishedAt": "2026-12-01T17:19:25.313Z"
+}

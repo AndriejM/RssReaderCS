@@ -1,0 +1,238 @@
+{
+ "settingsBefore": {
+  "status": 200,
+  "columnWidths": {
+   "feeds": 376,
+   "headlines": 420
+  }
+ },
+ "reader": {
+  "url": "/rss-list",
+  "landmarks": {
+   "banner": 1,
+   "nav": 1,
+   "main": 1,
+   "complementary": 2,
+   "region": 1,
+   "contentinfo": 0
+  },
+  "headings": [
+   {
+    "tag": "h1",
+    "text": "Читалка"
+   }
+  ],
+  "separators": [
+   {
+    "orientation": "vertical",
+    "label": "Изменить ширину колонки фидов",
+    "labelledby": null,
+    "tabindex": 0,
+    "focusable": true,
+    "valuenow": "376",
+    "valuemin": "160",
+    "valuemax": "1950",
+    "valuetext": null,
+    "controls": "reader-feeds-pane",
+    "tag": "div"
+   },
+   {
+    "orientation": "vertical",
+    "label": "Изменить ширину колонки заголовков",
+    "labelledby": null,
+    "tabindex": 0,
+    "focusable": true,
+    "valuenow": "420",
+    "valuemin": "240",
+    "valuemax": "1950",
+    "valuetext": null,
+    "controls": "reader-headlines-pane",
+    "tag": "div"
+   }
+  ],
+  "live": [
+   {
+    "tag": "section",
+    "role": null,
+    "live": "polite",
+    "label": "Notifications alt+T",
+    "sonner": false
+   },
+   {
+    "tag": "span",
+    "role": null,
+    "live": "polite",
+    "label": "",
+    "sonner": false
+   },
+   {
+    "tag": "div",
+    "role": null,
+    "live": "polite",
+    "label": "",
+    "sonner": false
+   }
+  ],
+  "controlTotal": 117,
+  "unnamed": [
+   {
+    "el": "a",
+    "role": null,
+    "outer": "<a href=\"/\" data-discover=\"true\"><button data-slot=\"tooltip-trigger\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap "
+   },
+   {
+    "el": "a",
+    "role": null,
+    "outer": "<a href=\"/settings\" data-discover=\"true\"><button data-slot=\"tooltip-trigger\" class=\"inline-flex items-center justify-center gap-2 whitespace"
+   },
+   {
+    "el": "a",
+    "role": null,
+    "outer": "<a href=\"https://nnmclub.to/forum/viewtopic.php?t=1902245\"><img width=\"256\" align=\"left\" src=\"https://nnmstatic.win/forum/image.php?link=%2F"
+   }
+  ],
+  "nameVia": {
+   "none": 3,
+   "aria-label": 11,
+   "text": 102,
+   "placeholder": 1
+  }
+ },
+ "readerContentPanel": {
+  "main": {
+   "tag": "main",
+   "attrs": {
+    "id": "reader-content-pane"
+   },
+   "text": "Открыта запись: Энтузиаст выпустил «носимый водяной знак для людей» Th"
+  },
+  "article": null,
+  "optionCount": 99,
+  "selected": [
+   "NNM-Club 95",
+   "Энтузиаст выпустил «носимый водяной знак для людей"
+  ]
+ },
+ "readerOptionCount": 99,
+ "readerSelectionChanged": false,
+ "readerAfterSelect": {
+  "selected": 2,
+  "activeDescendant": [
+   null,
+   null
+  ],
+  "focused": "button[option]"
+ },
+ "readerSeparatorFocus": {
+  "present": true,
+  "gotFocus": true,
+  "tabindex": 0,
+  "label": "Изменить ширину колонки фидов",
+  "valuenow": "376",
+  "valuemin": "160",
+  "valuemax": "1950",
+  "controls": "reader-feeds-pane"
+ },
+ "readerSeparatorKeyboard": {
+  "beforeKey": {
+   "focused": true,
+   "valuenow": "376",
+   "paneWidth": "376px",
+   "puts": 0
+  },
+  "midKey": {
+   "valuenow": "392",
+   "paneWidth": "392px",
+   "puts": 0
+  },
+  "afterKey": {
+   "valuenow": "392",
+   "paneWidth": "392px",
+   "puts": 1
+  }
+ },
+ "readerArrowFocus": {
+  "focusBefore": {
+   "role": "option",
+   "selected": "true",
+   "text": "Энтузиаст выпустил «носимый водяной знак"
+  },
+  "focusAfter": {
+   "role": "option",
+   "selected": "true",
+   "text": "Энтузиаст выпустил «носимый водяной знак",
+   "live": "Открыта запись: Энтузиаст выпустил «носимый водяной знак для"
+  }
+ },
+ "settings": {
+  "url": "/settings",
+  "landmarks": {
+   "banner": 1,
+   "nav": 1,
+   "main": 1,
+   "complementary": 0,
+   "region": 2,
+   "contentinfo": 0
+  },
+  "headings": [
+   {
+    "tag": "h1",
+    "text": "Настройки"
+   },
+   {
+    "tag": "h3",
+    "text": "Torrents"
+   }
+  ],
+  "separators": [],
+  "live": [
+   {
+    "tag": "section",
+    "role": null,
+    "live": "polite",
+    "label": "Notifications alt+T",
+    "sonner": false
+   }
+  ],
+  "controlTotal": 25,
+  "unnamed": [
+   {
+    "el": "a",
+    "role": null,
+    "outer": "<a href=\"/\" data-discover=\"true\"><button data-slot=\"tooltip-trigger\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap "
+   },
+   {
+    "el": "a",
+    "role": null,
+    "outer": "<a href=\"/settings\" data-discover=\"true\"><button data-slot=\"tooltip-trigger\" class=\"inline-flex items-center justify-center gap-2 whitespace"
+   }
+  ],
+  "nameVia": {
+   "none": 2,
+   "aria-label": 9,
+   "text": 8,
+   "label[for]": 6
+  }
+ },
+ "snap": {
+  "url": "/settings",
+  "dom": 177,
+  "heapMB": 52.9,
+  "dialogs": 0,
+  "reqs": 4,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0,
+  "at": "end"
+ },
+ "uncaughtShown": 0,
+ "errs": [],
+ "settingsRestored": {
+  "status": 200,
+  "columnWidths": {
+   "feeds": 376,
+   "headlines": 420
+  }
+ },
+ "finishedAt": "2026-12-01T18:01:44.983Z"
+}

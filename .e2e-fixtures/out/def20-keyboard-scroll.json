@@ -1,0 +1,232 @@
+{
+ "appConfigBefore": {
+  "status": 200,
+  "isSetClickedRssToRead": true
+ },
+ "appConfigPatched": {
+  "status": 200,
+  "isSetClickedRssToRead": false
+ },
+ "placed": {
+  "options": 38,
+  "scrollTop": 2152
+ },
+ "before": {
+  "scrollTop": 2152,
+  "scrollHeight": 3176,
+  "clientHeight": 1024,
+  "focusedIsOption": true,
+  "focusedIndex": "37",
+  "optionTop": 939,
+  "optionBottom": 1024,
+  "insideViewport": true,
+  "selectedCount": 1
+ },
+ "steps": [
+  {
+   "scrollTop": 702,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "14",
+   "optionTop": 470,
+   "optionBottom": 554,
+   "insideViewport": true,
+   "selectedCount": 1
+  },
+  {
+   "scrollTop": 702,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "13",
+   "optionTop": 385,
+   "optionBottom": 470,
+   "insideViewport": true,
+   "selectedCount": 1
+  },
+  {
+   "scrollTop": 702,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "12",
+   "optionTop": 301,
+   "optionBottom": 385,
+   "insideViewport": true,
+   "selectedCount": 1
+  },
+  {
+   "scrollTop": 702,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "11",
+   "optionTop": 216,
+   "optionBottom": 301,
+   "insideViewport": true,
+   "selectedCount": 1
+  },
+  {
+   "scrollTop": 702,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "10",
+   "optionTop": 131,
+   "optionBottom": 216,
+   "insideViewport": true,
+   "selectedCount": 1
+  },
+  {
+   "scrollTop": 702,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "9",
+   "optionTop": 47,
+   "optionBottom": 131,
+   "insideViewport": true,
+   "selectedCount": 1
+  },
+  {
+   "scrollTop": 664,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "8",
+   "optionTop": 0,
+   "optionBottom": 85,
+   "insideViewport": true,
+   "selectedCount": 1
+  },
+  {
+   "scrollTop": 110,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "7",
+   "optionTop": 470,
+   "optionBottom": 554,
+   "insideViewport": true,
+   "selectedCount": 1
+  },
+  {
+   "scrollTop": 110,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "6",
+   "optionTop": 385,
+   "optionBottom": 470,
+   "insideViewport": true,
+   "selectedCount": 1
+  },
+  {
+   "scrollTop": 110,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "5",
+   "optionTop": 301,
+   "optionBottom": 385,
+   "insideViewport": true,
+   "selectedCount": 1
+  },
+  {
+   "scrollTop": 110,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "4",
+   "optionTop": 229,
+   "optionBottom": 301,
+   "insideViewport": true,
+   "selectedCount": 1
+  },
+  {
+   "scrollTop": 110,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "3",
+   "optionTop": 144,
+   "optionBottom": 229,
+   "insideViewport": true,
+   "selectedCount": 1
+  },
+  {
+   "scrollTop": 110,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "2",
+   "optionTop": 59,
+   "optionBottom": 144,
+   "insideViewport": true,
+   "selectedCount": 1
+  },
+  {
+   "scrollTop": 85,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "1",
+   "optionTop": 0,
+   "optionBottom": 85,
+   "insideViewport": true,
+   "selectedCount": 1
+  },
+  {
+   "scrollTop": 0,
+   "scrollHeight": 3176,
+   "clientHeight": 1024,
+   "focusedIsOption": true,
+   "focusedIndex": "0",
+   "optionTop": 0,
+   "optionBottom": 85,
+   "insideViewport": true,
+   "selectedCount": 1
+  }
+ ],
+ "afterUp": {
+  "scrollTop": 0,
+  "scrollHeight": 3176,
+  "clientHeight": 1024,
+  "focusedIsOption": true,
+  "focusedIndex": "0",
+  "optionTop": 0,
+  "optionBottom": 85,
+  "insideViewport": true,
+  "selectedCount": 1
+ },
+ "afterDown": {
+  "scrollTop": 617,
+  "scrollHeight": 3176,
+  "clientHeight": 1024,
+  "focusedIsOption": true,
+  "focusedIndex": "15",
+  "optionTop": 639,
+  "optionBottom": 723,
+  "insideViewport": true,
+  "selectedCount": 1
+ },
+ "snap": {
+  "url": "/rss-list",
+  "dom": 334,
+  "heapMB": 35.9,
+  "dialogs": 0,
+  "reqs": 38,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0,
+  "at": "end"
+ },
+ "uncaughtShown": 0,
+ "errs": [],
+ "appConfigRestored": {
+  "status": 200,
+  "isSetClickedRssToRead": true
+ },
+ "finishedAt": "2026-12-01T18:09:24.725Z"
+}
