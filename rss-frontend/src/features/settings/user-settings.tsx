@@ -109,7 +109,7 @@ export function UserSettings() {
               <div className="space-y-2">
                 <Label>{t("settings.theme")}</Label>
                 <Select value={theme} onValueChange={(value) => setTheme(value as Theme)}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-label={t("settings.theme")}>
                     <SelectValue/>
                   </SelectTrigger>
                   <SelectContent>
@@ -123,7 +123,7 @@ export function UserSettings() {
               <div className="space-y-2">
                 <Label>{t("settings.language")}</Label>
                 <Select value={draft.language} onValueChange={(value) => patch({language: value})}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-label={t("settings.language")}>
                     <SelectValue/>
                   </SelectTrigger>
                   <SelectContent>
@@ -137,7 +137,7 @@ export function UserSettings() {
               <div className="space-y-2">
                 <Label>{t("settings.layout")}</Label>
                 <Select value={draft.layout} onValueChange={(value) => patch({layout: value})}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-label={t("settings.layout")}>
                     <SelectValue/>
                   </SelectTrigger>
                   <SelectContent>

@@ -558,4 +558,15 @@ describe("reader page", () => {
     fireEvent.keyDown(feeds, { key: "a" });
     expect(feeds).toHaveAttribute("aria-valuenow", "160");
   });
+
+  it("gives the reader a heading and landmarks", async () => {
+    // DEF-51: the app had no heading at all and the reader had no main landmark, so
+    // landmark navigation had nothing to jump between.
+    renderPage();
+    await screen.findByText("Beta story");
+
+    expect(screen.getByRole("heading", { level: 1, name: "Reader" })).toBeInTheDocument();
+    expect(screen.getByRole("main")).toBeInTheDocument();
+    expect(screen.getAllByRole("complementary")).toHaveLength(2);
+  });
 });

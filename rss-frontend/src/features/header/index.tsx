@@ -15,8 +15,8 @@ export function AppHeader() {
 
   return (
       <>
-        <div className="flex items-center justify-between">
-          <div className="flex p-2 justify-start gap-3">
+        <header className="flex items-center justify-between">
+          <nav aria-label={t("nav.menu")} className="flex p-2 justify-start gap-3">
             <Link to="/">
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -42,12 +42,12 @@ export function AppHeader() {
               </Tooltip>
             </Link>
             {isReader && <LayoutSwitcher />}
-          </div>
+          </nav>
           <div className="flex p-2 justify-end gap-3">
             <div><UserSelector/></div>
             <div><ModeToggle/></div>
           </div>
-        </div>
+        </header>
       </>
   );
 }

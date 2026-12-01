@@ -29,7 +29,7 @@ export function UserSelector() {
       // The payload is optional at runtime: a partial or reshaped /app-config/get response
       // must not blank the header (the suspense read only guarantees the request settled).
       <Select defaultValue={String(appConfig?.appConfigPayload?.defaultUserId ?? "")} onValueChange={changeUser}>
-        <SelectTrigger className="w-[180px]">
+        <SelectTrigger className="w-[180px]" aria-label={t("nav.profile")}>
           <SelectValue placeholder={t("nav.profile")}/>
         </SelectTrigger>
         <SelectContent>

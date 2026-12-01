@@ -725,6 +725,10 @@ function RssListPage() {
 
     return (
         <div className="flex h-screen" data-layout={layout} data-testid="reader-root">
+            {/* DEF-51: у приложения не было ни одного заголовка — навигация по ориентирам
+                упиралась в пустоту. Заголовок скрыт визуально, колонки он не сдвигает:
+                sr-only позиционирует элемент абсолютно. */}
+            <h1 className="sr-only">{t("nav.reader")}</h1>
             {showFeeds && (
                 <>
                     <aside
