@@ -8,6 +8,7 @@ import {useSettingsStore, useSettingsStoreValue} from "@/shared/storage/settings
 import {userConfigStore, userConfigStoreValue} from "@/shared/storage/user-config-store.ts";
 import {Button} from "@/shared/ui/kit/button.tsx";
 import {Input} from "@/shared/ui/kit/input.tsx";
+import {Skeleton} from "@/shared/ui/kit/skeleton.tsx";
 import {Tooltip, TooltipContent, TooltipTrigger} from "@/shared/ui/kit/tooltip.tsx";
 import {RefreshCw} from "lucide-react";
 import {
@@ -103,9 +104,9 @@ function RssListPage() {
     // with the route error element (DEF-38, DEF-40). Here each column owns its error:
     // a failed list shows a message with a retry in the headlines column, while feeds —
     // loaded from a separate query — stay navigable (DEF-37, DEF-39).
-    const {value: rssListValue, error: rssListError} = useRssListAllStoreValue((state) => state.getRssList);
+    const {value: rssListValue, error: rssListError, isLoading: rssListLoading} = useRssListAllStoreValue((state) => state.getRssList);
     const {value: appConfig} = useAppConfigStoreValue((state) => state.appConfig);
-    const {value: userConfig, error: userConfigError} = userConfigStoreValue((state) => state.getUserConfig);
+    const {value: userConfig, error: userConfigError, isLoading: userConfigLoading} = userConfigStoreValue((state) => state.getUserConfig);
     const {value: settings} = useSettingsStoreValue((state) => state.getUserSettings);
     const saveSettings = useSettingsStore((state) => state.saveUserSettings.trigger);
 
@@ -270,6 +271,14 @@ function RssListPage() {
         }
         return filtered[0]?.id ?? null;
     }, [filtered, rssId]);
+
+    // DEF-36: while a column is still loading it has to say so — before this it simply
+    // rendered empty and the reader looked broken. `isLoading` alone is not enough: both
+    // queries have an `initialValue` (DEF-72), so the value is already `[]`/`null` before
+    // the first answer arrives, and a background revalidation of a loaded list must not
+    // flash placeholders over data that is on screen. Hence "loading AND nothing to show".
+    const headlinesLoading = rssListLoading && !rssListError && filtered.length === 0;
+    const feedsLoading = userConfigLoading && !userConfigError && !userConfig;
 
     useEffect(() => {
         if (userId === null || restoredFor.current !== userId) {
@@ -605,6 +614,15 @@ function RssListPage() {
                         <span className="text-sm text-destructive">{t("reader.loadingError")}</span>
                         <Button size="sm" variant="outline" onClick={reloadList}>{t("common.retry")}</Button>
                     </div>
+                ) : headlinesLoading ? (
+                    <div className="flex flex-col gap-2 p-3">
+                        <span className="text-xs text-muted-foreground" role="status">{t("common.loading")}</span>
+                        {/* Rows keep the height of real headlines so the column does not
+                            jump when the list arrives (S11-1 measured no layout shift). */}
+                        {Array.from({length: 4}, (_, index) => (
+                            <Skeleton key={index} aria-hidden="true" className="w-full" style={{height: rowHeights.headlines}}/>
+                        ))}
+                    </div>
                 ) : (
                     filtered.map((item) => (
                     <button
@@ -703,6 +721,16 @@ function RssListPage() {
                             <span>{t("reader.allFeeds")}</span>
                             <span className="text-xs text-muted-foreground">{totalUnread}</span>
                         </button>
+                        {feedsLoading && (
+                            <div className="flex flex-col gap-2 p-3">
+                                <span className="text-xs text-muted-foreground" role="status">
+                                    {t("reader.feeds")}: {t("common.loading")}
+                                </span>
+                                {Array.from({length: 3}, (_, index) => (
+                                    <Skeleton key={index} aria-hidden="true" className="h-8 w-full"/>
+                                ))}
+                            </div>
+                        )}
                         {userConfigError && (
                             <div className="flex flex-col items-start gap-2 p-3" role="alert">
                                 <span className="text-sm text-destructive">{t("reader.feedsError")}</span>

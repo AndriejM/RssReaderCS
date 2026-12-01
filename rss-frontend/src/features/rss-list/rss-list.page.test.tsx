@@ -465,4 +465,47 @@ describe("reader page", () => {
     const headlines = screen.getByRole("listbox", { name: "Headlines" });
     expect(headlines.querySelectorAll('[role="option"]')).toHaveLength(3);
   });
+
+  it("shows a loading state in the headlines column while the list is still loading", async () => {
+    // DEF-36: until the first answer the column rendered nothing at all, so a slow
+    // GET /rss/list looked like a broken, empty reader. `initialValue: []` (DEF-72)
+    // means the value is already an empty array, so isLoading has to be consulted too.
+    useRssListAllStore.setState((s) => ({
+      getRssList: {...s.getRssList, value: [], error: undefined, isLoading: true, __needsLoad: false},
+    }));
+
+    renderPage();
+
+    const headlines = screen.getByRole("listbox", { name: "Headlines" });
+    expect(await within(headlines).findByText("Loading...")).toBeInTheDocument();
+    expect(headlines.querySelectorAll('[data-slot="skeleton"]').length).toBeGreaterThan(0);
+    expect(headlines.querySelectorAll('[role="option"]')).toHaveLength(0);
+  });
+
+  it("shows a loading state in the feeds column while the user config is still loading", async () => {
+    userConfigStore.setState((s) => ({
+      getUserConfig: {...s.getUserConfig, value: null, error: undefined, isLoading: true, __needsLoad: false},
+    }));
+
+    renderPage();
+
+    const feeds = within(screen.getByRole("listbox", { name: "Feeds" }));
+    expect(await feeds.findByText(/Feeds: Loading/)).toBeInTheDocument();
+    expect(feeds.getByRole("option", { name: /All feeds/ })).toBeInTheDocument();
+    expect(feeds.queryByText("Feed One")).not.toBeInTheDocument();
+  });
+
+  it("keeps loaded headlines on screen while the list revalidates in the background", async () => {
+    // The other half of DEF-36: isLoading is true for a background revalidation as well,
+    // and placeholders must not flash over data that is already rendered.
+    renderPage();
+    await screen.findByText("Beta story");
+
+    useRssListAllStore.setState((s) => ({getRssList: {...s.getRssList, isLoading: true}}));
+
+    const headlines = screen.getByRole("listbox", { name: "Headlines" });
+    await waitFor(() => expect(headlines.querySelectorAll('[role="option"]')).toHaveLength(3));
+    expect(headlines.querySelectorAll('[data-slot="skeleton"]')).toHaveLength(0);
+    expect(within(headlines).queryByText("Loading...")).not.toBeInTheDocument();
+  });
 });
