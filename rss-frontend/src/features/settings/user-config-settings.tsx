@@ -98,17 +98,26 @@ export function UserConfigSettings() {
               </CardAction>
             </CardHeader>
             <CardContent>
-              <Accordion type='single' collapsible className='w-full space-y-2' defaultValue='item-1'>
-                {userConfig?.userConfigPayload.groups.map((group, index) => (
-                    <AccordionItem value={group.uuid} key={index} className='rounded-md border!'>
-                      <AccordionTrigger className='bg-accent px-5 data-[state=open]:rounded-b-none'>{group.name}</AccordionTrigger>
-                      <AccordionContent>
-                        <GroupView group={group} deleteGroupHandler={deleteGroup}
-                                   modifyGroupHandler={modifyGroup}/>
-                      </AccordionContent>
-                    </AccordionItem>
-                ))}
-              </Accordion>
+              {/* DEF-73: раньше было defaultValue='item-1' — не совпадает ни с одним
+                  value={group.uuid}, поэтому на /settings не была развёрнута ни одна группа,
+                  а GroupView целиком (таблица фидов + 12 кнопок) отсутствовал в DOM.
+                  Разворачиваем первую группу. Рендер под условием обязателен: Accordion
+                  монтируется до прихода userConfig, а Radix читает defaultValue только при
+                  инициализации состояния — без проверки замер даёт openOnLoad: 0 (§35.2). */}
+              {userConfig && userConfig.userConfigPayload.groups.length > 0 && (
+                <Accordion type='single' collapsible className='w-full space-y-2'
+                           defaultValue={userConfig.userConfigPayload.groups[0].uuid}>
+                  {userConfig.userConfigPayload.groups.map((group, index) => (
+                      <AccordionItem value={group.uuid} key={index} className='rounded-md border!'>
+                        <AccordionTrigger className='bg-accent px-5 data-[state=open]:rounded-b-none'>{group.name}</AccordionTrigger>
+                        <AccordionContent>
+                          <GroupView group={group} deleteGroupHandler={deleteGroup}
+                                     modifyGroupHandler={modifyGroup}/>
+                        </AccordionContent>
+                      </AccordionItem>
+                  ))}
+                </Accordion>
+              )}
             </CardContent>
           </Card>
         </div>
