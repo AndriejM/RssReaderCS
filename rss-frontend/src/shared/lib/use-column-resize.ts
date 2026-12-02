@@ -6,22 +6,52 @@ const KEY_STEP = 16;
  *  по PUT /user-config/{id}/settings на каждое нажатие. */
 const COMMIT_DEBOUNCE = 300;
 
+/** Размер самого разделителя (w-1 / h-1) — он тоже занимает место в макете. */
+export const SEPARATOR_PX = 4;
+
 /**
- * Верхняя граница размера. Drag и без того упирается в край окна, так что это
- * не новое ограничение, а то, что нужно для aria-valuemax: без него valuenow
- * попадает в диапазон 0…100 и скринригер читает бессмыслицу.
+ * Размер вьюпорта для границ ресайза. Меряем clientWidth/clientHeight, а не
+ * innerWidth/innerHeight: вторые включают полосу прокрутки документа, и колонка
+ * выходила на её ширину больше, чем место в макете — панели контента недоставало
+ * ровно этих пикселей (DEF-9). В окружении без раскладки (jsdom) client* равны нулю,
+ * там откатываемся на inner*.
  */
-export function resizeMax(axis: "x" | "y"): number {
+function viewportSize(axis: "x" | "y"): number {
+    const root = document.documentElement;
+    const client = axis === "x" ? root.clientWidth : root.clientHeight;
+    if (client > 0) {
+        return client;
+    }
     return axis === "x" ? window.innerWidth : window.innerHeight;
 }
 
-export function clampResize(value: number, min: number, axis: "x" | "y"): number {
-    return Math.min(resizeMax(axis), Math.max(min, value));
+/**
+ * Верхняя граница размера колонки: вьюпорт минус то, что обязано остаться остальному
+ * макету (`reserved` — минимумы соседних панелей плюс разделители).
+ *
+ * Без `reserved` границей была ширина окна, и это не ограничение вовсе: колонку
+ * растягивали на весь экран, панель контента схлопывалась в 32 px и уезжала за правый
+ * край, а перекошенное значение ещё и сохранялось в user_settings и возвращалось
+ * после перезагрузки (DEF-9). Значение читается в момент вызова, поэтому оно же
+ * годится для aria-valuemax.
+ */
+export function resizeMax(axis: "x" | "y", reserved = 0): number {
+    return Math.max(0, viewportSize(axis) - reserved);
+}
+
+/**
+ * Границы размера. Нижняя побеждает верхнюю: на окне уже трёх колонок максимум меньше
+ * минимума, и тогда честнее оставить колонке её минимум и отдать переполнение
+ * горизонтальному скроллу, чем схлопнуть её в несколько пикселей.
+ */
+export function clampResize(value: number, min: number, max: () => number): number {
+    return Math.max(min, Math.min(max(), value));
 }
 
 export function useDragWidth(
     getWidth: () => number,
-    minWidth: number,
+    min: number,
+    max: () => number,
     onResize: (width: number) => void,
     onCommit: (width: number) => void
 ): (event: React.PointerEvent) => void {
@@ -32,7 +62,7 @@ export function useDragWidth(
         drag.current = {startX: event.clientX, startWidth: getWidth()};
 
         const clamp = (clientX: number) =>
-            clampResize(drag.current.startWidth + (clientX - drag.current.startX), minWidth, "x");
+            clampResize(drag.current.startWidth + (clientX - drag.current.startX), min, max);
 
         const onMove = (moveEvent: PointerEvent) => onResize(clamp(moveEvent.clientX));
         const onUp = (upEvent: PointerEvent) => {
@@ -43,12 +73,13 @@ export function useDragWidth(
 
         document.addEventListener("pointermove", onMove);
         document.addEventListener("pointerup", onUp);
-    }, [getWidth, minWidth, onResize, onCommit]);
+    }, [getWidth, min, max, onResize, onCommit]);
 }
 
 export function useDragHeight(
     getHeight: () => number,
-    minHeight: number,
+    min: number,
+    max: () => number,
     onResize: (height: number) => void,
     onCommit: (height: number) => void
 ): (event: React.PointerEvent) => void {
@@ -59,7 +90,7 @@ export function useDragHeight(
         drag.current = {startY: event.clientY, startHeight: getHeight()};
 
         const clamp = (clientY: number) =>
-            clampResize(drag.current.startHeight + (clientY - drag.current.startY), minHeight, "y");
+            clampResize(drag.current.startHeight + (clientY - drag.current.startY), min, max);
 
         const onMove = (moveEvent: PointerEvent) => onResize(clamp(moveEvent.clientY));
         const onUp = (upEvent: PointerEvent) => {
@@ -70,7 +101,7 @@ export function useDragHeight(
 
         document.addEventListener("pointermove", onMove);
         document.addEventListener("pointerup", onUp);
-    }, [getHeight, minHeight, onResize, onCommit]);
+    }, [getHeight, min, max, onResize, onCommit]);
 }
 
 /**
@@ -81,11 +112,15 @@ export function useDragHeight(
  * полноценным splitter'ом по ARIA APG: стрелки по своей оси меняют размер,
  * Home/End сбрасывают в минимум/максимум, значение сразу уходит в onResize
  * (колонка едет на глазах), а в onCommit (PUT настроек) — после паузы.
+ *
+ * Все ветки вызывают preventDefault: без этого глобальные хоткеи читалки
+ * отрабатывали бы поверх ресайза (колонка растёт И выделение ленты скачет).
  */
 export function useKeyboardResize(
     axis: "x" | "y",
     getValue: () => number,
     min: number,
+    max: () => number,
     onResize: (value: number) => void,
     onCommit: (value: number) => void
 ): (event: React.KeyboardEvent) => void {
@@ -109,13 +144,13 @@ export function useKeyboardResize(
         } else if (event.key === "Home") {
             next = min;
         } else if (event.key === "End") {
-            next = resizeMax(axis);
+            next = max();
         } else {
             return;
         }
         event.preventDefault();
 
-        const value = clampResize(next, min, axis);
+        const value = clampResize(next, min, max);
         onResize(value);
         if (timer.current !== null) {
             window.clearTimeout(timer.current);
@@ -124,5 +159,5 @@ export function useKeyboardResize(
             timer.current = null;
             onCommit(value);
         }, COMMIT_DEBOUNCE);
-    }, [axis, getValue, min, onResize, onCommit]);
+    }, [axis, getValue, min, max, onResize, onCommit]);
 }

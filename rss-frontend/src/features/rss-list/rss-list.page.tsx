@@ -21,7 +21,8 @@ import {RssContent} from "@/features/rss-list/rss-content.tsx";
 import {FeedIcon} from "@/shared/ui/components/feed/feed-icon.tsx";
 import {resolveLayout} from "@/shared/model/layout.ts";
 import {cn} from "@/shared/lib/css";
-import {resizeMax, useDragHeight, useDragWidth, useKeyboardResize} from "@/shared/lib/use-column-resize.ts";
+import {resizeMax, SEPARATOR_PX, clampResize, useDragHeight, useDragWidth, useKeyboardResize} from "@/shared/lib/use-column-resize.ts";
+import {applyRovingFocus} from "@/shared/lib/roving-focus.ts";
 import {useUnreadBadge} from "@/shared/lib/use-unread-badge.ts";
 import {
     deleteRssItem,
@@ -39,8 +40,11 @@ const ALL_FEEDS = "__all__";
 
 // Минимумы колонок и id панелей. id нужны разделителям для aria-controls: без них
 // splitter'у не на что ссылаться, и скринригер не говорит, что именно меняется.
+// Минимумы — это и верхняя граница соседних колонок: resizeMax() вычитает их из
+// вьюпорта, чтобы перетаскиванием нельзя было вытеснить панель контента (DEF-9).
 const MIN_FEEDS_WIDTH = 160;
 const MIN_HEADLINES_WIDTH = 240;
+const MIN_CONTENT_WIDTH = 240;
 const MIN_CONTENT_HEIGHT = 120;
 const FEEDS_PANE_ID = "reader-feeds-pane";
 const HEADLINES_PANE_ID = "reader-headlines-pane";
@@ -50,6 +54,8 @@ const SHORTCUTS: {keys: string; label: string}[] = [
     {keys: "/", label: "Focus search"},
     {keys: "↓ / j", label: "Next headline"},
     {keys: "↑ / k", label: "Previous headline"},
+    {keys: "PgUp / PgDn", label: "Page through headlines"},
+    {keys: "Home / End", label: "First / last headline"},
     {keys: "Enter", label: "Open original"},
     {keys: "f", label: "Full text"},
     {keys: "r", label: "Refresh all feeds"},
@@ -144,8 +150,16 @@ function RssListPage() {
     const [shortcutsOpen, setShortcutsOpen] = useState(false);
     const searchRef = useRef<HTMLInputElement>(null);
     const headlinesListRef = useRef<HTMLDivElement | null>(null);
+    const feedsListRef = useRef<HTMLDivElement | null>(null);
     // DEF-60: the option the keyboard is pointing at, while focus should follow it.
     const focusHeadlineRef = useRef<{index: number} | null>(null);
+    // DEF-10: «верни фокус на выбранную запись» — цель, которую индекс ещё не знает:
+    // Esc чистит поиск, и позиция выбранной записи в отфильтрованном списке и в
+    // полном разная, поэтому индекс считаем на следующем рендере.
+    const focusSelectedRef = useRef(false);
+    // DEF-53: the feeds column had the same problem and no keyboard path at all —
+    // its options were 46+ tab stops with no way to walk them with the arrows.
+    const focusFeedRef = useRef<{index: number} | null>(null);
     const refreshingAllRef = useRef(false);
     const lastDeleted = useRef<number | null>(null);
     // Full text is fetched per item, and the answers can arrive in any order: without
@@ -190,26 +204,61 @@ function RssListPage() {
     }, [userId]);
 
     const layout = resolveLayout(settings?.layout);
+    const isOutlook = layout === "outlook";
+    const showFeeds = layout === "three" || isOutlook;
     const fontScales = settings?.fontScales ?? {feeds: 100, headlines: 100, content: 100};
     const columnWidths = settings?.columnWidths ?? {feeds: 220, headlines: 420};
     const rowHeights = settings?.rowHeights ?? {headlines: 72, content: 320};
 
+    // DEF-9: верхняя граница колонки — не ширина окна, а место, оставшееся после
+    // соседей. Соседняя колонка при перетаскивании не сжимается (её ширина фиксирована
+    // настройкой), поэтому резервируем её фактическую ширину, а не минимум, плюс
+    // MIN_CONTENT_WIDTH панели контента. В outlook панель контента лежит под списком,
+    // а не справа, поэтому по горизонтали там резервируется только колонка заголовков.
+    // Без предела колонку растягивало на весь экран, панель контента схлопывалась
+    // в десятки пикселей и уезжала за правый край, а перекошенная ширина ещё и
+    // сохранялась в user_settings, то есть возвращала сломанную раскладку после
+    // перезагрузки.
+    const maxFeeds = useCallback(
+        (headlines: number) => resizeMax("x", isOutlook
+            ? MIN_HEADLINES_WIDTH + 2 * SEPARATOR_PX
+            : headlines + MIN_CONTENT_WIDTH + 2 * SEPARATOR_PX),
+        [isOutlook]
+    );
+    const maxHeadlines = useCallback(
+        (feeds: number) => resizeMax("x",
+            (showFeeds ? feeds + SEPARATOR_PX : 0) + MIN_CONTENT_WIDTH + SEPARATOR_PX),
+        [showFeeds]
+    );
+    const contentMax = useCallback(() => resizeMax("y", MIN_CONTENT_HEIGHT + SEPARATOR_PX), []);
+
+    const storedWidths = useMemo(() => {
+        // Значения из настроек могли появиться до того, как у колонок появился верхний
+        // предел, поэтому клампим и то, что уже сохранено. Порядок важен: вторую
+        // колонку считаем уже по исправленной первой, иначе пара ширинок получилась бы
+        // согласованной только по отдельности.
+        const feeds = clampResize(columnWidths.feeds, MIN_FEEDS_WIDTH, () => maxFeeds(columnWidths.headlines));
+        return {
+            feeds,
+            headlines: clampResize(columnWidths.headlines, MIN_HEADLINES_WIDTH, () => maxHeadlines(feeds)),
+            content: clampResize(rowHeights.content, MIN_CONTENT_HEIGHT, contentMax),
+        };
+    }, [columnWidths.feeds, columnWidths.headlines, rowHeights.content, maxFeeds, maxHeadlines, contentMax]);
+
     const [widths, setWidths] = useState<{ feeds: number; headlines: number; content: number } | null>(null);
     if (widths === null && settings) {
-        setWidths({
-            feeds: settings.columnWidths.feeds,
-            headlines: settings.columnWidths.headlines,
-            content: settings.rowHeights.content,
-        });
+        setWidths(storedWidths);
     }
-    const effectiveWidths = useMemo(
-        () => widths ?? {feeds: columnWidths.feeds, headlines: columnWidths.headlines, content: rowHeights.content},
-        [widths, columnWidths.feeds, columnWidths.headlines, rowHeights.content]
-    );
+    const effectiveWidths = useMemo(() => widths ?? storedWidths, [widths, storedWidths]);
     const widthsRef = useRef(effectiveWidths);
     useEffect(() => {
         widthsRef.current = effectiveWidths;
     }, [effectiveWidths]);
+
+    // Границы для хуков ресайза и aria-valuemax считаются от текущих ширин: предельная
+    // ширина колонки зависит от того, сколько уже занято соседями.
+    const feedsMax = useCallback(() => maxFeeds(effectiveWidths.headlines), [maxFeeds, effectiveWidths]);
+    const headlinesMax = useCallback(() => maxHeadlines(effectiveWidths.feeds), [maxHeadlines, effectiveWidths]);
 
     const persistWidths = useCallback((patch: Partial<{ feeds: number; headlines: number }>) => {
         if (!settings) {
@@ -236,12 +285,12 @@ function RssListPage() {
     const commitHeadlinesWidth = useCallback((value: number) => persistWidths({headlines: value}), [persistWidths]);
     const commitContentHeight = useCallback((value: number) => persistContentHeight(value), [persistContentHeight]);
 
-    const onFeedsResize = useDragWidth(getFeedsWidth, MIN_FEEDS_WIDTH, setFeedsWidth, commitFeedsWidth);
-    const onHeadlinesResize = useDragWidth(getHeadlinesWidth, MIN_HEADLINES_WIDTH, setHeadlinesWidth, commitHeadlinesWidth);
-    const onContentResize = useDragHeight(getContentHeight, MIN_CONTENT_HEIGHT, setContentHeight, commitContentHeight);
-    const onFeedsResizeKey = useKeyboardResize("x", getFeedsWidth, MIN_FEEDS_WIDTH, setFeedsWidth, commitFeedsWidth);
-    const onHeadlinesResizeKey = useKeyboardResize("x", getHeadlinesWidth, MIN_HEADLINES_WIDTH, setHeadlinesWidth, commitHeadlinesWidth);
-    const onContentResizeKey = useKeyboardResize("y", getContentHeight, MIN_CONTENT_HEIGHT, setContentHeight, commitContentHeight);
+    const onFeedsResize = useDragWidth(getFeedsWidth, MIN_FEEDS_WIDTH, feedsMax, setFeedsWidth, commitFeedsWidth);
+    const onHeadlinesResize = useDragWidth(getHeadlinesWidth, MIN_HEADLINES_WIDTH, headlinesMax, setHeadlinesWidth, commitHeadlinesWidth);
+    const onContentResize = useDragHeight(getContentHeight, MIN_CONTENT_HEIGHT, contentMax, setContentHeight, commitContentHeight);
+    const onFeedsResizeKey = useKeyboardResize("x", getFeedsWidth, MIN_FEEDS_WIDTH, feedsMax, setFeedsWidth, commitFeedsWidth);
+    const onHeadlinesResizeKey = useKeyboardResize("x", getHeadlinesWidth, MIN_HEADLINES_WIDTH, headlinesMax, setHeadlinesWidth, commitHeadlinesWidth);
+    const onContentResizeKey = useKeyboardResize("y", getContentHeight, MIN_CONTENT_HEIGHT, contentMax, setContentHeight, commitContentHeight);
 
     const invalidate = useCallback(() => {
         useRssListAllStore.getState().getRssList.markStale();
@@ -268,8 +317,6 @@ function RssListPage() {
         return map;
     }, [feeds]);
 
-    const isOutlook = layout === "outlook";
-    const showFeeds = layout === "three" || isOutlook;
     const visibleFeed = showFeeds ? selectedFeed : ALL_FEEDS;
 
     const filtered = useMemo(() => {
@@ -339,14 +386,13 @@ function RssListPage() {
         }
     }, [appConfig, cancelFullText, invalidate, refreshUnread, t]);
 
-    const move = useCallback((delta: number) => {
+    // DEF-21: Home/End/PageUp/PageDown прыгают по ленте — тем же путём, что и стрелки:
+    // выбрать запись, а фокус перенести уже после рендера.
+    const moveTo = useCallback((index: number) => {
         if (filtered.length === 0) {
             return;
         }
-        const currentIndex = filtered.findIndex((item) => item.id === activeId);
-        const nextIndex = currentIndex < 0
-            ? 0
-            : Math.min(Math.max(currentIndex + delta, 0), filtered.length - 1);
+        const nextIndex = Math.min(Math.max(index, 0), filtered.length - 1);
         const nextItem = filtered[nextIndex];
         if (nextItem) {
             void select(nextItem);
@@ -359,41 +405,93 @@ function RssListPage() {
             // re-render that follows.
             focusHeadlineRef.current = {index: nextIndex};
         }
-    }, [filtered, activeId, select]);
+    }, [filtered, select]);
+
+    const move = useCallback((delta: number) => {
+        const currentIndex = filtered.findIndex((item) => item.id === activeId);
+        moveTo(currentIndex < 0 ? 0 : currentIndex + delta);
+    }, [filtered, activeId, moveTo]);
+
+    /** Сколько записей влезает в колонку: размер шага PageUp/PageDown (DEF-21). */
+    const pageStep = useCallback(() => {
+        const box = headlinesListRef.current;
+        const rows = box && rowHeights.headlines > 0 ? Math.floor(box.clientHeight / rowHeights.headlines) : 0;
+        return rows > 1 ? rows : 1;
+    }, [rowHeights.headlines]);
 
     useEffect(() => {
+        // DEF-10: цель «на выбранной записи» превращаем в индекс здесь, а не в
+        // обработчике клавиш — к этому рендеру поиск уже применён и filtered актуален.
+        if (focusSelectedRef.current) {
+            focusSelectedRef.current = false;
+            focusHeadlineRef.current = {index: Math.max(0, filtered.findIndex((item) => item.id === activeId))};
+        }
         const pending = focusHeadlineRef.current;
         if (!pending) {
             return;
         }
-        const list = headlinesListRef.current;
-        const active = document.activeElement as HTMLElement | null;
-        if (!list || filtered.length === 0) {
+        // Индекс не пересчитываем по activeId: если выбранная unread-запись выпала из
+        // ответа бэкенда, на её место встала следующая — фокус уходит именно на неё.
+        const result = applyRovingFocus(headlinesListRef.current, "data-rss-option-index", pending.index);
+        if (result === "cancelled") {
             focusHeadlineRef.current = null;
-            return;
-        }
-        if (active && active !== document.body && !list.contains(active)) {
-            // Focus went to another control (Tab, click) — the keyboard is not in the
-            // list any more, so it must not be pulled back.
-            focusHeadlineRef.current = null;
-            return;
-        }
-        let index = filtered.findIndex((item) => item.id === activeId);
-        if (index < 0) {
-            // The item left the list while it was being read — focus the option that
-            // took its place instead of dropping the focus to <body>.
-            index = Math.min(pending.index, filtered.length - 1);
-        }
-        const option = list.querySelector<HTMLElement>(`[data-rss-option-index="${index}"]`);
-        if (!option) {
-            return; // the column is still rendering — try again on the next render
-        }
-        pending.index = index;
-        if (option !== document.activeElement) {
-            option.focus();
-            option.scrollIntoView({block: "nearest"});
         }
     }, [filtered, activeId, headlinesLoading]);
+
+    // DEF-53: колонка фидов была проходом из Tab-остановок без единой стрелочной
+    // навигации. Опции листаются стрелками/Home/End, как заголовки, и выбор фида
+    // переносит фокус — список остаётся одной Tab-остановкой.
+    const feedOptions = useMemo(() => [ALL_FEEDS, ...feeds.map((feed) => feed.uuid)], [feeds]);
+
+    const moveFeed = useCallback((index: number) => {
+        if (feedOptions.length === 0) {
+            return;
+        }
+        const next = Math.min(Math.max(index, 0), feedOptions.length - 1);
+        setSelectedFeed(feedOptions[next]);
+        focusFeedRef.current = {index: next};
+    }, [feedOptions]);
+
+    const onFeedsKeyDown = useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
+        const current = Math.max(0, feedOptions.indexOf(selectedFeed));
+        let index: number;
+        switch (event.key) {
+            case "ArrowDown":
+                index = current + 1;
+                break;
+            case "ArrowUp":
+                index = current - 1;
+                break;
+            case "Home":
+                index = 0;
+                break;
+            case "End":
+                index = feedOptions.length - 1;
+                break;
+            default:
+                return;
+        }
+        // preventDefault обязателен: иначе эти клавиши уходят и глобальным хоткеям
+        // читалки (проверка defaultPrevented в обработчике окна), и прокрутке страницы.
+        event.preventDefault();
+        moveFeed(index);
+    }, [feedOptions, moveFeed, selectedFeed]);
+
+    useEffect(() => {
+        const pending = focusFeedRef.current;
+        if (!pending) {
+            return;
+        }
+        const result = applyRovingFocus(feedsListRef.current, "data-feed-option-index", pending.index);
+        if (result === "cancelled") {
+            focusFeedRef.current = null;
+        }
+    }, [feeds, selectedFeed]);
+
+    // DEF-53: одна Tab-остановка на список — tabIndex 0 у выбранной опции (или у
+    // первой, если выбора нет), у остальных -1.
+    const headlineTabStop = Math.max(0, filtered.findIndex((item) => item.id === activeId));
+    const feedTabStop = Math.max(0, feedOptions.indexOf(selectedFeed));
 
     const markRead = useCallback(async (item: RssItem) => {
         if (item.id === null) {
@@ -544,18 +642,49 @@ function RssListPage() {
         }
     }, [invalidate, refreshUnread, userId, t]);
 
+    // DEF-10: Esc из поиска должен возвращать клавиатуру в ленту, а не в <body>.
+    // Ручной focus() выбора не меняет (стрелки всегда идут от activeId), поэтому цель —
+    // выбранная опция: она и есть точка входа в список с клавиатуры (DEF-53).
+    const focusActiveHeadline = useCallback(() => {
+        const list = headlinesListRef.current;
+        if (!list) {
+            return;
+        }
+        const index = Math.max(0, filtered.findIndex((item) => item.id === activeId));
+        focusHeadlineRef.current = {index};
+        applyRovingFocus(list, "data-rss-option-index", index);
+    }, [filtered, activeId]);
+
     useEffect(() => {
         const handler = (event: KeyboardEvent) => {
             const target = event.target as HTMLElement | null;
             const typing = !!target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
 
             if (event.key === 'Escape') {
+                const active = document.activeElement as HTMLElement | null;
+                const fromSearch = active === searchRef.current;
                 if (shortcutsOpen) {
                     setShortcutsOpen(false);
                 } else if (search) {
                     setSearch("");
+                    // DEF-10: позиция выбранной записи в отфильтрованном списке — не та,
+                    // что в полном, поэтому цель ищем по activeId на следующем рендере,
+                    // когда поиск уже применится.
+                    if (fromSearch) {
+                        focusSelectedRef.current = true;
+                    }
                 }
-                (document.activeElement as HTMLElement | null)?.blur?.();
+                active?.blur?.();
+                if (fromSearch && !search) {
+                    focusActiveHeadline();
+                }
+                return;
+            }
+            // Разделители колонок (DEF-6, DEF-50) и колонка фидов (DEF-53) забирают
+            // стрелки, Home и End себе и зовут preventDefault. Без этой проверки
+            // глобальный хоткеи отрабатывал бы поверх: колонка растёт И выделение
+            // ленты скачет.
+            if (event.defaultPrevented) {
                 return;
             }
             if (typing) {
@@ -585,6 +714,24 @@ function RssListPage() {
                 case 'KeyK':
                     event.preventDefault();
                     move(-1);
+                    break;
+                // DEF-21: эти четыре клавиши раньше вообще не были обработаны, хотя
+                // список горячих клавиш обещал навигацию по ленте.
+                case 'Home':
+                    event.preventDefault();
+                    moveTo(0);
+                    break;
+                case 'End':
+                    event.preventDefault();
+                    moveTo(filtered.length - 1);
+                    break;
+                case 'PageUp':
+                    event.preventDefault();
+                    move(-pageStep());
+                    break;
+                case 'PageDown':
+                    event.preventDefault();
+                    move(pageStep());
                     break;
                 case 'Enter':
                     if (selected) {
@@ -624,7 +771,7 @@ function RssListPage() {
 
         window.addEventListener('keydown', handler);
         return () => window.removeEventListener('keydown', handler);
-    }, [deleteItem, loadFullText, markRead, markUnread, move, openOriginal, refreshAll, search, selected, shortcutsOpen, undoDelete]);
+    }, [deleteItem, filtered, focusActiveHeadline, loadFullText, markRead, markUnread, move, moveTo, openOriginal, pageStep, refreshAll, search, selected, shortcutsOpen, undoDelete]);
 
     const headlinesPane = (
         <aside
@@ -690,6 +837,7 @@ function RssListPage() {
                         data-rss-option-index={index}
                         aria-selected={item.id === activeId}
                         aria-current={item.id === activeId ? "true" : undefined}
+                        tabIndex={index === headlineTabStop ? 0 : -1}
                         onClick={() => void select(item)}
                         style={{minHeight: rowHeights.headlines}}
                         className={cn(
@@ -748,7 +896,7 @@ function RssListPage() {
             aria-controls={HEADLINES_PANE_ID}
             aria-valuenow={Math.round(effectiveWidths.headlines)}
             aria-valuemin={MIN_HEADLINES_WIDTH}
-            aria-valuemax={resizeMax("x")}
+            aria-valuemax={headlinesMax()}
             className="w-1 shrink-0 cursor-col-resize bg-border hover:bg-primary/40 focus-visible:bg-primary/60 focus-visible:outline-none"
         />
     );
@@ -764,7 +912,7 @@ function RssListPage() {
             aria-controls={HEADLINES_PANE_ID}
             aria-valuenow={Math.round(effectiveWidths.content)}
             aria-valuemin={MIN_CONTENT_HEIGHT}
-            aria-valuemax={resizeMax("y")}
+            aria-valuemax={contentMax()}
             className="h-1 shrink-0 cursor-row-resize bg-border hover:bg-primary/40 focus-visible:bg-primary/60 focus-visible:outline-none"
         />
     );
@@ -783,11 +931,19 @@ function RssListPage() {
                         style={{width: effectiveWidths.feeds, fontSize: `${fontScales.feeds}%`}}
                     >
                     <div className="border-b px-3 py-2 text-sm font-medium">{t("reader.feeds")}</div>
-                    <div className="grow overflow-y-auto" role="listbox" aria-label={t("reader.feeds")}>
+                    <div
+                        ref={feedsListRef}
+                        className="grow overflow-y-auto"
+                        role="listbox"
+                        aria-label={t("reader.feeds")}
+                        onKeyDown={onFeedsKeyDown}
+                    >
                         <button
                             type="button"
                             role="option"
+                            data-feed-option-index={0}
                             aria-selected={selectedFeed === ALL_FEEDS}
+                            tabIndex={feedTabStop === 0 ? 0 : -1}
                             onClick={() => setSelectedFeed(ALL_FEEDS)}
                             className={cn(
                                 "flex w-full items-center justify-between border-b px-3 py-2 text-left hover:bg-accent",
@@ -813,12 +969,14 @@ function RssListPage() {
                                 <Button size="sm" variant="outline" onClick={reloadUserConfig}>{t("common.retry")}</Button>
                             </div>
                         )}
-                        {feeds.map((feed) => (
+                        {feeds.map((feed, index) => (
                             <button
                                 key={feed.uuid}
                                 type="button"
                                 role="option"
+                                data-feed-option-index={index + 1}
                                 aria-selected={selectedFeed === feed.uuid}
+                                tabIndex={feedTabStop === index + 1 ? 0 : -1}
                                 onClick={() => setSelectedFeed(feed.uuid)}
                                 className={cn(
                                     "flex w-full items-center justify-between border-b px-3 py-2 text-left hover:bg-accent",
@@ -844,7 +1002,7 @@ function RssListPage() {
                         aria-controls={FEEDS_PANE_ID}
                         aria-valuenow={Math.round(effectiveWidths.feeds)}
                         aria-valuemin={MIN_FEEDS_WIDTH}
-                        aria-valuemax={resizeMax("x")}
+                        aria-valuemax={feedsMax()}
                         className="w-1 shrink-0 cursor-col-resize bg-border hover:bg-primary/40 focus-visible:bg-primary/60 focus-visible:outline-none"
                     />
                 </>

@@ -138,6 +138,9 @@ beforeEach(() => {
   useAppConfigStore.getState().appConfig.setValue(appConfig);
   useSettingsStore.setState({ userId: 1 });
   currentSettings.layout = "three";
+  // Размеры колонок меняются тестами на ресайз (DEF-9) — возвращать эталон.
+  currentSettings.columnWidths = { feeds: 220, headlines: 420 };
+  currentSettings.rowHeights = { headlines: 0, content: 320 };
   useSettingsStore.getState().getUserSettings.setValue({ ...currentSettings });
   userConfigStore.getState().getUserConfig.setValue(userConfig);
   useRssContentStore.setState({ rssId: null });
@@ -593,5 +596,139 @@ describe("reader page", () => {
     const option = await screen.findByRole("option", { name: /Alpha news/ });
     await waitFor(() => expect(option).toHaveAttribute("aria-selected", "true"));
     expect(option).toHaveFocus();
+  });
+
+  it("keeps the content panel room when the feeds column is resized to its maximum", async () => {
+    // DEF-9: the upper limit was the window width, so the feeds column could swallow
+    // the whole reader — and the broken width was saved and came back after a reload.
+    renderPage();
+    await screen.findByText("Beta story");
+    const feeds = screen.getByRole("separator", { name: "Resize feeds column" });
+
+    fireEvent.keyDown(feeds, { key: "End" });
+
+    const max = Number(feeds.getAttribute("aria-valuemax"));
+    expect(feeds).toHaveAttribute("aria-valuenow", String(max));
+    // За максимумом обязаны остаться минимумы колонок заголовков и контента.
+    expect(max).toBeGreaterThan(Number(feeds.getAttribute("aria-valuemin")));
+    const viewport = document.documentElement.clientWidth || window.innerWidth;
+    expect(viewport - max).toBeGreaterThanOrEqual(240 + 240);
+    expect(document.getElementById("reader-content-pane")).toBeInTheDocument();
+  });
+
+  it("clamps a stored column width that no longer fits the window", async () => {
+    // DEF-9: ширина, сохранённая до появления верхнего предела, не должна возвращать
+    // сломанную раскладку при следующей загрузке.
+    currentSettings.columnWidths = { feeds: 4000, headlines: 420 };
+    useSettingsStore.getState().getUserSettings.setValue({ ...currentSettings });
+    renderPage();
+    await screen.findByText("Beta story");
+
+    const feeds = screen.getByRole("separator", { name: "Resize feeds column" });
+    const max = Number(feeds.getAttribute("aria-valuemax"));
+    expect(feeds).toHaveAttribute("aria-valuenow", String(max));
+    expect(document.getElementById("reader-feeds-pane")).toHaveStyle({width: `${max}px`});
+  });
+
+  it("jumps to the last and the first headline with End and Home", async () => {
+    // DEF-21: Home/End были не обработаны — выделение стояло на месте.
+    renderPage();
+    await screen.findByText("Beta story");
+    const headlines = screen.getByRole("listbox", { name: "Headlines" });
+
+    fireEvent.keyDown(window, { key: "End", code: "End" });
+    await waitFor(() => expect(headlines.querySelector('[aria-selected="true"]')).toHaveTextContent("Gamma old"));
+
+    fireEvent.keyDown(window, { key: "Home", code: "Home" });
+    await waitFor(() => expect(headlines.querySelector('[aria-selected="true"]')).toHaveTextContent("Beta story"));
+  });
+
+  it("pages through the headlines with PageDown and PageUp", async () => {
+    // DEF-21. В jsdom у колонки нулевая высота, поэтому «страница» — одна строка;
+    // размер страницы по высоте колонки меряется браузерным харнессом.
+    renderPage();
+    await screen.findByText("Beta story");
+    const headlines = screen.getByRole("listbox", { name: "Headlines" });
+
+    fireEvent.keyDown(window, { key: "PageDown", code: "PageDown" });
+    await waitFor(() => expect(headlines.querySelector('[aria-selected="true"]')).toHaveTextContent("Alpha news"));
+
+    fireEvent.keyDown(window, { key: "PageUp", code: "PageUp" });
+    await waitFor(() => expect(headlines.querySelector('[aria-selected="true"]')).toHaveTextContent("Beta story"));
+  });
+
+  it("does not move the headline selection when a splitter handles Home", async () => {
+    // Home/End теперь и хоткеи ленты, и клавиши разделителя (DEF-6). Разделитель
+    // зовёт preventDefault — глобальный хоткеи не должен отработать поверх ресайза.
+    renderPage();
+    await screen.findByText("Beta story");
+    const headlines = screen.getByRole("listbox", { name: "Headlines" });
+    fireEvent.keyDown(window, { key: "ArrowDown", code: "ArrowDown" });
+    await waitFor(() => expect(headlines.querySelector('[aria-selected="true"]')).toHaveTextContent("Alpha news"));
+
+    const feeds = screen.getByRole("separator", { name: "Resize feeds column" });
+    fireEvent.keyDown(feeds, { key: "Home" });
+
+    expect(feeds).toHaveAttribute("aria-valuenow", "160");
+    expect(headlines.querySelector('[aria-selected="true"]')).toHaveTextContent("Alpha news");
+  });
+
+  it("returns the focus to the headlines list when Esc clears the search", async () => {
+    // DEF-10: Esc чистил поиск и ронял фокус в <body> — у списка не было на что вернуться.
+    // Цель — ВЫБРАННАЯ опция, а не «та же позиция»: позиция выбранной записи в
+    // отфильтрованном списке и в полном разная (в браузере это дало фокус не на той
+    // строке), поэтому индекс берём по activeId уже после применения фильтра.
+    renderPage();
+    await screen.findByText("Beta story");
+    const headlines = screen.getByRole("listbox", { name: "Headlines" });
+    const search = screen.getByPlaceholderText("Search...");
+
+    fireEvent.click(await screen.findByRole("option", { name: /Gamma old/ }));
+    await waitFor(() => expect(headlines.querySelector('[aria-selected="true"]')).toHaveTextContent("Gamma old"));
+
+    search.focus();
+    fireEvent.change(search, { target: { value: "gamma" } });
+    await waitFor(() => expect(headlines.querySelectorAll('[role="option"]')).toHaveLength(1));
+
+    fireEvent.keyDown(search, { key: "Escape" });
+
+    await waitFor(() => expect(search).toHaveValue(""));
+    await waitFor(() => expect(headlines.querySelector('[aria-selected="true"]')).toHaveFocus());
+    expect(headlines.querySelector('[aria-selected="true"]')).toHaveTextContent("Gamma old");
+  });
+
+  it("keeps one tab stop per list", async () => {
+    // DEF-53: каждая строка была Tab-остановкой — 46…118 нажатий до панели контента.
+    renderPage();
+    await screen.findByText("Beta story");
+    const feedsList = screen.getByRole("listbox", { name: "Feeds" });
+    const headlinesList = screen.getByRole("listbox", { name: "Headlines" });
+
+    for (const list of [feedsList, headlinesList]) {
+      const stops = [...list.querySelectorAll<HTMLElement>('[role="option"]')].filter((option) => option.tabIndex === 0);
+      expect(stops).toHaveLength(1);
+    }
+    // Точка входа — выбранная опция.
+    expect(headlinesList.querySelector('[aria-selected="true"]')).toHaveAttribute("tabindex", "0");
+    expect(feedsList.querySelector('[aria-selected="true"]')).toHaveAttribute("tabindex", "0");
+  });
+
+  it("walks the feeds list with the arrow keys without touching the headlines", async () => {
+    // DEF-53: у колонки фидов не было ни стрелочной навигации, ни roving focus.
+    renderPage();
+    await screen.findByText("Beta story");
+    const feedsList = screen.getByRole("listbox", { name: "Feeds" });
+    const headlines = screen.getByRole("listbox", { name: "Headlines" });
+    const options = () => [...feedsList.querySelectorAll<HTMLElement>('[role="option"]')];
+    options()[0].focus();
+
+    fireEvent.keyDown(feedsList, { key: "ArrowDown" });
+
+    await waitFor(() => expect(options()[1]).toHaveFocus());
+    expect(options()[1]).toHaveAttribute("aria-selected", "true");
+    // Стрелка осталась в колонке фидов: лента не прокрутилась (фильтр — Feed One,
+    // активная запись в нём одна).
+    expect(headlines.querySelectorAll('[role="option"]')).toHaveLength(1);
+    expect(headlines.querySelector('[aria-selected="true"]')).toHaveTextContent("Alpha news");
   });
 });
