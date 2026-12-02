@@ -81,12 +81,23 @@ run("def7-not-found", async ({ page, mock, keep }) => {
     res.A_cold = await page.evaluate(STATE);
 
     // ── A2: есть ли во что кликнуть, чтобы вернуться в приложение ─────────────────
+    // Только счётчики и навигационные ссылки: полный список кнопок читалки раздувает
+    // out-файл (п.5 §14.7 — результат обязан быть компактным и фиксированной формы).
     res.A2_escape = await page.evaluate(() => {
-        const links = [...document.querySelectorAll("a")].map((a) => a.getAttribute("href"));
-        const buttons = [...document.querySelectorAll("button")].map(
+        const hrefs = [...document.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+        const nav = hrefs.filter((h) => h === "/" || h === "/rss-list" || h === "/settings");
+        const labels = [...document.querySelectorAll("button")].map(
             (b) => String(b.textContent || "").replace(/\s+/g, " ").trim() || b.getAttribute("aria-label") || "?"
         );
-        return { links, buttons, reloadOnly: buttons.length > 0 && links.length === 0 };
+        return {
+            navLinks: nav.length,
+            hasReaderLink: nav.includes("/") || nav.includes("/rss-list"),
+            hasSettingsLink: nav.includes("/settings"),
+            linksTotal: hrefs.length,
+            buttonsTotal: labels.length,
+            firstButtons: labels.slice(0, 4),
+            reloadOnly: labels.length > 0 && nav.length === 0,
+        };
     });
 
     // ── B: SPA-переход из читалки (клик по ссылке внутри роутера) ─────────────────
