@@ -1,0 +1,113 @@
+{
+ "A_cold": {
+  "url": "/nope",
+  "header": false,
+  "navLinks": {
+   "reader": 0,
+   "settings": 0,
+   "total": 0
+  },
+  "userSelector": 0,
+  "buttons": [
+   "Повторить"
+  ],
+  "alert": {
+   "text": "Что-то пошло не так404 Not FoundПовторить",
+   "buttons": 1
+  },
+  "devText": true,
+  "bodyText": "Что-то пошло не так404 Not FoundПовторить",
+  "dom": 16,
+  "reqs": 0,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": []
+ },
+ "A2_escape": {
+  "links": [],
+  "buttons": [
+   "Повторить"
+  ],
+  "reloadOnly": true
+ },
+ "B_before": {
+  "url": "/rss-list",
+  "header": true,
+  "navLinks": {
+   "reader": 1,
+   "settings": 1,
+   "total": 5
+  },
+  "userSelector": 1,
+  "buttons": [
+   "Читалка",
+   "Настройки",
+   "Три панели",
+   "Outlook",
+   "Разделённая",
+   "DEFAULT",
+   "Переключить тему",
+   "Все фиды160"
+  ],
+  "alert": null,
+  "devText": false,
+  "bodyText": "DEFAULTПереключить темуЧиталкаФидыВсе фиды160NNM-Club94Rutor66HHARNESS DEF-130?94 показано / 160 непрочитаноВ Британии подписчиков стриминговых сервисов хотят заставить платить за BBCNNM-Club · 04.12.2026, 17:55:53Демонс",
+  "dom": 598,
+  "reqs": 8,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": []
+ },
+ "B_spa": {
+  "url": "/nope",
+  "header": false,
+  "navLinks": {
+   "reader": 0,
+   "settings": 0,
+   "total": 0
+  },
+  "userSelector": 0,
+  "buttons": [
+   "Повторить"
+  ],
+  "alert": {
+   "text": "Что-то пошло не так404 Not FoundПовторить",
+   "buttons": 1
+  },
+  "devText": true,
+  "bodyText": "Что-то пошло не так404 Not FoundПовторить",
+  "dom": 16,
+  "reqs": 0,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": []
+ },
+ "C_subpath": {
+  "url": "/rss-list/unknown-sub",
+  "header": false,
+  "navLinks": {
+   "reader": 0,
+   "settings": 0,
+   "total": 0
+  },
+  "userSelector": 0,
+  "buttons": [
+   "Повторить"
+  ],
+  "alert": {
+   "text": "Что-то пошло не так404 Not FoundПовторить",
+   "buttons": 1
+  },
+  "devText": true,
+  "bodyText": "Что-то пошло не так404 Not FoundПовторить",
+  "dom": 16,
+  "reqs": 0,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": []
+ },
+ "D_recovery": {
+  "skipped": "ссылок нет — вернуться можно только вручную изменив URL"
+ },
+ "finishedAt": "2026-12-02T19:44:37.649Z"
+}

@@ -1,0 +1,146 @@
+{
+ "A_cold": {
+  "url": "/nope",
+  "header": true,
+  "navLinks": {
+   "reader": 2,
+   "settings": 2,
+   "total": 4
+  },
+  "userSelector": 1,
+  "buttons": [
+   "Читалка",
+   "Настройки",
+   "Профиль",
+   "Переключить тему"
+  ],
+  "alert": null,
+  "devText": false,
+  "bodyText": "ПрофильПереключить темуСтраница не найденаАдрес /nope не существует.Перейти в читалкуНастройки",
+  "dom": 54,
+  "reqs": 3,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": []
+ },
+ "A2_escape": {
+  "links": [
+   "/",
+   "/settings",
+   "/rss-list",
+   "/settings"
+  ],
+  "buttons": [
+   "Читалка",
+   "Настройки",
+   "Профиль",
+   "Переключить тему"
+  ],
+  "reloadOnly": false
+ },
+ "B_before": {
+  "url": "/rss-list",
+  "header": true,
+  "navLinks": {
+   "reader": 1,
+   "settings": 1,
+   "total": 5
+  },
+  "userSelector": 1,
+  "buttons": [
+   "Читалка",
+   "Настройки",
+   "Три панели",
+   "Outlook",
+   "Разделённая",
+   "DEFAULT",
+   "Переключить тему",
+   "Все фиды160"
+  ],
+  "alert": null,
+  "devText": false,
+  "bodyText": "DEFAULTПереключить темуЧиталкаФидыВсе фиды160NNM-Club94Rutor66HHARNESS DEF-130?94 показано / 160 непрочитаноВ Британии подписчиков стриминговых сервисов хотят заставить платить за BBCNNM-Club · 04.12.2026, 17:55:53Демонс",
+  "dom": 598,
+  "reqs": 8,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": []
+ },
+ "B_spa": {
+  "url": "/nope",
+  "header": true,
+  "navLinks": {
+   "reader": 2,
+   "settings": 2,
+   "total": 4
+  },
+  "userSelector": 1,
+  "buttons": [
+   "Читалка",
+   "Настройки",
+   "Профиль",
+   "Переключить тему"
+  ],
+  "alert": null,
+  "devText": false,
+  "bodyText": "ПрофильПереключить темуСтраница не найденаАдрес /nope не существует.Перейти в читалкуНастройки",
+  "dom": 54,
+  "reqs": 3,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": []
+ },
+ "C_subpath": {
+  "url": "/rss-list/unknown-sub",
+  "header": true,
+  "navLinks": {
+   "reader": 2,
+   "settings": 2,
+   "total": 4
+  },
+  "userSelector": 1,
+  "buttons": [
+   "Читалка",
+   "Настройки",
+   "Профиль",
+   "Переключить тему"
+  ],
+  "alert": null,
+  "devText": false,
+  "bodyText": "ПрофильПереключить темуСтраница не найденаАдрес /rss-list/unknown-sub не существует.Перейти в читалкуНастройки",
+  "dom": 54,
+  "reqs": 3,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": []
+ },
+ "D_recovery": {
+  "url": "/settings",
+  "header": true,
+  "navLinks": {
+   "reader": 1,
+   "settings": 1,
+   "total": 2
+  },
+  "userSelector": 4,
+  "buttons": [
+   "Читалка",
+   "Настройки",
+   "Профиль",
+   "Переключить тему",
+   "Сохранить",
+   "Тёмная",
+   "RU",
+   "Три панели"
+  ],
+  "alert": null,
+  "devText": false,
+  "bodyText": "ПрофильПереключить темуНастройкиНастройки пользователяСохранитьТемаТёмнаяЯзыкRUРаскладкаТри панелиХранить прочитанное (дней)Высота строки заголовков (px)Высота списка заголовков в раскладке Outlook (px)Размер шрифта фидо",
+  "dom": 270,
+  "reqs": 4,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": []
+ },
+ "finishedAt": "2026-12-02T19:48:36.989Z"
+}
