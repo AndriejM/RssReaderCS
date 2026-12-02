@@ -1,0 +1,655 @@
+{
+ "dialogs": [
+  {
+   "label": "читалка: «?» по кнопке",
+   "opened": {
+    "open": true,
+    "dialogs": 1,
+    "role": "dialog",
+    "ariaModal": "true",
+    "labelledBy": "radix-_r_u_",
+    "titleText": "Горячие клавиши",
+    "describedBy": "radix-_r_v_",
+    "descText": "Клавиши, которые работают, когда фокус на списке читалки",
+    "tables": 1,
+    "rows": 13,
+    "rowHeaders": 13,
+    "hiddenOutside": 26
+   },
+   "initialFocus": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "Закрыть",
+    "inDialog": true,
+    "isBody": false,
+    "onOpener": false
+   },
+   "tabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "shiftTabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "afterEsc": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Горячие клавиши",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 205
+   },
+   "reopen1": "closed",
+   "cancelLabel": "Закрыть",
+   "afterCancel": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Горячие клавиши",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 204
+   },
+   "reopen2": "closed",
+   "afterOverlay": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Горячие клавиши",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 127
+   },
+   "stillOpen": false
+  },
+  {
+   "label": "читалка: «?» по клавише",
+   "opened": {
+    "open": true,
+    "dialogs": 1,
+    "role": "dialog",
+    "ariaModal": "true",
+    "labelledBy": "radix-_r_u_",
+    "titleText": "Горячие клавиши",
+    "describedBy": "radix-_r_v_",
+    "descText": "Клавиши, которые работают, когда фокус на списке читалки",
+    "tables": 1,
+    "rows": 13,
+    "rowHeaders": 13,
+    "hiddenOutside": 26
+   },
+   "initialFocus": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "Закрыть",
+    "inDialog": true,
+    "isBody": false,
+    "onOpener": false
+   },
+   "tabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "shiftTabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "afterEsc": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Горячие клавиши",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 203
+   },
+   "reopen1": "closed",
+   "cancelLabel": "Закрыть",
+   "afterCancel": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Горячие клавиши",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 205
+   },
+   "reopen2": "closed",
+   "afterOverlay": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Горячие клавиши",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 127
+   },
+   "stillOpen": false
+  },
+  {
+   "label": "settings: «Добавить группу»",
+   "opened": {
+    "open": true,
+    "dialogs": 1,
+    "role": "dialog",
+    "ariaModal": "true",
+    "labelledBy": "radix-_r_s_",
+    "titleText": "Добавить группу",
+    "describedBy": "radix-_r_t_",
+    "descText": "Добавить группу",
+    "tables": 0,
+    "rows": 0,
+    "rowHeaders": 0,
+    "hiddenOutside": 29
+   },
+   "initialFocus": {
+    "tag": "INPUT",
+    "role": null,
+    "name": "",
+    "inDialog": true,
+    "isBody": false,
+    "onOpener": false
+   },
+   "tabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "shiftTabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "afterEsc": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Добавить группу",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 205
+   },
+   "reopen1": "closed",
+   "cancelLabel": "Отмена",
+   "afterCancel": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Добавить группу",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 190
+   },
+   "reopen2": "closed",
+   "afterOverlay": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Добавить группу",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 142
+   },
+   "stillOpen": false
+  },
+  {
+   "label": "settings: «Изменить конфигурацию приложения»",
+   "opened": {
+    "open": true,
+    "dialogs": 1,
+    "role": "dialog",
+    "ariaModal": "true",
+    "labelledBy": "radix-_r_12_",
+    "titleText": "Изменить конфигурацию приложения",
+    "describedBy": "radix-_r_13_",
+    "descText": "Изменить конфигурацию приложения",
+    "tables": 0,
+    "rows": 0,
+    "rowHeaders": 0,
+    "hiddenOutside": 29
+   },
+   "initialFocus": {
+    "tag": "INPUT",
+    "role": null,
+    "name": "",
+    "inDialog": true,
+    "isBody": false,
+    "onOpener": false
+   },
+   "tabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "shiftTabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "afterEsc": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Изменить конфигурацию приложения",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 205
+   },
+   "reopen1": "closed",
+   "cancelLabel": "Отмена",
+   "afterCancel": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Изменить конфигурацию приложения",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 204
+   },
+   "reopen2": "closed",
+   "afterOverlay": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Изменить конфигурацию приложения",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 128
+   },
+   "stillOpen": false
+  },
+  {
+   "label": "settings: «Переименовать профиль»",
+   "opened": {
+    "open": true,
+    "dialogs": 1,
+    "role": "dialog",
+    "ariaModal": "true",
+    "labelledBy": "radix-_r_p_",
+    "titleText": "Переименовать профиль",
+    "describedBy": "radix-_r_q_",
+    "descText": "Переименуйте этот профиль.",
+    "tables": 0,
+    "rows": 0,
+    "rowHeaders": 0,
+    "hiddenOutside": 29
+   },
+   "initialFocus": {
+    "tag": "INPUT",
+    "role": null,
+    "name": "",
+    "inDialog": true,
+    "isBody": false,
+    "onOpener": false
+   },
+   "tabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "shiftTabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "afterEsc": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Переименовать профиль",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 206
+   },
+   "reopen1": "closed",
+   "cancelLabel": "Отмена",
+   "afterCancel": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Переименовать профиль",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 218
+   },
+   "reopen2": "closed",
+   "afterOverlay": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Переименовать профиль",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 128
+   },
+   "stillOpen": false
+  },
+  {
+   "label": "settings: «Добавить rss-ленту»",
+   "opened": {
+    "open": true,
+    "dialogs": 1,
+    "role": "dialog",
+    "ariaModal": "true",
+    "labelledBy": "radix-_r_v_",
+    "titleText": "Добавить rss-ленту",
+    "describedBy": "radix-_r_10_",
+    "descText": "Добавить rss-ленту",
+    "tables": 0,
+    "rows": 0,
+    "rowHeaders": 0,
+    "hiddenOutside": 29
+   },
+   "initialFocus": {
+    "tag": "INPUT",
+    "role": null,
+    "name": "",
+    "inDialog": true,
+    "isBody": false,
+    "onOpener": false
+   },
+   "tabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "shiftTabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "afterEsc": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Добавить rss-ленту",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 202
+   },
+   "reopen1": "closed",
+   "cancelLabel": "Отмена",
+   "afterCancel": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Добавить rss-ленту",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 205
+   },
+   "reopen2": "closed",
+   "afterOverlay": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Добавить rss-ленту",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 126
+   },
+   "stillOpen": false
+  },
+  {
+   "label": "settings: «Удалить RSS-ленту» (AlertDialog)",
+   "opened": {
+    "open": true,
+    "dialogs": 1,
+    "role": "alertdialog",
+    "ariaModal": "true",
+    "labelledBy": "radix-_r_a_",
+    "titleText": "Удалить RSS-ленту! Вы уверены?",
+    "describedBy": "radix-_r_b_",
+    "descText": "Это действие нельзя отменить. RSS-лента и её данные будут уд",
+    "tables": 0,
+    "rows": 0,
+    "rowHeaders": 0,
+    "hiddenOutside": 29
+   },
+   "initialFocus": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "Отмена",
+    "inDialog": true,
+    "isBody": false,
+    "onOpener": false
+   },
+   "tabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "shiftTabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "afterEsc": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Удалить RSS-ленту",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 218
+   },
+   "reopen1": "closed",
+   "cancelLabel": "Отмена",
+   "afterCancel": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Удалить RSS-ленту",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 218
+   },
+   "reopen2": "closed",
+   "afterOverlay": {
+    "dialogsLeft": 1,
+    "focus": {
+     "tag": "BODY",
+     "role": null,
+     "name": "DEFAULTПереключить темуНастройкиНастройк",
+     "inDialog": false,
+     "isBody": true,
+     "onOpener": false
+    },
+    "waitedMs": 4016
+   },
+   "forcedClose": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Удалить RSS-ленту",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 140
+   },
+   "stillOpen": false
+  },
+  {
+   "label": "settings: «Забыть прочитанное» (AlertDialog)",
+   "opened": {
+    "open": true,
+    "dialogs": 1,
+    "role": "alertdialog",
+    "ariaModal": "true",
+    "labelledBy": "radix-_r_a_",
+    "titleText": "Забыть прочитанное?",
+    "describedBy": "radix-_r_b_",
+    "descText": "Ранее прочитанные статьи могут снова появиться в списке.",
+    "tables": 0,
+    "rows": 0,
+    "rowHeaders": 0,
+    "hiddenOutside": 29
+   },
+   "initialFocus": {
+    "tag": "BUTTON",
+    "role": null,
+    "name": "Отмена",
+    "inDialog": true,
+    "isBody": false,
+    "onOpener": false
+   },
+   "tabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "shiftTabTrap": {
+    "presses": 15,
+    "escapes": 0,
+    "outside": []
+   },
+   "afterEsc": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Забыть прочитанное",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 204
+   },
+   "reopen1": "closed",
+   "cancelLabel": "Отмена",
+   "afterCancel": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Забыть прочитанное",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 205
+   },
+   "reopen2": "closed",
+   "afterOverlay": {
+    "dialogsLeft": 1,
+    "focus": {
+     "tag": "BODY",
+     "role": null,
+     "name": "DEFAULTПереключить темуНастройкиНастройк",
+     "inDialog": false,
+     "isBody": true,
+     "onOpener": false
+    },
+    "waitedMs": 4003
+   },
+   "forcedClose": {
+    "dialogsLeft": 0,
+    "focus": {
+     "tag": "BUTTON",
+     "role": null,
+     "name": "Забыть прочитанное",
+     "inDialog": false,
+     "isBody": false,
+     "onOpener": true
+    },
+    "waitedMs": 140
+   },
+   "stillOpen": false
+  }
+ ],
+ "diag": {
+  "reader": {
+   "url": "/rss-list",
+   "dom": 428,
+   "heapMB": 40.2,
+   "dialogs": 0,
+   "reqs": 8,
+   "uncaught": 0,
+   "uncaughtShown": 0,
+   "errs": 0,
+   "at": "reader"
+  },
+  "settings": {
+   "url": "/settings",
+   "dom": 270,
+   "heapMB": 60.2,
+   "dialogs": 0,
+   "reqs": 4,
+   "uncaught": 0,
+   "uncaughtShown": 0,
+   "errs": 0,
+   "at": "settings"
+  }
+ },
+ "uncaughtShown": 0,
+ "errs": [],
+ "finishedAt": "2026-12-02T15:55:46.609Z"
+}
