@@ -1,0 +1,389 @@
+{
+ "initial": {
+  "roots": 1,
+  "items": [
+   {
+    "value": null,
+    "itemState": "open",
+    "triggerText": "Torrents",
+    "triggerId": "radix-_r_1e_",
+    "expanded": "true",
+    "controls": "radix-_r_1f_",
+    "labelledBy": null,
+    "headerTag": "H3",
+    "headerId": "",
+    "contentInDom": true,
+    "contentState": "open",
+    "contentHidden": "null",
+    "contentRole": "region",
+    "contentLabelledBy": "radix-_r_1e_",
+    "contentChildren": 93,
+    "contentTables": 1,
+    "contentBodyRows": 3
+   }
+  ],
+  "contents": 1,
+  "pageTables": 3,
+  "pageFeedRows": 7,
+  "groupView": {
+   "addRss": 1,
+   "loadNow": 3,
+   "modifyRss": 3,
+   "removeRss": 3,
+   "modifyGroup": 1,
+   "removeGroup": 1
+  },
+  "storageKeys": [
+   "rss-language",
+   "rss-reader:selection:1",
+   "rss-reader:settings",
+   "vite-ui-theme"
+  ],
+  "openCount": 1,
+  "buttons": 12,
+  "reqsBefore": 4
+ },
+ "tabsToTrigger": 19,
+ "tabFromTrigger": [
+  {
+   "tag": "BUTTON",
+   "name": "Добавить rss-ленту",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Загрузить сейчас",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Изменить rss-ленту",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Удалить RSS-ленту",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Загрузить сейчас",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Изменить rss-ленту",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Удалить RSS-ленту",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Загрузить сейчас",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Изменить rss-ленту",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Удалить RSS-ленту",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Изменить группу",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Удалить группу",
+   "inAccordion": true,
+   "inContent": true
+  }
+ ],
+ "tabStopsInsideGroup": 12,
+ "enter": {
+  "before": 1,
+  "after": 0,
+  "toggled": true
+ },
+ "enterBack": {
+  "before": 0,
+  "after": 1,
+  "toggled": true
+ },
+ "space": {
+  "before": 1,
+  "after": 0,
+  "toggled": true
+ },
+ "spaceBack": {
+  "before": 0,
+  "after": 1,
+  "toggled": true
+ },
+ "expandMs": 1,
+ "expanded": {
+  "roots": 1,
+  "items": [
+   {
+    "value": null,
+    "itemState": "open",
+    "triggerText": "Torrents",
+    "triggerId": "radix-_r_1e_",
+    "expanded": "true",
+    "controls": "radix-_r_1f_",
+    "labelledBy": null,
+    "headerTag": "H3",
+    "headerId": "",
+    "contentInDom": true,
+    "contentState": "open",
+    "contentHidden": "null",
+    "contentRole": "region",
+    "contentLabelledBy": "radix-_r_1e_",
+    "contentChildren": 93,
+    "contentTables": 1,
+    "contentBodyRows": 3
+   }
+  ],
+  "contents": 1,
+  "pageTables": 3,
+  "pageFeedRows": 7,
+  "groupView": {
+   "addRss": 1,
+   "loadNow": 3,
+   "modifyRss": 3,
+   "removeRss": 3,
+   "modifyGroup": 1,
+   "removeGroup": 1
+  },
+  "storageKeys": [
+   "rss-language",
+   "rss-reader:selection:1",
+   "rss-reader:settings",
+   "vite-ui-theme"
+  ],
+  "openCount": 1,
+  "buttons": 12
+ },
+ "expandedTabPath": [
+  {
+   "tag": "BUTTON",
+   "name": "Добавить rss-ленту",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Загрузить сейчас",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Изменить rss-ленту",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Удалить RSS-ленту",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Загрузить сейчас",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Изменить rss-ленту",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Удалить RSS-ленту",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Загрузить сейчас",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Изменить rss-ленту",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Удалить RSS-ленту",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Изменить группу",
+   "inAccordion": true,
+   "inContent": true
+  },
+  {
+   "tag": "BUTTON",
+   "name": "Удалить группу",
+   "inAccordion": true,
+   "inContent": true
+  }
+ ],
+ "expandedTabStopsInsideGroup": 12,
+ "reqsAfterToggle": 4,
+ "reqsDelta": 0,
+ "reqsSinceLoad": [
+  "GET /app-config/get 200",
+  "GET /user/find 200",
+  "GET /user-config/1/settings 200",
+  "GET /user-config/find/1 200"
+ ],
+ "afterReload": {
+  "roots": 1,
+  "items": [
+   {
+    "value": null,
+    "itemState": "open",
+    "triggerText": "Torrents",
+    "triggerId": "radix-_r_20_",
+    "expanded": "true",
+    "controls": "radix-_r_21_",
+    "labelledBy": null,
+    "headerTag": "H3",
+    "headerId": "",
+    "contentInDom": true,
+    "contentState": "open",
+    "contentHidden": "null",
+    "contentRole": "region",
+    "contentLabelledBy": "radix-_r_20_",
+    "contentChildren": 93,
+    "contentTables": 1,
+    "contentBodyRows": 3
+   }
+  ],
+  "contents": 1,
+  "pageTables": 3,
+  "pageFeedRows": 7,
+  "groupView": {
+   "addRss": 1,
+   "loadNow": 3,
+   "modifyRss": 3,
+   "removeRss": 3,
+   "modifyGroup": 1,
+   "removeGroup": 1
+  },
+  "storageKeys": [
+   "rss-language",
+   "rss-reader:selection:1",
+   "rss-reader:settings",
+   "vite-ui-theme"
+  ],
+  "openCount": 1,
+  "buttons": 12
+ },
+ "afterReturn": {
+  "roots": 1,
+  "items": [
+   {
+    "value": null,
+    "itemState": "open",
+    "triggerText": "Torrents",
+    "triggerId": "radix-_r_1h_",
+    "expanded": "true",
+    "controls": "radix-_r_1i_",
+    "labelledBy": null,
+    "headerTag": "H3",
+    "headerId": "",
+    "contentInDom": true,
+    "contentState": "open",
+    "contentHidden": "null",
+    "contentRole": "region",
+    "contentLabelledBy": "radix-_r_1h_",
+    "contentChildren": 93,
+    "contentTables": 1,
+    "contentBodyRows": 3
+   }
+  ],
+  "contents": 1,
+  "pageTables": 3,
+  "pageFeedRows": 7,
+  "groupView": {
+   "addRss": 1,
+   "loadNow": 3,
+   "modifyRss": 3,
+   "removeRss": 3,
+   "modifyGroup": 1,
+   "removeGroup": 1
+  },
+  "storageKeys": [
+   "rss-language",
+   "rss-reader:selection:1",
+   "rss-reader:settings",
+   "vite-ui-theme"
+  ],
+  "openCount": 1,
+  "buttons": 12
+ },
+ "summary": {
+  "groups": 1,
+  "openOnLoad": 1,
+  "buttonsOnLoad": 12,
+  "feedRowsOnLoad": 7,
+  "contentNodesOnLoad": 93,
+  "tabStopsInsideGroupOnLoad": 12,
+  "tabsToTrigger": 19,
+  "keyboardToggles": true,
+  "buttonsWhenExpanded": 12,
+  "feedRowsWhenExpanded": 7,
+  "tabStopsInsideGroupExpanded": 12,
+  "openAfterReload": 1,
+  "buttonsAfterReload": 12,
+  "openAfterReturn": 1,
+  "buttonsAfterReturn": 12,
+  "reqsDeltaOnToggle": 0
+ },
+ "diag": {
+  "settings": {
+   "url": "/settings",
+   "dom": 270,
+   "heapMB": 65.4,
+   "dialogs": 0,
+   "reqs": 4,
+   "uncaught": 0,
+   "uncaughtShown": 0,
+   "errs": 0,
+   "at": "settings"
+  }
+ },
+ "uncaughtShown": 0,
+ "errs": [],
+ "finishedAt": "2026-12-02T18:46:54.692Z"
+}

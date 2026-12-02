@@ -234,12 +234,13 @@ async function main() {
         await page.goto(APP + "/settings", { waitUntil: "domcontentloaded" });
         await page.waitForTimeout(900);
 
-        // Группы лежат в Accordion, у которого defaultValue="item-1" не совпадает ни с одним
-        // value={group.uuid} — группа по умолчанию свёрнута, и кнопок GroupView (добавить /
-        // удалить rss-ленту) в DOM просто нет. Разворачиваем первую, иначе эти два диалога
-        // вообще не измерить.
+        // Группы лежат в Accordion. До DEF-73 у него был defaultValue="item-1", не совпадающий
+        // ни с одним value={group.uuid}, — группа по умолчанию свёрнута, и кнопок GroupView
+        // (добавить / удалить rss-ленту) в DOM просто нет. С 03.12 первая группа развёрнута,
+        // поэтому разворачиваем только свёрнутую: клик по открытому заголовку её же и закроет.
         const acc = page.locator('[data-slot="accordion-trigger"]').first();
-        if (await acc.count()) {
+        if (await acc.count()
+            && await acc.evaluate((el) => el.getAttribute("aria-expanded") !== "true")) {
             await acc.click();
             await page.waitForTimeout(500);
         }
