@@ -1,0 +1,363 @@
+{
+ "before": {
+  "settings": {
+   "layout": "three",
+   "columnWidths": {
+    "feeds": 376,
+    "headlines": 420
+   },
+   "rowHeights": {
+    "headlines": 72,
+    "content": 474
+   }
+  },
+  "isSetClickedRssToRead": true
+ },
+ "flagPatched": {
+  "status": 200,
+  "value": false
+ },
+ "def53": {
+  "stops": [
+   {
+    "tag": "A",
+    "role": null,
+    "opt": null,
+    "label": "",
+    "list": null,
+    "inMain": false
+   },
+   {
+    "tag": "BUTTON",
+    "role": null,
+    "opt": null,
+    "label": "Читалка",
+    "list": null,
+    "inMain": false
+   },
+   {
+    "tag": "A",
+    "role": null,
+    "opt": null,
+    "label": "",
+    "list": null,
+    "inMain": false
+   },
+   {
+    "tag": "BUTTON",
+    "role": null,
+    "opt": null,
+    "label": "Настройки",
+    "list": null,
+    "inMain": false
+   },
+   {
+    "tag": "BUTTON",
+    "role": null,
+    "opt": null,
+    "label": "Три панели",
+    "list": null,
+    "inMain": false
+   },
+   {
+    "tag": "BUTTON",
+    "role": null,
+    "opt": null,
+    "label": "Outlook",
+    "list": null,
+    "inMain": false
+   },
+   {
+    "tag": "BUTTON",
+    "role": null,
+    "opt": null,
+    "label": "Разделённая",
+    "list": null,
+    "inMain": false
+   },
+   {
+    "tag": "BUTTON",
+    "role": "combobox",
+    "opt": null,
+    "label": "Профиль",
+    "list": null,
+    "inMain": false
+   },
+   {
+    "tag": "BUTTON",
+    "role": null,
+    "opt": null,
+    "label": "Переключить тему",
+    "list": null,
+    "inMain": false
+   },
+   {
+    "tag": "BUTTON",
+    "role": "option",
+    "opt": null,
+    "label": "NNM-Club44",
+    "list": "Фиды",
+    "inMain": false
+   },
+   {
+    "tag": "DIV",
+    "role": "separator",
+    "opt": null,
+    "label": "Изменить ширину колонки ",
+    "list": null,
+    "inMain": false
+   },
+   {
+    "tag": "INPUT",
+    "role": null,
+    "opt": null,
+    "label": "",
+    "list": null,
+    "inMain": false
+   },
+   {
+    "tag": "BUTTON",
+    "role": null,
+    "opt": null,
+    "label": "Обновить",
+    "list": null,
+    "inMain": false
+   },
+   {
+    "tag": "BUTTON",
+    "role": null,
+    "opt": null,
+    "label": "Горячие клавиши",
+    "list": null,
+    "inMain": false
+   },
+   {
+    "tag": "BUTTON",
+    "role": "option",
+    "opt": "0",
+    "label": "Демонстратор российского",
+    "list": "Заголовки",
+    "inMain": false
+   },
+   {
+    "tag": "DIV",
+    "role": "separator",
+    "opt": null,
+    "label": "Изменить ширину колонки ",
+    "list": null,
+    "inMain": false
+   },
+   {
+    "tag": "BUTTON",
+    "role": null,
+    "opt": null,
+    "label": "Полный текст",
+    "list": null,
+    "inMain": true
+   }
+  ],
+  "reachedMain": true,
+  "tabStops": {
+   "Фиды": {
+    "options": 4,
+    "tabIndex0": 1,
+    "tabIndexNeg": 3
+   },
+   "Заголовки": {
+    "options": 44,
+    "tabIndex0": 1,
+    "tabIndexNeg": 43
+   },
+   "separators": [
+    {
+     "controls": "reader-feeds-pane",
+     "tabIndex": 0
+    },
+    {
+     "controls": "reader-headlines-pane",
+     "tabIndex": 0
+    }
+   ]
+  },
+  "tabStopsTotal": 17,
+  "stopsInLists": 2
+ },
+ "def10": {
+  "afterSlash": {
+   "options": 44,
+   "selIdx": "43",
+   "focusTag": "INPUT",
+   "focusRole": null,
+   "focusIdx": null,
+   "focusInHeadlines": false,
+   "focusInAnyList": false
+  },
+  "afterType": {
+   "options": 35,
+   "selIdx": "34",
+   "focusTag": "INPUT",
+   "focusRole": null,
+   "focusIdx": null,
+   "focusInHeadlines": false,
+   "focusInAnyList": false
+  },
+  "afterEsc": {
+   "options": 44,
+   "selIdx": "43",
+   "focusTag": "BUTTON",
+   "focusRole": "option",
+   "focusIdx": "43",
+   "focusInHeadlines": true,
+   "focusInAnyList": true,
+   "searchValue": "",
+   "activeIsBody": false
+  }
+ },
+ "def21": {
+  "start": {
+   "options": 44,
+   "selIdx": "2",
+   "focusTag": "BUTTON",
+   "focusRole": "option",
+   "focusIdx": "2",
+   "focusInHeadlines": true,
+   "focusInAnyList": true
+  },
+  "afterEnd": {
+   "options": 44,
+   "selIdx": "43",
+   "focusTag": "BUTTON",
+   "focusRole": "option",
+   "focusIdx": "43",
+   "focusInHeadlines": true,
+   "focusInAnyList": true
+  },
+  "afterHome": {
+   "options": 44,
+   "selIdx": "0",
+   "focusTag": "BUTTON",
+   "focusRole": "option",
+   "focusIdx": "0",
+   "focusInHeadlines": true,
+   "focusInAnyList": true
+  },
+  "afterPageDown": {
+   "options": 44,
+   "selIdx": "14",
+   "focusTag": "BUTTON",
+   "focusRole": "option",
+   "focusIdx": "14",
+   "focusInHeadlines": true,
+   "focusInAnyList": true
+  },
+  "afterPageUp": {
+   "options": 44,
+   "selIdx": "0",
+   "focusTag": "BUTTON",
+   "focusRole": "option",
+   "focusIdx": "0",
+   "focusInHeadlines": true,
+   "focusInAnyList": true
+  },
+  "splitter": {
+   "focused": true,
+   "valuenow": "376",
+   "afterEnd": {
+    "valuenow": "1270",
+    "focus": true,
+    "selBeforeEnd": "0",
+    "selAfterEnd": "0"
+   },
+   "afterHome": {
+    "valuenow": "160"
+   }
+  }
+ },
+ "def9": {
+  "panesBefore": {
+   "viewport": 1938,
+   "innerWidth": 1953,
+   "feedsWidth": 160,
+   "mainLeft": 588,
+   "mainWidth": 1350,
+   "mainVisible": true,
+   "mainUsable": true,
+   "docScrollWidth": 1938,
+   "hScroll": false
+  },
+  "drag": {
+   "valuenow": "1270",
+   "valuemin": "160",
+   "valuemax": "1270",
+   "paneWidth": 1270
+  },
+  "panesAfterDrag": {
+   "viewport": 1938,
+   "innerWidth": 1953,
+   "feedsWidth": 1270,
+   "mainLeft": 1698,
+   "mainWidth": 240,
+   "mainVisible": true,
+   "mainUsable": true,
+   "docScrollWidth": 1938,
+   "hScroll": false
+  },
+  "persisted": {
+   "feeds": 1270,
+   "headlines": 420
+  },
+  "panesAfterReload": {
+   "viewport": 1938,
+   "innerWidth": 1953,
+   "feedsWidth": 1270,
+   "mainLeft": 1698,
+   "mainWidth": 240,
+   "mainVisible": true,
+   "mainUsable": true,
+   "docScrollWidth": 1938,
+   "hScroll": false
+  },
+  "keyboardEnd": {
+   "valuenow": "1270",
+   "valuemax": "1270",
+   "viewport": 1938,
+   "innerWidth": 1953,
+   "feedsWidth": 1270,
+   "mainLeft": 1698,
+   "mainWidth": 240,
+   "mainVisible": true,
+   "mainUsable": true,
+   "docScrollWidth": 1938,
+   "hScroll": false
+  }
+ },
+ "uncaughtShown": 0,
+ "errs": [],
+ "snap": {
+  "url": "/rss-list",
+  "dom": 348,
+  "heapMB": 60.2,
+  "dialogs": 0,
+  "reqs": 10,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0,
+  "at": "end"
+ },
+ "settingsRestored": {
+  "status": 200,
+  "columnWidths": {
+   "feeds": 376,
+   "headlines": 420
+  },
+  "rowHeights": {
+   "headlines": 72,
+   "content": 474
+  }
+ },
+ "appConfigRestored": {
+  "status": 200,
+  "value": true
+ },
+ "finishedAt": "2026-12-02T14:56:13.212Z"
+}
