@@ -14,6 +14,7 @@ import {RefreshCw} from "lucide-react";
 import {
     Dialog,
     DialogContent,
+    DialogDescription,
     DialogHeader,
     DialogTitle,
 } from "@/shared/ui/kit/dialog.tsx";
@@ -1026,15 +1027,23 @@ function RssListPage() {
                 <DialogContent className="sm:max-w-[425px]">
                     <DialogHeader>
                         <DialogTitle>{t("reader.shortcuts")}</DialogTitle>
+                        <DialogDescription>{t("reader.shortcutsDesc")}</DialogDescription>
                     </DialogHeader>
-                    <div className="grid grid-cols-1 gap-1">
-                        {SHORTCUTS.map((shortcut) => (
-                            <div key={shortcut.keys} className="flex justify-between border-b py-1 text-sm">
-                                <span className="font-mono">{shortcut.keys}</span>
-                                <span className="text-muted-foreground">{shortcut.label}</span>
-                            </div>
-                        ))}
-                    </div>
+                    {/* DEF-48: список был свёрстан div'ами — скринридер не получал ни строк,
+                        ни колонок (kbdRows: 0 в §16.4). Клавиша объявлена строковым
+                        заголовком (th scope="row"), действие — ячейкой той же строки. */}
+                    <table className="w-full text-sm">
+                        <tbody>
+                            {SHORTCUTS.map((shortcut) => (
+                                <tr key={shortcut.keys} className="border-b">
+                                    <th scope="row" className="py-1 text-left font-mono font-normal">
+                                        {shortcut.keys}
+                                    </th>
+                                    <td className="py-1 text-right text-muted-foreground">{shortcut.label}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </DialogContent>
             </Dialog>
         </div>

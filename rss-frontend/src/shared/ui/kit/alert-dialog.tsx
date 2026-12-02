@@ -2,6 +2,7 @@ import * as React from "react"
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 
 import { cn } from "@/shared/lib/css"
+import { useOpenerFocusRestore } from "@/shared/lib/use-opener-focus.ts"
 import { Button } from "@/shared/ui/kit/button"
 
 function AlertDialog({
@@ -49,6 +50,9 @@ function AlertDialogContent({
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content> & {
   size?: "default" | "sm"
 }) {
+  // DEF-48: тот же набор, что у DialogContent, — подтверждения открываются строками таблиц
+  // и карточек, а не DialogTrigger, так что без этого фокус после «Отмена» остаётся в <body>.
+  const focusRestore = useOpenerFocusRestore(props)
   return (
     <AlertDialogPortal>
       <AlertDialogOverlay />
@@ -60,6 +64,9 @@ function AlertDialogContent({
           className
         )}
         {...props}
+        aria-modal="true"
+        onOpenAutoFocus={focusRestore.onOpenAutoFocus}
+        onCloseAutoFocus={focusRestore.onCloseAutoFocus}
       />
     </AlertDialogPortal>
   )

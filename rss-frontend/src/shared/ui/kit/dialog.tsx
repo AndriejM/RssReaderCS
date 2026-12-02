@@ -3,6 +3,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { XIcon } from "lucide-react"
 
 import { cn } from "@/shared/lib/css"
+import { useOpenerFocusRestore } from "@/shared/lib/use-opener-focus.ts"
 import { useI18n } from "@/shared/i18n/use-i18n.ts"
 
 function Dialog({
@@ -54,6 +55,9 @@ function DialogContent({
   showCloseButton?: boolean
 }) {
   const { t } = useI18n()
+  // DEF-48: изоляция фона держится на aria-modal, а не только на массовом aria-hidden,
+  // который Radix навешивает на соседей; и фокус возвращается на открывающий контрол.
+  const focusRestore = useOpenerFocusRestore(props)
   return (
     <DialogPortal data-slot="dialog-portal">
       <DialogOverlay />
@@ -64,6 +68,9 @@ function DialogContent({
           className
         )}
         {...props}
+        aria-modal="true"
+        onOpenAutoFocus={focusRestore.onOpenAutoFocus}
+        onCloseAutoFocus={focusRestore.onCloseAutoFocus}
       >
         {children}
         {showCloseButton && (
