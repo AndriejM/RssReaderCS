@@ -1,0 +1,114 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { GroupView } from "@/features/settings/group-view.tsx";
+import * as api from "@/shared/api/api.ts";
+import type { RssRefreshResult } from "@/shared/model/types.ts";
+import { userConfigStore } from "@/shared/storage/user-config-store.ts";
+
+const { toastMock, userConfig } = vi.hoisted(() => ({
+  toastMock: Object.assign(vi.fn(), {
+    success: vi.fn(),
+    error: vi.fn(),
+    warning: vi.fn(),
+  }),
+  userConfig: {
+    id: 1,
+    userName: "user",
+    userConfigPayload: {
+      defaultCronExpression: "",
+      groups: [
+        {
+          uuid: "g1",
+          name: "News",
+          rssConfigs: [
+            {
+              uuid: "f1",
+              name: "Feed One",
+              url: "http://127.0.0.1:9/feed.xml",
+              refreshCronExpression: "",
+            },
+          ],
+        },
+      ],
+    },
+  },
+}));
+
+vi.mock("@/shared/api/api.ts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/shared/api/api.ts")>()),
+  refreshFeed: vi.fn(),
+}));
+
+vi.mock("sonner", () => ({ toast: toastMock }));
+
+const group = userConfig.userConfigPayload.groups[0];
+const feed = group.rssConfigs[0];
+
+/** Бэкенд присылает `error: null`, хотя тип описывает его как необязательную строку. */
+const refreshResult = (
+  over: Partial<Omit<RssRefreshResult, "error">> & { error?: string | null },
+): RssRefreshResult => ({
+  ok: true,
+  busy: false,
+  rssUuid: feed.uuid,
+  name: feed.name,
+  added: 0,
+  skipped: 0,
+  seen: 0,
+  notModified: false,
+  ...over,
+} as RssRefreshResult);
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  userConfigStore.getState().getUserConfig.setValue(userConfig);
+});
+
+describe("group view feed refresh", () => {
+  it("names the feed and the reason the backend reported", async () => {
+    // DEF-16: причина из DTO должна доходить до тоста, а не прятаться за заглушкой.
+    vi.mocked(api.refreshFeed).mockReturnValue(async () => refreshResult({
+      ok: false,
+      error: "Could not connect to 127.0.0.1:9 (Connection refused: connect)",
+    }));
+
+    render(<GroupView group={group} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Load now" }));
+
+    await waitFor(() => expect(toastMock.error).toHaveBeenCalledWith(
+      "Feed One: Could not connect to 127.0.0.1:9 (Connection refused: connect)",
+    ));
+  });
+
+  it("falls back to the generic text when the backend sends no reason", async () => {
+    vi.mocked(api.refreshFeed).mockReturnValue(async () => refreshResult({
+      ok: false,
+      error: null,
+    }));
+
+    render(<GroupView group={group} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Load now" }));
+
+    await waitFor(() => expect(toastMock.error).toHaveBeenCalledWith("Feed One failed."));
+  });
+
+  it("shows the stored reason in the health badge tooltip", async () => {
+    const failing = {
+      ...group,
+      rssConfigs: [{
+        ...feed,
+        lastErrorAt: "2026-12-03T14:08:44.9762148",
+        lastErrorCode: "CONNECT_ERROR",
+        lastErrorMessage: "Could not connect to 127.0.0.1:9",
+      }],
+    };
+
+    render(<GroupView group={failing} />);
+
+    const badge = await screen.findByText("Error");
+    await userEvent.hover(badge);
+
+    expect(await screen.findByText("Could not connect to 127.0.0.1:9")).toBeInTheDocument();
+  });
+});

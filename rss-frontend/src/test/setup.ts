@@ -8,6 +8,17 @@ if (!Element.prototype.scrollIntoView) {
   Element.prototype.scrollIntoView = () => {};
 }
 
+// jsdom does not implement ResizeObserver, and Radix tooltips measure their
+// content before showing it (DEF-16 checks the feed health tooltip).
+if (!globalThis.ResizeObserver) {
+  class ResizeObserverShim {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  globalThis.ResizeObserver = ResizeObserverShim as unknown as typeof ResizeObserver;
+}
+
 afterEach(() => {
   cleanup();
   document.title = "RssReader";
