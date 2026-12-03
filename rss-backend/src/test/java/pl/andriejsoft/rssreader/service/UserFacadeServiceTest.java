@@ -2,10 +2,15 @@ package pl.andriejsoft.rssreader.service;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -15,6 +20,9 @@ import pl.andriejsoft.rssreader.dto.AppConfigDto;
 import pl.andriejsoft.rssreader.dto.UserConfigDto;
 import pl.andriejsoft.rssreader.entity.AppConfigEntity;
 import pl.andriejsoft.rssreader.entity.model.AppConfigPayload;
+import pl.andriejsoft.rssreader.entity.model.Group;
+import pl.andriejsoft.rssreader.entity.model.RssConfig;
+import pl.andriejsoft.rssreader.entity.model.UserConfigPayload;
 import pl.andriejsoft.rssreader.exception.BusinessRuleException;
 import pl.andriejsoft.rssreader.exception.ResourceNotFoundException;
 import pl.andriejsoft.rssreader.mapper.AppConfigMapper;
@@ -85,6 +93,71 @@ class UserFacadeServiceTest {
     service.setCurrentUser(2L);
 
     verify(dynamicScheduler).startSchedulersForCurrentUser();
+  }
+
+  @Test
+  void savingConfigWithoutFeedRemovesItsItemsAndMarkers() {
+    when(userConfigService.findConfigById(1L)).thenReturn(config(1L, group("g1", "rss-a", "rss-b")));
+    when(appConfigService.getConfig()).thenReturn(appConfig(2L));
+
+    service.saveConfig(config(1L, group("g1", "rss-b")));
+
+    verify(rssItemRepository).deleteAllByUserIdAndRssUuid(1L, "rss-a");
+    verify(readMarkerRepository).deleteByUserIdAndRssUuid(1L, "rss-a");
+    // Фид, который остался в конфиге, терять свои записи не должен.
+    verify(rssItemRepository, never()).deleteAllByUserIdAndRssUuid(anyLong(), eq("rss-b"));
+    verify(readMarkerRepository, never()).deleteByUserIdAndRssUuid(anyLong(), eq("rss-b"));
+  }
+
+  @Test
+  void removingAGroupRemovesItemsOfItsFeeds() {
+    when(userConfigService.findConfigById(1L))
+        .thenReturn(config(1L, group("g1", "rss-a"), group("g2", "rss-b")));
+    when(appConfigService.getConfig()).thenReturn(appConfig(2L));
+
+    service.saveConfig(config(1L, group("g1", "rss-a")));
+
+    verify(rssItemRepository).deleteAllByUserIdAndRssUuid(1L, "rss-b");
+    verify(readMarkerRepository).deleteByUserIdAndRssUuid(1L, "rss-b");
+  }
+
+  @Test
+  void savingConfigWithTheSameFeedsTouchesNoData() {
+    when(userConfigService.findConfigById(1L)).thenReturn(config(1L, group("g1", "rss-a", "rss-b")));
+    when(appConfigService.getConfig()).thenReturn(appConfig(2L));
+
+    service.saveConfig(config(1L, group("g1", "rss-b", "rss-a")));
+
+    verify(rssItemRepository, never()).deleteAllByUserIdAndRssUuid(anyLong(), anyString());
+    verify(readMarkerRepository, never()).deleteByUserIdAndRssUuid(anyLong(), anyString());
+  }
+
+  @Test
+  void incompleteConfigDoesNotPruneAnything() {
+    when(userConfigService.findConfigById(1L)).thenReturn(config(1L, group("g1", "rss-a")));
+    when(appConfigService.getConfig()).thenReturn(appConfig(2L));
+
+    // Конфиг без payload — это не «все фиды удалены», а неполный запрос.
+    service.saveConfig(UserConfigDto.builder().id(1L).build());
+
+    verify(rssItemRepository, never()).deleteAllByUserIdAndRssUuid(anyLong(), anyString());
+    verify(readMarkerRepository, never()).deleteByUserIdAndRssUuid(anyLong(), anyString());
+  }
+
+  private UserConfigDto config(Long id, Group... groups) {
+    return UserConfigDto.builder()
+        .id(id)
+        .userConfigPayload(UserConfigPayload.builder().groups(List.of(groups)).build())
+        .build();
+  }
+
+  private Group group(String uuid, String... rssUuids) {
+    return Group.builder()
+        .uuid(uuid)
+        .rssConfigs(Arrays.stream(rssUuids)
+            .map(rssUuid -> RssConfig.builder().uuid(rssUuid).build())
+            .collect(Collectors.toList()))
+        .build();
   }
 
   private AppConfigDto appConfig(Long defaultUserId) {
