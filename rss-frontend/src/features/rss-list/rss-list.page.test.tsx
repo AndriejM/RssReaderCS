@@ -778,4 +778,27 @@ describe("reader page", () => {
     expect(headlines.querySelectorAll('[role="option"]')).toHaveLength(1);
     expect(headlines.querySelector('[aria-selected="true"]')).toHaveTextContent("Alpha news");
   });
+
+  it("scrolls the reader sideways instead of squeezing the content panel on a narrow screen", async () => {
+    // DEF-24: три колонки (минимум 160 + 240 + 240 px) в 375 px не влезают в принципе.
+    // Flex отдавал всё недостающее панели контента — она сжималась до 32 px (одни
+    // отступы), а переполнение уходило в скролл всего документа. jsdom layout не
+    // считает, поэтому проверяем сами ограничения, которые их держат: у читалки есть
+    // свой горизонтальный скролл, у панели контента — нижняя граница ширины.
+    renderPage();
+    await screen.findByText("Beta story");
+
+    expect(screen.getByTestId("reader-root")).toHaveClass("overflow-x-auto");
+    expect(screen.getByRole("main")).toHaveStyle({minWidth: "240px"});
+  });
+
+  it("keeps the content panel a containing block for its visually hidden live region", async () => {
+    // DEF-24: aria-live строка в rss-content.tsx позиционирована абсолютно (sr-only).
+    // Без containing block'а её координаты считаются от body, и на узком экране она
+    // торчала на x=820 — то есть растягивала область прокрутки уже всего документа.
+    renderPage();
+    await screen.findByText("Beta story");
+
+    expect(screen.getByRole("main")).toHaveClass("relative");
+  });
 });
