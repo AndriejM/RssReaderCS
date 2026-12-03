@@ -15,7 +15,7 @@ export function AppHeader() {
 
   return (
       <>
-        <header className="flex items-center justify-between">
+        <header className="flex flex-wrap items-center justify-between">
           <nav aria-label={t("nav.menu")} className="flex p-2 justify-start gap-3">
             <Link to="/">
               <Tooltip>

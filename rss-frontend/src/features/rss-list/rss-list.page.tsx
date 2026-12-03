@@ -884,8 +884,17 @@ function RssListPage() {
         </aside>
     );
 
+    // `relative` — не для декора: невидимая aria-live строка внутри RssContent
+    // позиционирована абсолютно (sr-only). Без собственного containing block'а её
+    // родителем по схеме координат становится body, и на узком экране, где панель
+    // контента уехала в горизонтальный скролл читалки, эта строка торчала на x=820
+    // и растягивала область прокрутки уже всего документа (DEF-24).
     const contentPane = (
-        <main id={CONTENT_PANE_ID} className="grow overflow-y-auto p-4" style={{fontSize: `${fontScales.content}%`}}>
+        <main
+            id={CONTENT_PANE_ID}
+            className="relative grow overflow-y-auto p-4"
+            style={{minWidth: MIN_CONTENT_WIDTH, fontSize: `${fontScales.content}%`}}
+        >
             {/* Last resort only: the queries no longer throw into this render (they are
                 read without suspense), so what can still reach here is a render error of
                 the content itself, e.g. while sanitising a malformed description. */}
@@ -937,8 +946,13 @@ function RssListPage() {
         />
     );
 
+    // DEF-24: на узком экране три колонки (минимум 160 + 240 + 240 px) не влезают в
+    // вьюпорт в принципе, и flex отдавал всё недостающее панели контента — она сжималась
+    // до 32 px (одни отступы), а переполнение уходило в скролл всего документа, из-за чего
+    // за правый край уезжала и шапка. Колонки держат свои ширины (min-width у панели
+    // контента), а недостающее место добирается горизонтальным скроллом читалки.
     return (
-        <div className="flex h-screen" data-layout={layout} data-testid="reader-root">
+        <div className="flex h-screen overflow-x-auto" data-layout={layout} data-testid="reader-root">
             {/* DEF-51: у приложения не было ни одного заголовка — навигация по ориентирам
                 упиралась в пустоту. Заголовок скрыт визуально, колонки он не сдвигает:
                 sr-only позиционирует элемент абсолютно. */}
