@@ -68,9 +68,9 @@ public class RssLoaderService {
         return RssLoadResult.builder().ok(true).notModified(true).build();
       }
       if (response.status() >= 400) {
-        String error = "HTTP " + response.status();
-        feedHealthService.recordFailure(userId, rss.getUuid(), "HTTP_ERROR", error);
-        return RssLoadResult.builder().ok(false).error(error).build();
+        FeedFailure failure = FeedFailure.httpError(response.status());
+        feedHealthService.recordFailure(userId, rss.getUuid(), failure.code(), failure.message());
+        return RssLoadResult.builder().ok(false).error(failure.message()).build();
       }
 
       String decoded = encodingService.decode(response.body(), response.contentType());
@@ -107,9 +107,10 @@ public class RssLoaderService {
           .seen(entries.size())
           .build();
     } catch (Exception e) {
-      log.warn("Failed to load feed {}", rss.getUrl(), e);
-      feedHealthService.recordFailure(userId, rss.getUuid(), "FETCH_ERROR", e.getMessage());
-      return RssLoadResult.builder().ok(false).error(e.getMessage()).build();
+      FeedFailure failure = FeedFailure.of(e, rss.getUrl());
+      log.warn("Failed to load feed {} [{}] {}", rss.getUrl(), failure.code(), failure.message(), e);
+      feedHealthService.recordFailure(userId, rss.getUuid(), failure.code(), failure.message());
+      return RssLoadResult.builder().ok(false).error(failure.message()).build();
     }
   }
 
