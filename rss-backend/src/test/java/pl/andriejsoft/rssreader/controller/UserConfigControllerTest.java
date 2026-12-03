@@ -1,7 +1,11 @@
 package pl.andriejsoft.rssreader.controller;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.util.List;
@@ -17,6 +21,10 @@ import pl.andriejsoft.rssreader.dto.UserConfigDto;
 import pl.andriejsoft.rssreader.entity.model.Group;
 import pl.andriejsoft.rssreader.entity.model.UserConfigPayload;
 import pl.andriejsoft.rssreader.entity.model.UserSettingsPayload;
+import pl.andriejsoft.rssreader.exception.ApiExceptionHandler;
+import pl.andriejsoft.rssreader.exception.BusinessRuleException;
+import pl.andriejsoft.rssreader.exception.ResourceNotFoundException;
+import pl.andriejsoft.rssreader.exception.RssReaderException;
 import pl.andriejsoft.rssreader.service.UserConfigService;
 import pl.andriejsoft.rssreader.service.UserFacadeService;
 
@@ -35,7 +43,9 @@ class UserConfigControllerTest {
 
   @BeforeEach
   void setUp() {
-    mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
+    mockMvc = MockMvcBuilders.standaloneSetup(controller)
+        .setControllerAdvice(new ApiExceptionHandler())
+        .build();
   }
 
   @Test
@@ -71,6 +81,55 @@ class UserConfigControllerTest {
     when(userConfigService.findSettingsById(7L)).thenReturn(null);
 
     mockMvc.perform(get("/user-config/7/settings")).andExpect(status().isNotFound());
+  }
+
+  @Test
+  void deleteCurrentUserIsRejectedAsConflict() throws Exception {
+    doThrow(new BusinessRuleException("You can't delete this config, this is current user!"))
+        .when(userFacadeService).deleteConfigById(1L);
+
+    mockMvc.perform(delete("/user-config/delete/1"))
+        .andExpect(status().isConflict())
+        .andExpect(jsonPath("$.status").value(409))
+        .andExpect(jsonPath("$.error").value("Conflict"))
+        .andExpect(jsonPath("$.message").value("You can't delete this config, this is current user!"))
+        .andExpect(jsonPath("$.path").value("/user-config/delete/1"));
+  }
+
+  @Test
+  void rejectedDeletionLeaksNoStacktrace() throws Exception {
+    doThrow(new BusinessRuleException("You can't delete this config, this is current user!"))
+        .when(userFacadeService).deleteConfigById(1L);
+
+    String body = mockMvc.perform(delete("/user-config/delete/1"))
+        .andReturn().getResponse().getContentAsString();
+
+    // The whole point of DEF-27: the client gets the rule, not the Java internals.
+    assertThat(body).doesNotContain("pl.andriejsoft");
+    assertThat(body).doesNotContain("trace");
+    assertThat(body).doesNotContain("at java.");
+  }
+
+  @Test
+  void unknownUserIsReportedAsNotFound() throws Exception {
+    doThrow(new ResourceNotFoundException("UserId: 99 is not exist!"))
+        .when(userFacadeService).deleteConfigById(99L);
+
+    mockMvc.perform(delete("/user-config/delete/99"))
+        .andExpect(status().isNotFound())
+        .andExpect(jsonPath("$.status").value(404))
+        .andExpect(jsonPath("$.message").value("UserId: 99 is not exist!"));
+  }
+
+  @Test
+  void unclassifiedFailureKeepsAQuietBody() throws Exception {
+    doThrow(new RssReaderException("boom")).when(userFacadeService).deleteConfigById(7L);
+
+    String body = mockMvc.perform(delete("/user-config/delete/7"))
+        .andReturn().getResponse().getContentAsString();
+
+    assertThat(body).doesNotContain("pl.andriejsoft");
+    assertThat(body).doesNotContain("trace");
   }
 
   private UserConfigDto config() {
