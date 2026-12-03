@@ -1,0 +1,74 @@
+{
+ "cases": {
+  "A_delete_current": {
+   "status": 409,
+   "bytes": 173,
+   "hasTrace": false,
+   "hasPackage": false,
+   "message": "You can't delete this config, this is current user!",
+   "error": "Conflict",
+   "body": "{\"error\":\"Conflict\",\"message\":\"You can't delete this config, this is current user!\",\"path\":\"/user-config/delete/1\",\"stat"
+  },
+  "B_created": {
+   "status": 200,
+   "tempId": 432
+  },
+  "B_delete_other": {
+   "status": 200,
+   "bytes": 20,
+   "hasTrace": false,
+   "hasPackage": false,
+   "message": null,
+   "error": null,
+   "body": "Deleted Successfully"
+  },
+  "C_set_current_unknown": {
+   "status": 404,
+   "bytes": 165,
+   "hasTrace": false,
+   "hasPackage": false,
+   "message": "UserId: 999999 is not exist!",
+   "error": "Not Found",
+   "body": "{\"error\":\"Not Found\",\"message\":\"UserId: 999999 is not exist!\",\"path\":\"/app-config/set-current-user/999999\",\"status\":404,"
+  },
+  "D_unknown_profile": {
+   "status": 404,
+   "bytes": 0,
+   "hasTrace": false,
+   "hasPackage": false,
+   "message": null,
+   "error": null,
+   "body": ""
+  },
+  "E_unknown_route": {
+   "status": 404,
+   "bytes": 8634,
+   "hasTrace": true,
+   "hasPackage": false,
+   "message": "No static resource no-such-endpoint.",
+   "error": "Not Found",
+   "body": "{\"timestamp\":\"2026-12-03T20:02:31.154Z\",\"status\":404,\"error\":\"Not Found\",\"trace\":\"org.springframework.web.servlet.resour"
+  }
+ },
+ "baseline": {
+  "currentId": 1,
+  "usersBefore": 1
+ },
+ "cleanup": {
+  "tempLeft": 0,
+  "usersRestored": true,
+  "currentIdUnchanged": true
+ },
+ "diag": {
+  "url": "/settings",
+  "dom": 270,
+  "heapMB": 38.4,
+  "dialogs": 0,
+  "reqs": 9,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0,
+  "at": "end"
+ },
+ "finishedAt": "2026-12-03T20:02:31.170Z"
+}

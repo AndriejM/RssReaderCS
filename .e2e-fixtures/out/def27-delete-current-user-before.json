@@ -1,0 +1,74 @@
+{
+ "cases": {
+  "A_delete_current": {
+   "status": 500,
+   "bytes": 10083,
+   "hasTrace": true,
+   "hasPackage": true,
+   "message": "You can't delete this config, this is current user!",
+   "error": "Internal Server Error",
+   "body": "{\"timestamp\":\"2026-12-03T20:00:22.168Z\",\"status\":500,\"error\":\"Internal Server Error\",\"trace\":\"pl.andriejsoft.rssreader.e"
+  },
+  "B_created": {
+   "status": 200,
+   "tempId": 430
+  },
+  "B_delete_other": {
+   "status": 200,
+   "bytes": 20,
+   "hasTrace": false,
+   "hasPackage": false,
+   "message": null,
+   "error": null,
+   "body": "Deleted Successfully"
+  },
+  "C_set_current_unknown": {
+   "status": 500,
+   "bytes": 11020,
+   "hasTrace": true,
+   "hasPackage": true,
+   "message": "UserId: 999999 is not exist!",
+   "error": "Internal Server Error",
+   "body": "{\"timestamp\":\"2026-12-03T20:00:22.188Z\",\"status\":500,\"error\":\"Internal Server Error\",\"trace\":\"pl.andriejsoft.rssreader.e"
+  },
+  "D_unknown_profile": {
+   "status": 404,
+   "bytes": 0,
+   "hasTrace": false,
+   "hasPackage": false,
+   "message": null,
+   "error": null,
+   "body": ""
+  },
+  "E_unknown_route": {
+   "status": 404,
+   "bytes": 8634,
+   "hasTrace": true,
+   "hasPackage": false,
+   "message": "No static resource no-such-endpoint.",
+   "error": "Not Found",
+   "body": "{\"timestamp\":\"2026-12-03T20:00:22.197Z\",\"status\":404,\"error\":\"Not Found\",\"trace\":\"org.springframework.web.servlet.resour"
+  }
+ },
+ "baseline": {
+  "currentId": 1,
+  "usersBefore": 1
+ },
+ "cleanup": {
+  "tempLeft": 0,
+  "usersRestored": true,
+  "currentIdUnchanged": true
+ },
+ "diag": {
+  "url": "/settings",
+  "dom": 270,
+  "heapMB": 38.4,
+  "dialogs": 0,
+  "reqs": 9,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0,
+  "at": "end"
+ },
+ "finishedAt": "2026-12-03T20:00:22.317Z"
+}
