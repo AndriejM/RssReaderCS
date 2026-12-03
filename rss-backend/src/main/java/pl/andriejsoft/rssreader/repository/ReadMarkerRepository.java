@@ -35,6 +35,11 @@ public interface ReadMarkerRepository extends CrudRepository<ReadMarker, Long> {
 
   @Modifying
   @Transactional
+  @Query("delete from ReadMarker m where m.userId = ?1 and m.rssUuid = ?2")
+  void deleteByUserIdAndRssUuid(Long userId, String rssUuid);
+
+  @Modifying
+  @Transactional
   @Query("delete from ReadMarker m where m.userId = ?1")
   void deleteByUserId(Long userId);
 }

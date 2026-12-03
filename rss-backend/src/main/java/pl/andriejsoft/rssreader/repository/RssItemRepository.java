@@ -53,6 +53,11 @@ public interface RssItemRepository extends CrudRepository<RssItem, Long> {
 
   @Modifying
   @Transactional
+  @Query("delete RssItem u where u.userId = ?1 and u.rssUuid = ?2")
+  void deleteAllByUserIdAndRssUuid(Long userId, String rssUuid);
+
+  @Modifying
+  @Transactional
   @Query("delete RssItem u where u.userId = ?1")
   void deleteAllByUserId(Long userId);
 }
