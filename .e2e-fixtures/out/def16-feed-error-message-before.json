@@ -1,0 +1,58 @@
+{
+ "cases": [
+  {
+   "key": "refused",
+   "url": "http://127.0.0.1:9/feed.xml",
+   "refresh": {
+    "status": 200,
+    "ok": false,
+    "busy": false,
+    "error": null
+   },
+   "feed": {
+    "lastErrorCode": "FETCH_ERROR",
+    "lastErrorMessage": null,
+    "lastErrorAt": true,
+    "fetchFailureCount": 1
+   },
+   "ui": {
+    "badgeText": "Ошибка",
+    "tooltip": "2026-12-03T14:08:44.9762148",
+    "toastText": "HARNESS DEF-16 refused: ошибка."
+   }
+  },
+  {
+   "key": "dns",
+   "url": "http://def16-no-such-host.invalid/feed.xml",
+   "refresh": {
+    "status": 200,
+    "ok": false,
+    "busy": false,
+    "error": null
+   },
+   "feed": {
+    "lastErrorCode": "FETCH_ERROR",
+    "lastErrorMessage": null,
+    "lastErrorAt": true,
+    "fetchFailureCount": 1
+   },
+   "ui": {
+    "badgeText": "Ошибка",
+    "tooltip": "2026-12-03T14:08:44.9842154",
+    "toastText": "HARNESS DEF-16 dns: ошибка."
+   }
+  }
+ ],
+ "saveStatus": 200,
+ "diag": {
+  "url": "/settings",
+  "dom": 331,
+  "uncaughtShown": 0
+ },
+ "cleanup": {
+  "feedsBefore": 3,
+  "feedsAfter": 3,
+  "leftovers": 0
+ },
+ "finishedAt": "2026-12-03T13:08:46.639Z"
+}
