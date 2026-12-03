@@ -49,9 +49,20 @@ export function UserSettings() {
     }
   }, [defaultUserId, updateUserId]);
 
+  const dirty = useMemo(
+      () => !!draft && JSON.stringify(draft) !== JSON.stringify(settings),
+      [draft, settings]
+  );
+
+  // Снимок сервера подменяет черновик, только пока в форме нет несохранённой правки.
+  // leo-query инвалидирует getUserSettings после saveUserSettings — успешно эффект
+  // завершился или с ошибкой, — поэтому после 500 сюда приходил серверный снимок и
+  // затирал то, что пользователь только что ввёл (DEF-26).
   if (settings !== base) {
     setBase(settings);
-    setDraft(settings);
+    if (!dirty) {
+      setDraft(settings);
+    }
   }
 
   useEffect(() => {
@@ -59,11 +70,6 @@ export function UserSettings() {
       setLanguage(settings.language as Language);
     }
   }, [settings]);
-
-  const dirty = useMemo(
-      () => !!draft && JSON.stringify(draft) !== JSON.stringify(settings),
-      [draft, settings]
-  );
 
   function patch(next: Partial<UserSettingsPayload>) {
     setDraft((current) => (current ? {...current, ...next} : current));
