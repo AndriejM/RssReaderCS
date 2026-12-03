@@ -15,7 +15,7 @@ import {useAppConfigStoreAsync} from "@/shared/storage/app-config-store.ts";
 import {useSettingsStore, useSettingsStoreAsync} from "@/shared/storage/settings-store.ts";
 import {useTheme, type Theme} from "@/shared/ui/components/theme/theme-context.ts";
 import {useI18n} from "@/shared/i18n/use-i18n.ts";
-import {LANGUAGES, setLanguage, type Language} from "@/shared/i18n/i18n.ts";
+import {getLanguage, LANGUAGES, setLanguage, translateFor, type Language} from "@/shared/i18n/i18n.ts";
 import {LAYOUTS} from "@/shared/model/layout.ts";
 import type {UserSettingsPayload} from "@/shared/model/types.ts";
 
@@ -84,7 +84,11 @@ export function UserSettings() {
       await saveSettings(draft);
       setLanguage(draft.language as Language);
       useSettingsStore.getState().getUserSettings.markStale();
-      toast.success(t("settings.saved"));
+      // Язык только что переключили, а `t` из useI18n() замкнут на язык ЭТОГО рендера:
+      // без translateFor тост выходил на предыдущей локали (DEF-25). Язык берём из
+      // getLanguage(), а не из черновика: setLanguage отбраковывает неизвестный код,
+      // и тост должен выйти на том языке, который реально применился.
+      toast.success(translateFor(getLanguage(), "settings.saved"));
     } catch {
       toast.error(t("settings.saveError"));
     } finally {
