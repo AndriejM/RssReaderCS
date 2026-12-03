@@ -1,0 +1,115 @@
+{
+ "original": {
+  "theme": "light",
+  "htmlClass": "light"
+ },
+ "selected": {
+  "rows": 192
+ },
+ "selState": {
+  "selectedRows": 2,
+  "hasMeta": true,
+  "hasAvatar": false
+ },
+ "afterRestore": {
+  "theme": "light",
+  "htmlClass": "light"
+ },
+ "failCount": {
+  "light": 0,
+  "dark": 0
+ },
+ "light": {
+  "htmlClass": "light",
+  "dom": 1084,
+  "heapMB": 37.1,
+  "letterAvatars": 1,
+  "tokenFail": [],
+  "tokenErr": [],
+  "tokens": [
+   "border/bg 3.95",
+   "border/sidebar 3.78",
+   "sidebar-border/sidebar 3.78",
+   "input/bg 3.95",
+   "ring/bg 4.29",
+   "fg/bg 19.8",
+   "muted-fg/bg 5.49",
+   "muted-fg/muted 5.04",
+   "muted-fg/accent 5.04",
+   "accent-fg/accent 16.44",
+   "primary-fg/primary 17.18",
+   "card-fg/card 19.8",
+   "popover-fg/popover 19.8",
+   "sidebar-fg/sidebar 18.97"
+  ],
+  "liveFail": [],
+  "liveErr": [],
+  "live": [
+   "meta выбранной строки 5.04",
+   "аватар 9px (буква) 5.04",
+   "заголовок выбранной строки 18.16",
+   "счётчик 5.49",
+   "placeholder поиска 5.49"
+  ],
+  "regionFail": [],
+  "regionErr": [],
+  "regionMin": [
+   "выбранная строка → 2 текств, худш. 5.04",
+   "обычная строка → 2 текств, худш. 5.49",
+   "строка фидов → 2 текств, худш. 5.49",
+   "панель контента → 4 текств, худш. 17.93"
+  ]
+ },
+ "dark": {
+  "htmlClass": "dark",
+  "dom": 1084,
+  "heapMB": 38.9,
+  "letterAvatars": 1,
+  "tokenFail": [],
+  "tokenErr": [],
+  "tokens": [
+   "border/bg 4.06",
+   "border/sidebar 3.67",
+   "sidebar-border/sidebar 3.67",
+   "input/bg 4.06",
+   "ring/bg 4.18",
+   "fg/bg 18.97",
+   "muted-fg/bg 9.23",
+   "muted-fg/muted 7.06",
+   "muted-fg/accent 4.84",
+   "accent-fg/accent 9.93",
+   "primary-fg/primary 14.23",
+   "card-fg/card 17.18",
+   "popover-fg/popover 14.5",
+   "sidebar-fg/sidebar 17.18"
+  ],
+  "liveFail": [],
+  "liveErr": [],
+  "live": [
+   "meta выбранной строки 4.84",
+   "аватар 9px (буква) 7.06",
+   "заголовок выбранной строки 9.93",
+   "счётчик 9.23",
+   "placeholder поиска 9.23"
+  ],
+  "regionFail": [],
+  "regionErr": [],
+  "regionMin": [
+   "выбранная строка → 2 текств, худш. 4.84",
+   "обычная строка → 2 текств, худш. 9.23",
+   "строка фидов → 2 текств, худш. 9.23",
+   "панель контента → 4 текств, худш. 15.72"
+  ]
+ },
+ "diag": {
+  "url": "/rss-list",
+  "dom": 1084,
+  "heapMB": 39.7,
+  "dialogs": 0,
+  "reqs": 13,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0
+ },
+ "finishedAt": "2026-12-03T17:49:42.017Z"
+}

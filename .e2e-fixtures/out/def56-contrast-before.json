@@ -1,0 +1,138 @@
+{
+ "original": {
+  "theme": "light",
+  "htmlClass": "light"
+ },
+ "selected": {
+  "rows": 190
+ },
+ "selState": {
+  "selectedRows": 2,
+  "hasMeta": true,
+  "hasAvatar": false
+ },
+ "afterRestore": {
+  "theme": "light",
+  "htmlClass": "light"
+ },
+ "failCount": {
+  "light": 10,
+  "dark": 7
+ },
+ "light": {
+  "htmlClass": "light",
+  "dom": 1074,
+  "heapMB": 37,
+  "letterAvatars": 1,
+  "tokenFail": [
+   "border/bg 1.26/3",
+   "border/sidebar 1.21/3",
+   "sidebar-border/sidebar 1.21/3",
+   "input/bg 1.26/3",
+   "ring/bg 2.58/3",
+   "muted-fg/muted 4.35/4.5",
+   "muted-fg/accent 4.35/4.5"
+  ],
+  "tokenErr": [],
+  "tokens": [
+   "border/bg 1.26",
+   "border/sidebar 1.21",
+   "sidebar-border/sidebar 1.21",
+   "input/bg 1.26",
+   "ring/bg 2.58",
+   "fg/bg 19.8",
+   "muted-fg/bg 4.74",
+   "muted-fg/muted 4.35",
+   "muted-fg/accent 4.35",
+   "accent-fg/accent 16.44",
+   "primary-fg/primary 17.18",
+   "card-fg/card 19.8",
+   "popover-fg/popover 19.8",
+   "sidebar-fg/sidebar 18.97"
+  ],
+  "liveFail": [
+   "meta выбранной строки 4.35/4.5 (12/500)",
+   "аватар 9px (буква) 4.35/4.5 (9/600)"
+  ],
+  "liveErr": [],
+  "live": [
+   "meta выбранной строки 4.35",
+   "аватар 9px (буква) 4.35",
+   "заголовок выбранной строки 18.16",
+   "счётчик 4.74",
+   "placeholder поиска 4.74"
+  ],
+  "regionFail": [
+   "выбранная строка: span.mt-1.block 4.35 (12/500)"
+  ],
+  "regionErr": [],
+  "regionMin": [
+   "выбранная строка → 2 текств, худш. 4.35",
+   "обычная строка → 2 текств, худш. 4.74",
+   "строка фидов → 2 текств, худш. 4.74",
+   "панель контента → 4 текств, худш. 17.93"
+  ]
+ },
+ "dark": {
+  "htmlClass": "dark",
+  "dom": 1074,
+  "heapMB": 38.9,
+  "letterAvatars": 1,
+  "tokenFail": [
+   "border/bg 1.34/3",
+   "border/sidebar 1.22/3",
+   "sidebar-border/sidebar 1.22/3",
+   "input/bg 1.59/3",
+   "muted-fg/accent 4.01/4.5"
+  ],
+  "tokenErr": [],
+  "tokens": [
+   "border/bg 1.34",
+   "border/sidebar 1.22",
+   "sidebar-border/sidebar 1.22",
+   "input/bg 1.59",
+   "ring/bg 4.18",
+   "fg/bg 18.97",
+   "muted-fg/bg 7.66",
+   "muted-fg/muted 5.86",
+   "muted-fg/accent 4.01",
+   "accent-fg/accent 9.93",
+   "primary-fg/primary 14.23",
+   "card-fg/card 17.18",
+   "popover-fg/popover 14.5",
+   "sidebar-fg/sidebar 17.18"
+  ],
+  "liveFail": [
+   "meta выбранной строки 4.01/4.5 (12/500)"
+  ],
+  "liveErr": [],
+  "live": [
+   "meta выбранной строки 4.01",
+   "аватар 9px (буква) 5.86",
+   "заголовок выбранной строки 9.93",
+   "счётчик 7.66",
+   "placeholder поиска 7.66"
+  ],
+  "regionFail": [
+   "выбранная строка: span.mt-1.block 4.01 (12/500)"
+  ],
+  "regionErr": [],
+  "regionMin": [
+   "выбранная строка → 2 текств, худш. 4.01",
+   "обычная строка → 2 текств, худш. 7.66",
+   "строка фидов → 2 текств, худш. 7.66",
+   "панель контента → 4 текств, худш. 15.72"
+  ]
+ },
+ "diag": {
+  "url": "/rss-list",
+  "dom": 1074,
+  "heapMB": 39.7,
+  "dialogs": 0,
+  "reqs": 13,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0
+ },
+ "finishedAt": "2026-12-03T17:50:14.347Z"
+}
