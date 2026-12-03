@@ -50,11 +50,23 @@ class ReadMarkerServiceTest {
   }
 
   @Test
-  void isReadFallsBackToLink() {
-    when(readMarkerRepository.existsByUserIdAndSourceId(USER_ID, "src")).thenReturn(false);
+  void isReadMatchesByLinkOnlyWhenLinkIsTheIdentifier() {
+    // DEF-19: у записей форума свой guid, но общий link. Проверка по ссылке для записи
+    // с guid съедала бы прочитанного соседа, поэтому link участвует только когда он и есть
+    // идентификатор (sourceId пуст или совпадает со ссылкой).
+    when(readMarkerRepository.existsByUserIdAndSourceId(USER_ID, "https://example.com/a")).thenReturn(false);
     when(readMarkerRepository.existsByUserIdAndLink(USER_ID, "https://example.com/a")).thenReturn(true);
 
-    assertThat(service.isRead(USER_ID, "src", "https://example.com/a")).isTrue();
+    assertThat(service.isRead(USER_ID, "https://example.com/a", "https://example.com/a")).isTrue();
+    assertThat(service.isRead(USER_ID, null, "https://example.com/a")).isTrue();
+  }
+
+  @Test
+  void isReadIgnoresLinkOfGuidItem() {
+    when(readMarkerRepository.existsByUserIdAndSourceId(USER_ID, "guid-1")).thenReturn(false);
+
+    assertThat(service.isRead(USER_ID, "guid-1", "https://example.com/a")).isFalse();
+    verify(readMarkerRepository, never()).existsByUserIdAndLink(anyLong(), anyString());
   }
 
   @Test
@@ -79,7 +91,7 @@ class ReadMarkerServiceTest {
 
   @Test
   void markReadIsNoOpWhenAlreadyRead() {
-    when(readMarkerRepository.existsByUserIdAndLink(USER_ID, "https://example.com/a")).thenReturn(true);
+    when(readMarkerRepository.existsByUserIdAndSourceId(USER_ID, "guid-1")).thenReturn(true);
 
     assertThat(service.markRead(item("https://example.com/a"))).isNull();
     verify(readMarkerRepository, never()).save(any());
@@ -109,10 +121,17 @@ class ReadMarkerServiceTest {
   }
 
   @Test
-  void removeDeletesBothIdentifiers() {
+  void removeDeletesLinkOnlyWhenLinkIsTheIdentifier() {
+    // DEF-19: у записей с guid общий link — удаление маркеров по ссылке стирало бы
+    // прочитанность всех соседей по треду.
     service.remove(USER_ID, "guid-1", "https://example.com/a");
 
     verify(readMarkerRepository).deleteByUserIdAndSourceId(USER_ID, "guid-1");
+    verify(readMarkerRepository, never()).deleteByUserIdAndLink(anyLong(), anyString());
+
+    service.remove(USER_ID, "https://example.com/a", "https://example.com/a");
+
+    verify(readMarkerRepository).deleteByUserIdAndSourceId(USER_ID, "https://example.com/a");
     verify(readMarkerRepository).deleteByUserIdAndLink(USER_ID, "https://example.com/a");
   }
 

@@ -194,8 +194,10 @@ class RssLoaderServiceTest {
   }
 
   @Test
-  void skipsAlreadyStoredItemByLink() throws Exception {
-    when(rssItemRepository.findByUserIdAndRssUuidAndLink(USER_ID, "rss-1", "https://example.com/1"))
+  void skipsAlreadyStoredItemWhenLinkIsTheIdentifier() throws Exception {
+    // Без <guid> идентификатором записи становится сама ссылка (SourceIdType.LINK),
+    // поэтому и дедупликация идёт по sourceId — отдельной проверки по link больше нет.
+    when(rssItemRepository.findByUserIdAndRssUuidAndSourceId(USER_ID, "rss-1", "https://example.com/1"))
         .thenReturn(Optional.of(RssItem.builder().id(7L).build()));
     stubXml(200, rssXml(itemXmlWithoutGuid("First", "https://example.com/1", "Mon, 02 Jan 2006 15:04:05 GMT", "d")));
 
@@ -203,6 +205,25 @@ class RssLoaderServiceTest {
 
     assertThat(result.getSkipped()).isEqualTo(1);
     verify(rssItemRepository, never()).save(any());
+  }
+
+  @Test
+  void keepsDistinctGuidItemsSharingOneLink() throws Exception {
+    // DEF-19: форумный тред — у всех записей свой <guid>, но один <link>. Проверка по
+    // ссылке съедала все записи, кроме первой.
+    String link = "https://example.com/thread";
+    stubXml(200, rssXml(
+        itemXml("First", link, "guid-1", "Mon, 02 Jan 2006 15:04:05 GMT", "d1"),
+        itemXml("Second", link, "guid-2", "Tue, 03 Jan 2006 15:04:05 GMT", "d2"),
+        itemXml("Third", link, "guid-3", "Wed, 04 Jan 2006 15:04:05 GMT", "d3")));
+
+    RssLoadResult result = service.loadRss(USER_ID, GROUP_UUID, rss);
+
+    assertThat(result.getSeen()).isEqualTo(3);
+    assertThat(result.getAdded()).isEqualTo(3);
+    assertThat(result.getSkipped()).isZero();
+    assertThat(captureSaved()).extracting(RssItem::getSourceId)
+        .containsExactly("guid-3", "guid-2", "guid-1");
   }
 
   @Test
