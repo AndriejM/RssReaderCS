@@ -7,7 +7,8 @@ import org.springframework.stereotype.Service;
 import pl.andriejsoft.rssreader.dto.AppConfigDto;
 import pl.andriejsoft.rssreader.dto.UserConfigDto;
 import pl.andriejsoft.rssreader.entity.AppConfigEntity;
-import pl.andriejsoft.rssreader.exception.RssReaderException;
+import pl.andriejsoft.rssreader.exception.BusinessRuleException;
+import pl.andriejsoft.rssreader.exception.ResourceNotFoundException;
 import pl.andriejsoft.rssreader.mapper.AppConfigMapper;
 import pl.andriejsoft.rssreader.repository.ReadMarkerRepository;
 import pl.andriejsoft.rssreader.repository.RssItemRepository;
@@ -44,7 +45,7 @@ public class UserFacadeService {
   public void deleteConfigById(Long userId) {
     AppConfigDto appConfig = appConfigService.getConfig();
     if (appConfig.getAppConfigPayload().getDefaultUserId().equals(userId)) {
-      throw new RssReaderException("You can't delete this config, this is current user!");
+      throw new BusinessRuleException("You can't delete this config, this is current user!");
     } else {
       rssItemRepository.deleteAllByUserId(userId);
       readMarkerRepository.deleteByUserId(userId);
@@ -62,7 +63,7 @@ public class UserFacadeService {
       dynamicScheduler.startSchedulersForCurrentUser();
       return appConfigService.getConfig();
     } else {
-      throw new RssReaderException(
+      throw new ResourceNotFoundException(
           "UserId: " + userId + " is not exist!");
     }
   }
