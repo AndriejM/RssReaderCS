@@ -331,7 +331,7 @@ Console: ошибок нет
 
 ```
 DEF-16 [Browser][фиды] Текст ошибки загрузки фида не приходит с бэкенда → UI показывает заглушку
-ID кейса: S5-4, S9-1 | Приоритет: P2 | Статус: FAIL
+ID кейса: S5-4, S9-1 | Приоритет: P2 | Статус: FIXED (замерен 03.12 с точным repro, закрыт 03.12 — §39)
 Шаги: 1) фид с недоступным хостом (http://localhost:9/feed.xml) 2) «Загрузить сейчас»
 Ожидалось: в DTO и в UI конкретная причина (connect timed out / UnknownHostException)
 Фактически: POST /rss/refresh/41/c32b3790-… → 200 {ok:false, error:null}; тост показывает
@@ -2218,7 +2218,7 @@ ID кейса: S15-6 | Приоритет: P3 | Статус: FAIL
 
 ---
 
-## 20. Сводка дефектов за все прогоны (состояние на 03.12.2026, после §38; включает DEF-60 из §21, DEF-61 из §22, DEF-62…DEF-64 из §23, DEF-65…DEF-69 из §24, DEF-70 из §25, DEF-71 из §29, DEF-72 из §30, перепроверку §31, a11y/i18n-блок §32, перепроверку §33, DEF-48 из §34, DEF-73 из §35, DEF-7 из §36, DEF-11 из §37 и DEF-3 из §38)
+## 20. Сводка дефектов за все прогоны (состояние на 03.12.2026, после §39; включает DEF-60 из §21, DEF-61 из §22, DEF-62…DEF-64 из §23, DEF-65…DEF-69 из §24, DEF-70 из §25, DEF-71 из §29, DEF-72 из §30, перепроверку §31, a11y/i18n-блок §32, перепроверку §33, DEF-48 из §34, DEF-73 из §35, DEF-7 из §36, DEF-11 из §37, DEF-3 из §38 и DEF-16 из §39)
 
 Пересобрана по §13.7 шаг 7 и §17.3 п.2: одна таблица на все заведённые дефекты, от DEF-1 до
 DEF-73. Формулировки «как заведено» остаются в §9.2 (DEF-1…DEF-45), §13.5 (DEF-46/47),
@@ -2242,7 +2242,7 @@ DEF-73. Формулировки «как заведено» остаются в
 | DEF-12 | Ошибки валидации zod-формы нигде не показываются | P1 | S9-4, S9-5, S9-6, S9-7, S10-4 | FIXED — новый, §29.1 (причина — нативная HTML5-валидация `input[type=number][min]`) |
 | DEF-13 | Диалог редактирования фида не закрывается после сохранения и висит поверх страницы | P1 | S9-3, S13-5 | НЕ ВОСПРОИЗВОДИТСЯ — 4 харнесса 30.11 (§29.2); следы соответствуют фоновой вкладке с приостановленными анимациями |
 | DEF-15 | Битый XML считается успешной загрузкой: фид выглядит здоровым | P2 | S5-3, S9-1 | FAIL |
-| DEF-16 | Текст ошибки загрузки фида не приходит с бэкенда → UI показывает заглушку | P2 | S5-4, S9-1 | FAIL |
+| DEF-16 | Текст ошибки загрузки фида не приходит с бэкенда → UI показывает заглушку | P2 | S5-4, S9-1 | FIXED — 03.12, §39.3 (`FeedFailure` даёт код и непустое сообщение из цепочки причин, DTO и `lastErrorMessage` заполнены, тост и тултип показывают причину) |
 | DEF-17 | Для записи без описания панель остаётся пустой (текста нет) | P3 | S4-2 | FAIL |
 | DEF-18 | Ссылки внутри описания не получают rel/target | P3 | S17-2, S3-11 | FAIL |
 | DEF-19 | Дедупликация записей по link, а не по guid: записи с одинаковой ссылкой теряются | P2 | OBS-1, S5-2 | FAIL |
@@ -2305,17 +2305,17 @@ DEF-73. Формулировки «как заведено» остаются в
 
 | Приоритет / статус | P0 | P1 | P2 | P3 | итого |
 |---|---|---|---|---|---|
-| FIXED | 1 | 5 | 21 | 11 | 38 |
+| FIXED | 1 | 5 | 22 | 11 | 39 |
 | OPEN | 0 | 0 | 0 | 0 | 0 |
-| FAIL | 0 | 0 | 11 | 17 | 28 |
+| FAIL | 0 | 0 | 10 | 17 | 27 |
 | не воспроизводится | 0 | 1 | 2 | 1 | 4 |
 | кандидат | 0 | 0 | 0 | 1 | 1 |
 | **всего** | 1 | 6 | 34 | 30 | **71** |
 
-По стороне: **Backend** — DEF-19, DEF-27, DEF-29, DEF-30, DEF-33, DEF-44, DEF-62, DEF-63,
-DEF-64 (9); **расширение `rss-chrome`** — DEF-65…DEF-69 (5); **зависимость** — DEF-47
+По стороне: **Backend** — DEF-16, DEF-19, DEF-27, DEF-29, DEF-30, DEF-33, DEF-44, DEF-62, DEF-63,
+DEF-64 (10); **расширение `rss-chrome`** — DEF-65…DEF-69 (5); **зависимость** — DEF-47
 (leo-query, обходной guard в `main.tsx`); **остальные** — фронтенд/браузер.
-Активных (FAIL + OPEN + кандидат) — 29 (до §38 было 30), **P1 среди них нет**: DEF-35, DEF-38 и DEF-40 закрыты
+Активных (FAIL + OPEN + кандидат) — 28 (до §38 было 30), **P1 среди них нет**: DEF-35, DEF-38 и DEF-40 закрыты
 30.11 ночью вместе с DEF-37, DEF-39, DEF-72 и DEF-47 (§30). DEF-12 и DEF-71 закрыты там же
 поздно вечером (§29), DEF-13 переведён в «не воспроизводится». 01.12 к закрытым добавились
 **DEF-36** (правка §31.2) и **DEF-41** (guard уже был в HEAD, §31.3), а **DEF-55** переведён
@@ -2328,7 +2328,10 @@ DEF-51, DEF-52, DEF-60**, в «не воспроизводится» перев�
 (контраст палитры). 03.12 закрыт **DEF-73** (§35) — найден в наблюдении §34.5, отмерян и закрыт
 в одном прогоне, поэтому в «активных» не побывал и число 32 не меняет. Там же 03.12 закрыт
 **DEF-7** (§36) — он как раз из активных, поэтому их стало 31. 03.12 закрыт **DEF-11** (§37) —
-их стало 30. 03.12 закрыт **DEF-3** (§38) — их стало 29.
+их стало 30. 03.12 закрыт **DEF-3** (§38) — их стало 29. 03.12 закрыт **DEF-16** (§39) — первый
+в журнале дефект, у которого корень в бэкенде, а не во фронтенде: `HttpClient` на сетевых сбоях
+бросает цепочку исключений с `getMessage() == null`, поэтому `e.getMessage()` и был той самой
+пустотой в DTO и в `lastErrorMessage`.
 
 ### 20.3. Что в таблице намеренно отсутствует
 
@@ -4498,3 +4501,92 @@ Element` обязательна — тесты шлют `fireEvent.keyDown(windo
 
 Активных стало 29: закрыт **DEF-3** (P2). По плану следующая — **DEF-26** (при ошибке сохранения
 форма откатывается к серверному значению, правка теряется), затем **DEF-24** (узкий экран).
+
+## 39. DEF-16 — текст ошибки загрузки фида не приходит с бэкенда (03.12.2026)
+
+### 39.1. Замер до правки
+
+Харнес `.e2e-fixtures/def16-feed-error-message.js`, счётчик `out/def16-feed-error-message-before.json`
+(HEAD, правки нет). Заводятся два временных фида в группе «Torrents» тем же путём, что и UI
+(цельный профиль → `POST /user-config/save`): `http://127.0.0.1:9/feed.xml` (порт отказывает) и
+`http://def16-no-such-host.invalid/feed.xml` (хост не резолвится) — разные причины, и после правки
+они должны различаться. Снимаются два слоя: **A** — DTO `POST /rss/refresh/{userId}/{rssUuid}` и поля
+здоровья из `GET /feeds/{userId}`; **B** — что реально видит пользователь на `/settings`: текст тоста
+и тултип бейджа статуса. Своя вкладка, `page.route`/CDP Fetch нет, профиль возвращается в `finally`.
+
+| Кейс | DTO refresh | `GET /feeds` | бейдж | тултип | тост |
+|---|---|---|---|---|---|
+| refused | `{ok:false, error:null}` | `lastErrorCode=FETCH_ERROR`, `lastErrorMessage=null`, `fetchFailureCount=1` | `Ошибка` | `2026-12-03T14:08:44.9762148` (дата вместо причины) | `HARNESS DEF-16 refused: ошибка.` |
+| dns | `{ok:false, error:null}` | `lastErrorCode=FETCH_ERROR`, `lastErrorMessage=null`, `fetchFailureCount=1` | `Ошибка` | `2026-12-03T14:08:44.9842154` | `HARNESS DEF-16 dns: ошибка.` |
+
+То есть DEF-16 подтверждён на обоих слоях: ни тост, ни тултип причины не показывают, а два разных
+сбоя выглядят одинаково (`FETCH_ERROR`). `uncaughtShown: 0`, после уборки `feedsAfter: 3`, `leftovers: 0`.
+
+### 39.2. Причина
+
+`RssLoaderService.loadRss` в catch писал `e.getMessage()`. На JDK 25 `java.net.http.HttpClient`
+при сетевом сбое бросает цепочку, у **всех** звеньев которой сообщение пустое — это проверено
+отдельным прогоном на живом JDK 25:
+
+```
+http://localhost:9/feed.xml            -> ConnectException | msg=null
+                                      -> ConnectException | msg=null
+                                      -> ClosedChannelException | msg=null
+http://no-such-host.invalid/feed.xml   -> ConnectException | msg=null
+                                      -> ConnectException | msg=null
+                                      -> UnresolvedAddressException | msg=null
+```
+
+Поэтому `lastErrorMessage` и `RssRefreshResultDto.error` получали `null`, и фронтенд честно
+показывал заглушку: `result.error ?? t("group.failed")` в `group-view.tsx` и
+`lastErrorMessage ?? lastErrorAt ?? t("health.lastFailed")` в тултипе. Отдельно: код причины был
+один на все случаи (`FETCH_ERROR`), потому что в catch не различались DNS, отказ порта, таймаут
+и разбор ответа.
+
+### 39.3. Правка
+
+| Файл | Правка |
+|---|---|
+| `rss-backend/.../service/FeedFailure.java` | новый record `(code, message)`: обходит всю цепочку причин и возвращает стабильный код (`DNS_ERROR`, `TIMEOUT`, `TLS_ERROR`, `PARSE_ERROR`, `CONNECT_ERROR`, `INVALID_URL`, `NETWORK_ERROR`, `HTTP_ERROR`, `FETCH_ERROR`) и человекочитаемое сообщение с хостом и портом; сообщение не бывает пустым — если вся цепочка без текста, берётся имя класса. Порядок проверок важен: `HttpClient` оборачивает настоящую причину в `ConnectException`, поэтому DNS и таймаут ищутся по всей цепочке, а не звено за звеном |
+| `rss-backend/.../service/RssLoaderService.java` | catch и ветка `status >= 400` работают через `FeedFailure`: в `recordFailure` и в `RssLoadResult.error` уходит код и непустое сообщение, в лог — `url [КОД] сообщение` плюс stacktrace |
+| `rss-frontend/src/features/settings/group-view.tsx` | тост: `result.error?.trim()` подставляется в новую строку `group.failedReason` (`{name}: {reason}`), заглушка `group.failed` осталась как фолбэк на случай пустого `error` |
+| `rss-frontend/src/shared/i18n/i18n.ts` | `group.failedReason` во всех семи словарях (en, ru, uk, pl, de, fr, es) |
+| `rss-frontend/src/test/setup.ts` | шим `ResizeObserver` (jsdom его не реализует, Radix-тултип измеряет контент перед показом) — по образцу уже имеющегося шима `scrollIntoView` |
+| `rss-backend/.../service/FeedFailureTest.java` | 13 тестов: цепочки с пустыми сообщениями (реальные для JDK 25), DNS/таймаут/TLS/разбор/битый URL/прочее `IOException`, `HTTP 503`, непустое сообщение при полностью безымянной цепочке, сохранение исходного текста для неизвестных сбоев, хост+порт, отсутствующий URL |
+| `rss-backend/.../service/RssLoaderServiceTest.java` | прежний тест сетевого сбоя переведён на `NETWORK_ERROR`; новый `transportFailureWithoutAnyMessageStillReachesTheUi` — та же цепочка из 39.2, приходит через `RssLoadResult.error` непустой текст |
+| `rss-frontend/src/features/settings/group-view.test.tsx` | новый файл, 3 теста: причина из DTO попадает в тост, при пустом `error` остаётся заглушка, бейдж `Ошибка` показывает в тултипе сохранённую причину |
+| `.e2e-fixtures/def16-feed-error-message.js` | новый харнес (A — бэкенд, B — UI, всегда возвращает профиль целиком) |
+| `.e2e-fixtures/out/def16-feed-error-message-before.json` · `def16-feed-error-message.json` | счётчики: HEAD / после правки |
+
+### 39.4. Замер после правки
+
+Тот же харнес, счётчик `out/def16-feed-error-message.json`:
+
+| | до | после |
+|---|---|---|
+| refused: DTO `error` | `null` | **`Could not connect to 127.0.0.1:9`** |
+| refused: `lastErrorCode` / `lastErrorMessage` | `FETCH_ERROR` / `null` | **`CONNECT_ERROR` / `Could not connect to 127.0.0.1:9`** |
+| refused: тултип бейджа | дата `2026-12-03T14:08:44.9762148` | **`Could not connect to 127.0.0.1:9`** |
+| refused: тост | `HARNESS DEF-16 refused: ошибка.` | **`HARNESS DEF-16 refused: Could not connect to 127.0.0.1:9`** |
+| dns: DTO `error` | `null` | **`DNS lookup failed for def16-no-such-host.invalid`** |
+| dns: `lastErrorCode` / `lastErrorMessage` | `FETCH_ERROR` / `null` | **`DNS_ERROR` / `DNS lookup failed for def16-no-such-host.invalid`** |
+| dns: тултип бейджа | дата | **`DNS lookup failed for def16-no-such-host.invalid`** |
+| dns: тост | `HARNESS DEF-16 dns: ошибка.` | **`HARNESS DEF-16 dns: DNS lookup failed for def16-no-such-host.invalid`** |
+| два сбоя различимы между собой | нет (оба `FETCH_ERROR`) | **да (`CONNECT_ERROR` против `DNS_ERROR`)** |
+| `fetchFailureCount`, бейдж `Ошибка`, `uncaughtShown` | 1 / `Ошибка` / 0 | 1 / `Ошибка` / 0 — регрессии нет |
+| уборка | `feedsAfter: 3`, `leftovers: 0` | `feedsAfter: 3`, `leftovers: 0` |
+
+### 39.5. Ворота качества
+
+`npx tsc -b --pretty false` — чисто; `npx eslint .` — чисто; `npx vitest run` —
+**103 теста / 13 файлов** (было 100 / 12); `npm run build` — успешно. `mvn test` —
+**160 тестов** (было 146): +13 в `FeedFailureTest`, +1 в `RssLoaderServiceTest`.
+Тест `transportFailureWithoutAnyMessageStillReachesTheUi` на HEAD падает (в `error` приходит
+`null`), после правки проходит. `rss-chrome` `npm test` — 29, не затронут. Профиль возвращён к
+исходному (3 фида), временные фиды удалены.
+
+### 39.6. Что дальше
+
+Активных стало 28: закрыт **DEF-16** (P2). Рядом в том же пути лежит **DEF-15** (битый XML
+считается успехом: `ok:true`, `error:null`) — он остаётся следующим кандидатом в этой же области;
+по плану также **DEF-26** и **DEF-24**.
