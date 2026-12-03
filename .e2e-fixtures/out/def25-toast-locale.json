@@ -1,0 +1,70 @@
+{
+ "settingsBefore": {
+  "status": 200,
+  "language": "ru"
+ },
+ "A": {
+  "pick": {
+   "combo": 1,
+   "from": "RU",
+   "option": 1
+  },
+  "beforeSave": {
+   "htmlLang": "ru",
+   "stored": "ru",
+   "cardTitle": "Настройки пользователя"
+  },
+  "save": 1,
+  "toast": [
+   "Налаштування збережено."
+  ],
+  "afterSave": {
+   "htmlLang": "uk",
+   "stored": "uk",
+   "cardTitle": "Налаштування користувача"
+  },
+  "diag": {
+   "url": "/settings",
+   "dom": 278,
+   "heapMB": 36.8,
+   "dialogs": 0,
+   "reqs": 6,
+   "uncaught": 0,
+   "uncaughtShown": 0,
+   "errs": 0,
+   "at": "A-after-save"
+  },
+  "toastLater": [
+   "Налаштування збережено."
+  ]
+ },
+ "B": {
+  "pick": {
+   "combo": 1,
+   "from": "UK",
+   "option": 1
+  },
+  "save": 1,
+  "toast": [
+   "Не вдалося зберегти налаштування."
+  ],
+  "afterSave": {
+   "htmlLang": "uk",
+   "stored": "uk",
+   "cardTitle": "Налаштування користувача"
+  }
+ },
+ "restore": {
+  "status": 200,
+  "language": "ru"
+ },
+ "errs": [
+  "unhandled: Request failed with status code 500",
+  "unhandled: Request failed with status code 500",
+  "unhandled: Request failed with status code 500",
+  "unhandled: Request failed with status code 500",
+  "unhandled: Request failed with status code 500",
+  "unhandled: Request failed with status code 500"
+ ],
+ "finishedAt": "2026-12-03T18:28:40.163Z"
+}
