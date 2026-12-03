@@ -1,0 +1,139 @@
+{
+ "serverBefore": {
+  "status": 200,
+  "ttl": 7,
+  "rowHeadlines": 72
+ },
+ "A_loaded": {
+  "ttl": "7",
+  "rowHeadlines": "72",
+  "dirtyLabel": false,
+  "saveDisabled": true,
+  "savingText": false,
+  "toasts": [],
+  "puts": 0,
+  "gets": 1,
+  "putStatuses": [],
+  "uncaughtShown": 0
+ },
+ "B_edited": {
+  "ttl": "9",
+  "rowHeadlines": "96",
+  "dirtyLabel": true,
+  "saveDisabled": false,
+  "savingText": false,
+  "toasts": [],
+  "puts": 0,
+  "gets": 1,
+  "putStatuses": [],
+  "uncaughtShown": 0
+ },
+ "C_timeline": [
+  {
+   "atMs": 400,
+   "ttl": "7",
+   "rowHeadlines": "72",
+   "dirtyLabel": false,
+   "saveDisabled": true,
+   "toasts": [
+    "Не удалось сохранить настройки."
+   ],
+   "puts": 1,
+   "gets": 2
+  },
+  {
+   "atMs": 1200,
+   "ttl": "7",
+   "rowHeadlines": "72",
+   "dirtyLabel": false,
+   "saveDisabled": true,
+   "toasts": [
+    "Не удалось сохранить настройки."
+   ],
+   "puts": 1,
+   "gets": 2
+  },
+  {
+   "atMs": 2400,
+   "ttl": "7",
+   "rowHeadlines": "72",
+   "dirtyLabel": false,
+   "saveDisabled": true,
+   "toasts": [
+    "Не удалось сохранить настройки."
+   ],
+   "puts": 1,
+   "gets": 2
+  }
+ ],
+ "C_afterError": {
+  "atMs": 2400,
+  "ttl": "7",
+  "rowHeadlines": "72",
+  "dirtyLabel": false,
+  "saveDisabled": true,
+  "savingText": false,
+  "toasts": [
+   "Не удалось сохранить настройки."
+  ],
+  "puts": 1,
+  "gets": 2,
+  "putStatuses": [
+   500
+  ],
+  "uncaughtShown": 0
+ },
+ "D_buttonEnabled": false,
+ "D_editLost": true,
+ "D_retry": {
+  "ttl": "9",
+  "rowHeadlines": "96",
+  "dirtyLabel": false,
+  "saveDisabled": true,
+  "savingText": false,
+  "toasts": [
+   "Настройки сохранены."
+  ],
+  "puts": 2,
+  "gets": 3,
+  "putStatuses": [
+   500,
+   200
+  ],
+  "uncaughtShown": 0
+ },
+ "E_serverAfter": {
+  "status": 200,
+  "ttl": 9,
+  "rowHeadlines": 96
+ },
+ "diag": {
+  "url": "/settings",
+  "dom": 278,
+  "heapMB": 33.8,
+  "dialogs": 0,
+  "reqs": 8,
+  "uncaught": 6,
+  "uncaughtShown": 0,
+  "errs": 7,
+  "at": "end"
+ },
+ "restored": {
+  "status": 200
+ },
+ "verdict": {
+  "editKeptAfterError": false,
+  "stillDirtyAfterError": false,
+  "saveEnabledAfterError": false,
+  "errorToastShown": true,
+  "noSavingStateAfterError": true,
+  "refetchAfterError": true,
+  "retryButtonEnabled": false,
+  "editLostBeforeRetry": true,
+  "retrySentPut": true,
+  "retryPersisted": true,
+  "cleanAfterSuccess": true,
+  "noUncaught": true
+ },
+ "finishedAt": "2026-12-03T14:06:26.461Z"
+}

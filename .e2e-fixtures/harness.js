@@ -30,6 +30,7 @@ const OUT = path.join(__dirname, "out");
  * Патч внутри страницы. Конфиг `sessionStorage.__mock`:
  *   logOnly: true            — ничего не подменять, только писать полный лог запросов
  *   statuses: {rx: 500}      — подменить HTTP-статус запросов, чей путь matches rx
+ *                              (можно ограничить методом: `"PUT /rx": 500`)
  *   delays:   {rx: 3000}     — задержка ответа (реального или подменённого)
  *   hang:     rx             — запросы, matching rx, никогда не отвечают
  *   abort:    rx             — запросы, matching rx, падают с network error
@@ -43,10 +44,20 @@ const installPatch = () => {
         try { return JSON.parse(sessionStorage.getItem("__mock") || "{}"); } catch { return {}; }
     };
     const st = window.__h = { reqs: [], errs: [], uncaught: 0, uncaughtShown: 0, marks: [] };
-    const pick = (key, p) => {
+    const pick = (key, p, method) => {
         const c = cfg()[key];
         if (!c) return undefined;
-        for (const rx of Object.keys(c)) if (new RegExp(rx).test(p)) return c[rx];
+        for (const rx of Object.keys(c)) {
+            // Ключ может быть ограничен методом: "PUT ^/user-config/\d+/settings$" — иначе
+            // заглушка на PUT затыкает и GET того же пути (DEF-26).
+            const byMethod = /^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+([\s\S]*)$/.exec(rx);
+            if (byMethod) {
+                if (byMethod[1] !== method) continue;
+                if (new RegExp(byMethod[2]).test(p)) return c[rx];
+            } else if (new RegExp(rx).test(p)) {
+                return c[rx];
+            }
+        }
         return undefined;
     };
     const rxOf = (key) => { const v = cfg()[key]; return v && new RegExp(v); };
@@ -100,8 +111,8 @@ const installPatch = () => {
     XMLHttpRequest.prototype.send = function (...args) {
         const h = this.__h;
         if (!h) return RealSend.apply(this, args);
-        const status = pick("statuses", h.p);
-        const delay = pick("delays", h.p);
+        const status = pick("statuses", h.p, h.m);
+        const delay = pick("delays", h.p, h.m);
         const hang = rxOf("hang") && rxOf("hang").test(h.p);
         const abort = rxOf("abort") && rxOf("abort").test(h.p);
         const record = (s, bytes) => st.reqs.push({ m: h.m, p: h.p, s, bytes, t: Math.round(performance.now()) });
@@ -148,7 +159,7 @@ const installPatch = () => {
     window.fetch = async (input, init) => {
         const m = ((init && init.method) || (input && input.method) || "GET").toUpperCase();
         const p = label(typeof input === "string" ? input : input.url);
-        const status = pick("statuses", p);
+        const status = pick("statuses", p, m);
         const rec = (s, bytes) => st.reqs.push({ m, p, s, bytes, t: Math.round(performance.now()) });
         if (status !== undefined) {
             rec(status, 0);
