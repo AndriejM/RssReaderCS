@@ -1,0 +1,56 @@
+{
+ "runId": "mx7y2gin",
+ "cases": [
+  {
+   "key": "A1 (40 item, разные guid, один link)",
+   "status": 200,
+   "ok": true,
+   "busy": false,
+   "error": null,
+   "seen": 40,
+   "added": 40,
+   "skipped": 0,
+   "stored": 40
+  },
+  {
+   "key": "A2 (тот же фид повторно — дедуп по guid обязан работать)",
+   "status": 200,
+   "ok": true,
+   "busy": false,
+   "error": null,
+   "seen": 40,
+   "added": 0,
+   "skipped": 40,
+   "stored": 40
+  },
+  {
+   "key": "C1 (контроль: те же guid, уникальные link)",
+   "status": 200,
+   "ok": true,
+   "busy": false,
+   "error": null,
+   "seen": 40,
+   "added": 40,
+   "skipped": 0,
+   "stored": 40
+  }
+ ],
+ "saveStatus": 200,
+ "ui": {
+  "optionsTotal": 349,
+  "def19A": 40,
+  "def19C": 40
+ },
+ "diag": {
+  "url": "/rss-list",
+  "dom": 1897
+ },
+ "cleanup": {
+  "itemsMarkedRead": 80,
+  "itemsLeft": 0,
+  "leftovers": 0,
+  "unreadBefore": 269,
+  "unreadAfter": 269
+ },
+ "finishedAt": "2026-12-03T19:25:13.262Z"
+}
