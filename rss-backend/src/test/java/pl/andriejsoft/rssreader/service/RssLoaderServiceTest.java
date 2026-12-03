@@ -15,6 +15,7 @@ import static org.mockito.Mockito.when;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
+import java.net.ConnectException;
 import java.net.http.HttpClient;
 import java.net.http.HttpHeaders;
 import java.net.http.HttpRequest;
@@ -319,8 +320,29 @@ class RssLoaderServiceTest {
     RssLoadResult result = service.loadRss(USER_ID, GROUP_UUID, rss);
 
     assertThat(result.isOk()).isFalse();
-    assertThat(result.getError()).isEqualTo("connection reset");
-    verify(feedHealthService).recordFailure(USER_ID, "rss-1", "FETCH_ERROR", "connection reset");
+    assertThat(result.getError()).contains("connection reset");
+    verify(feedHealthService).recordFailure(eq(USER_ID), eq("rss-1"), eq(FeedFailure.NETWORK_ERROR),
+        eq(result.getError()));
+  }
+
+  @Test
+  void transportFailureWithoutAnyMessageStillReachesTheUi() throws Exception {
+    // DEF-16: на отказанном порту HttpClient кидает цепочку, у всех звеньев которой
+    // getMessage() == null. Раньше в DTO и в lastErrorMessage уходила пустота.
+    ConnectException failure = new ConnectException();
+    ConnectException middle = new ConnectException();
+    middle.initCause(new java.nio.channels.ClosedChannelException());
+    failure.initCause(middle);
+    when(httpClient.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class)))
+        .thenThrow(new RuntimeException(failure));
+
+    RssLoadResult result = service.loadRss(USER_ID, GROUP_UUID, rss);
+
+    assertThat(result.isOk()).isFalse();
+    assertThat(result.getError()).isNotBlank();
+    assertThat(result.getError()).contains("Could not connect to example.com");
+    verify(feedHealthService).recordFailure(USER_ID, "rss-1", FeedFailure.CONNECT_ERROR,
+        result.getError());
   }
 
   @Test
