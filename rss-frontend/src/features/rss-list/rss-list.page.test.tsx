@@ -132,6 +132,9 @@ function renderPage() {
 beforeEach(() => {
   vi.clearAllMocks();
   localStorage.clear();
+  // Фейковые поповеры (DEF-11) вешаются на body мимо монтирования — снимать их нужно
+  // и после упавшего теста, иначе они переходят в следующий.
+  document.querySelectorAll("[data-h-test-popover]").forEach((n) => n.remove());
 
   useRssListAllStore.setState({ userId: 1 });
   useRssListAllStore.getState().getRssList.setValue(items);
@@ -197,6 +200,50 @@ describe("reader page", () => {
 
     await waitFor(() => expect(api.markRssRead).toHaveBeenCalledWith(2));
     expect(api.markRssUnread).not.toHaveBeenCalled();
+  });
+
+  // DEF-11: содержимое поповера (селектор пользователя, диалог) живёт порталом вне шелла,
+  // и пока фокус там, клавиатура принадлежит поповеру. Собственный список читалки —
+  // role=listbox без data-state, поэтому он под этот признак не попадает (см. тест выше).
+  function mountPopover() {
+    const content = document.createElement("div");
+    content.dataset.hTestPopover = "1";
+    content.setAttribute("role", "listbox");
+    content.setAttribute("data-state", "open");
+    const option = document.createElement("div");
+    option.setAttribute("role", "option");
+    option.textContent = "DEFAULT";
+    content.appendChild(option);
+    document.body.appendChild(content);
+    return option;
+  }
+
+  it("keeps reader hotkeys silent while a popover owns the keyboard", async () => {
+    renderPage();
+    await screen.findByText("Beta story");
+    const option = mountPopover();
+    const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
+
+    fireEvent.keyDown(option, { key: "Enter", code: "Enter" });
+    fireEvent.keyDown(option, { key: "ArrowDown", code: "ArrowDown" });
+    fireEvent.keyDown(option, { key: "m", code: "KeyM" });
+
+    expect(openSpy).not.toHaveBeenCalled();
+    expect(api.markRssRead).not.toHaveBeenCalled();
+    expect(screen.getByText("Beta story").closest('[role="option"]')).toHaveAttribute("aria-selected", "true");
+    openSpy.mockRestore();
+  });
+
+  it("does not steal focus from an open popover on Escape", async () => {
+    renderPage();
+    await screen.findByText("Beta story");
+    const option = mountPopover();
+    option.tabIndex = -1;
+    option.focus();
+
+    fireEvent.keyDown(option, { key: "Escape", code: "Escape" });
+
+    expect(document.activeElement).toBe(option);
   });
 
   it("marks a read item unread via the content button", async () => {
