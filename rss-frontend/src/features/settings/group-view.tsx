@@ -119,7 +119,12 @@ export function GroupView(props: GroupViewProps) {
       } else if (result.busy) {
         toast.warning(t("group.busy", {name: rssConfig.name}));
       } else if (!result.ok) {
-        toast.error(result.error ?? t("group.failed", {name: rssConfig.name}));
+        // DEF-16: бэкенд теперь всегда отдаёт причину (раньше error был null и оставалась
+        // заглушка group.failed). Имя фида держим в подписи — без него тост непонятно о чём.
+        const reason = result.error?.trim();
+        toast.error(reason
+          ? t("group.failedReason", { name: rssConfig.name, reason })
+          : t("group.failed", { name: rssConfig.name }));
       } else {
         toast.success(t("group.refreshed", {name: rssConfig.name, added: result.added}) + (result.notModified ? t("group.notModified") : ""));
       }
