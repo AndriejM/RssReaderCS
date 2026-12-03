@@ -1,0 +1,118 @@
+{
+ "storedBefore": "dark",
+ "A_mountLight": {
+  "htmlClass": "light",
+  "hasLight": true,
+  "hasDark": false,
+  "bothClasses": false,
+  "stored": "system",
+  "osDark": false,
+  "reqs": 8,
+  "uncaughtShown": 0
+ },
+ "A_osToDark": {
+  "changed": true,
+  "ms": 3,
+  "state": {
+   "htmlClass": "dark",
+   "hasLight": false,
+   "hasDark": true,
+   "bothClasses": false,
+   "stored": "system",
+   "osDark": true,
+   "reqs": 8,
+   "uncaughtShown": 0
+  }
+ },
+ "A_osBackToLight": {
+  "changed": true,
+  "ms": 10,
+  "state": {
+   "htmlClass": "light",
+   "hasLight": true,
+   "hasDark": false,
+   "bothClasses": false,
+   "stored": "system",
+   "osDark": false,
+   "reqs": 8,
+   "uncaughtShown": 0
+  }
+ },
+ "B_mountExplicitLight": {
+  "htmlClass": "light",
+  "hasLight": true,
+  "hasDark": false,
+  "bothClasses": false,
+  "stored": "light",
+  "osDark": false,
+  "reqs": 8,
+  "uncaughtShown": 0
+ },
+ "B_explicitLightIgnoresOs": {
+  "changed": false,
+  "ms": 1513,
+  "state": {
+   "htmlClass": "light",
+   "hasLight": true,
+   "hasDark": false,
+   "bothClasses": false,
+   "stored": "light",
+   "osDark": true,
+   "reqs": 8,
+   "uncaughtShown": 0
+  }
+ },
+ "C_systemColdAtDark": {
+  "htmlClass": "dark",
+  "hasLight": false,
+  "hasDark": true,
+  "bothClasses": false,
+  "stored": "system",
+  "osDark": true,
+  "reqs": 8,
+  "uncaughtShown": 0
+ },
+ "D_mountExplicitLight": {
+  "htmlClass": "light",
+  "hasLight": true,
+  "hasDark": false,
+  "bothClasses": false,
+  "stored": "light",
+  "osDark": false,
+  "reqs": 8,
+  "uncaughtShown": 0
+ },
+ "D_backToSystem": {
+  "changed": true,
+  "ms": 0,
+  "state": {
+   "htmlClass": "dark",
+   "hasLight": false,
+   "hasDark": true,
+   "bothClasses": false,
+   "stored": "light",
+   "osDark": true,
+   "reqs": 8,
+   "uncaughtShown": 0
+  }
+ },
+ "E_afterOsLight": {
+  "htmlClass": "light",
+  "hasLight": true,
+  "hasDark": false,
+  "bothClasses": false,
+  "stored": "light",
+  "osDark": false,
+  "reqs": 8,
+  "uncaughtShown": 0
+ },
+ "E_storageUnchanged": true,
+ "verdict": {
+  "systemFollowsOs": true,
+  "explicitThemeStays": true,
+  "systemResolvesOnMount": true,
+  "backToSystemFollowsOs": true,
+  "noDoubleClass": true
+ },
+ "finishedAt": "2026-12-03T12:48:15.556Z"
+}
