@@ -1,0 +1,389 @@
+{
+ "wide": {
+  "vw": 1954,
+  "layout": "three",
+  "feedsW": 376,
+  "headlinesW": 420,
+  "contentW": 1135,
+  "rootScrollW": 1939,
+  "rootClientW": 1939,
+  "rootOverflowX": "auto",
+  "docScrollW": 1939,
+  "bodyScrollW": 1939,
+  "docOverflowX": "visible",
+  "comboRight": 1883,
+  "comboVisible": true,
+  "headerW": 1939,
+  "headerBottom": 52,
+  "docScrollH": 1154,
+  "innerH": 1102,
+  "offenders": [],
+  "htmlKids": [
+   {
+    "tag": "head",
+    "testid": null,
+    "w": 0,
+    "right": 0,
+    "scrollW": 0,
+    "pos": "static"
+   },
+   {
+    "tag": "body",
+    "testid": null,
+    "w": 1939,
+    "right": 1939,
+    "scrollW": 1939,
+    "pos": "static"
+   }
+  ],
+  "bodyKids": [
+   {
+    "tag": "div",
+    "testid": null,
+    "w": 1939,
+    "right": 1939,
+    "scrollW": 1939,
+    "pos": "static"
+   },
+   {
+    "tag": "script",
+    "testid": null,
+    "w": 0,
+    "right": 0,
+    "scrollW": 0,
+    "pos": "static"
+   }
+  ]
+ },
+ "narrow": {
+  "vw": 375,
+  "layout": "three",
+  "feedsW": 376,
+  "headlinesW": 420,
+  "contentW": 240,
+  "rootScrollW": 1044,
+  "rootClientW": 361,
+  "rootOverflowX": "auto",
+  "docScrollW": 360,
+  "bodyScrollW": 361,
+  "docOverflowX": "visible",
+  "comboRight": 188,
+  "comboVisible": true,
+  "headerW": 361,
+  "headerBottom": 104,
+  "docScrollH": 771,
+  "innerH": 667,
+  "offenders": [
+   {
+    "tag": "aside",
+    "testid": null,
+    "id": "reader-feeds-pane",
+    "cls": "flex shrink-0 flex-col border-r",
+    "w": 376,
+    "right": 376,
+    "pos": "static",
+    "clippedBy": "reader-root"
+   },
+   {
+    "tag": "div",
+    "testid": null,
+    "id": null,
+    "cls": "w-1 shrink-0 cursor-col-resize bg-border hover:bg-primary/40 focus-visible:bg-primary/60 f",
+    "w": 4,
+    "right": 380,
+    "pos": "static",
+    "clippedBy": "reader-root"
+   },
+   {
+    "tag": "aside",
+    "testid": null,
+    "id": "reader-headlines-pane",
+    "cls": "flex shrink-0 flex-col border-r",
+    "w": 420,
+    "right": 800,
+    "pos": "static",
+    "clippedBy": "reader-root"
+   },
+   {
+    "tag": "div",
+    "testid": null,
+    "id": null,
+    "cls": "flex gap-2 border-b p-2",
+    "w": 419,
+    "right": 799,
+    "pos": "static",
+    "clippedBy": "reader-root"
+   },
+   {
+    "tag": "input",
+    "testid": null,
+    "id": null,
+    "cls": "file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text",
+    "w": 324,
+    "right": 712,
+    "pos": "static",
+    "clippedBy": "reader-root"
+   },
+   {
+    "tag": "button",
+    "testid": null,
+    "id": null,
+    "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-me",
+    "w": 32,
+    "right": 752,
+    "pos": "static",
+    "clippedBy": "reader-root"
+   },
+   {
+    "tag": "svg",
+    "testid": null,
+    "id": null,
+    "cls": "lucide lucide-refresh-cw",
+    "w": 16,
+    "right": 744,
+    "pos": "static",
+    "clippedBy": "reader-root"
+   },
+   {
+    "tag": "path",
+    "testid": null,
+    "id": null,
+    "cls": "",
+    "w": 12,
+    "right": 742,
+    "pos": "static",
+    "clippedBy": "svg"
+   }
+  ],
+  "htmlKids": [
+   {
+    "tag": "head",
+    "testid": null,
+    "w": 0,
+    "right": 0,
+    "scrollW": 0,
+    "pos": "static"
+   },
+   {
+    "tag": "body",
+    "testid": null,
+    "w": 361,
+    "right": 361,
+    "scrollW": 361,
+    "pos": "static"
+   }
+  ],
+  "bodyKids": [
+   {
+    "tag": "div",
+    "testid": null,
+    "w": 361,
+    "right": 361,
+    "scrollW": 361,
+    "pos": "static"
+   },
+   {
+    "tag": "script",
+    "testid": null,
+    "w": 0,
+    "right": 0,
+    "scrollW": 0,
+    "pos": "static"
+   }
+  ]
+ },
+ "narrowReloaded": {
+  "vw": 375,
+  "layout": "three",
+  "feedsW": 160,
+  "headlinesW": 240,
+  "contentW": 240,
+  "rootScrollW": 648,
+  "rootClientW": 361,
+  "rootOverflowX": "auto",
+  "docScrollW": 360,
+  "bodyScrollW": 361,
+  "docOverflowX": "visible",
+  "comboRight": 188,
+  "comboVisible": true,
+  "headerW": 361,
+  "headerBottom": 104,
+  "docScrollH": 771,
+  "innerH": 667,
+  "offenders": [
+   {
+    "tag": "aside",
+    "testid": null,
+    "id": "reader-headlines-pane",
+    "cls": "flex shrink-0 flex-col border-r",
+    "w": 240,
+    "right": 404,
+    "pos": "static",
+    "clippedBy": "reader-root"
+   },
+   {
+    "tag": "div",
+    "testid": null,
+    "id": null,
+    "cls": "flex gap-2 border-b p-2",
+    "w": 239,
+    "right": 403,
+    "pos": "static",
+    "clippedBy": "reader-root"
+   },
+   {
+    "tag": "button",
+    "testid": null,
+    "id": null,
+    "cls": "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-a",
+    "w": 31,
+    "right": 395,
+    "pos": "static",
+    "clippedBy": "reader-root"
+   },
+   {
+    "tag": "div",
+    "testid": null,
+    "id": null,
+    "cls": "flex items-center gap-1 border-b px-2 py-1",
+    "w": 239,
+    "right": 403,
+    "pos": "static",
+    "clippedBy": "reader-root"
+   },
+   {
+    "tag": "span",
+    "testid": null,
+    "id": null,
+    "cls": "ml-auto text-xs text-muted-foreground",
+    "w": 181,
+    "right": 395,
+    "pos": "static",
+    "clippedBy": "reader-root"
+   },
+   {
+    "tag": "div",
+    "testid": null,
+    "id": null,
+    "cls": "grow overflow-y-auto",
+    "w": 239,
+    "right": 403,
+    "pos": "static",
+    "clippedBy": "reader-root"
+   },
+   {
+    "tag": "button",
+    "testid": null,
+    "id": null,
+    "cls": "flex w-full gap-2 border-b px-3 py-2 text-left hover:bg-accent font-medium",
+    "w": 225,
+    "right": 389,
+    "pos": "static",
+    "clippedBy": "div"
+   },
+   {
+    "tag": "span",
+    "testid": null,
+    "id": null,
+    "cls": "min-w-0 grow",
+    "w": 177,
+    "right": 377,
+    "pos": "static",
+    "clippedBy": "div"
+   }
+  ],
+  "htmlKids": [
+   {
+    "tag": "head",
+    "testid": null,
+    "w": 0,
+    "right": 0,
+    "scrollW": 0,
+    "pos": "static"
+   },
+   {
+    "tag": "body",
+    "testid": null,
+    "w": 361,
+    "right": 361,
+    "scrollW": 361,
+    "pos": "static"
+   }
+  ],
+  "bodyKids": [
+   {
+    "tag": "div",
+    "testid": null,
+    "w": 361,
+    "right": 361,
+    "scrollW": 361,
+    "pos": "static"
+   },
+   {
+    "tag": "script",
+    "testid": null,
+    "w": 0,
+    "right": 0,
+    "scrollW": 0,
+    "pos": "static"
+   }
+  ]
+ },
+ "restored": {
+  "vw": 1954,
+  "layout": "three",
+  "feedsW": 160,
+  "headlinesW": 240,
+  "contentW": 1531,
+  "rootScrollW": 1939,
+  "rootClientW": 1939,
+  "rootOverflowX": "auto",
+  "docScrollW": 1939,
+  "bodyScrollW": 1939,
+  "docOverflowX": "visible",
+  "comboRight": 1883,
+  "comboVisible": true,
+  "headerW": 1939,
+  "headerBottom": 52,
+  "docScrollH": 1154,
+  "innerH": 1102,
+  "offenders": [],
+  "htmlKids": [
+   {
+    "tag": "head",
+    "testid": null,
+    "w": 0,
+    "right": 0,
+    "scrollW": 0,
+    "pos": "static"
+   },
+   {
+    "tag": "body",
+    "testid": null,
+    "w": 1939,
+    "right": 1939,
+    "scrollW": 1939,
+    "pos": "static"
+   }
+  ],
+  "bodyKids": [
+   {
+    "tag": "div",
+    "testid": null,
+    "w": 1939,
+    "right": 1939,
+    "scrollW": 1939,
+    "pos": "static"
+   },
+   {
+    "tag": "script",
+    "testid": null,
+    "w": 0,
+    "right": 0,
+    "scrollW": 0,
+    "pos": "static"
+   }
+  ]
+ },
+ "finishedAt": "2026-12-03T16:55:27.188Z"
+}
