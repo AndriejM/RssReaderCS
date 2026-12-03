@@ -33,17 +33,24 @@ export function ThemeProvider({
 
     root.classList.remove("light", "dark")
 
-    if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-          .matches
-          ? "dark"
-          : "light"
-
-      root.classList.add(systemTheme)
+    if (theme !== "system") {
+      root.classList.add(theme)
       return
     }
 
-    root.classList.add(theme)
+    // "system" is not a one-shot value: the OS scheme can change while the app is open,
+    // and the page has to follow it without a reload (DEF-3). Resolving `.matches` once
+    // on mount left <html> on the old scheme until the next reload.
+    const media = window.matchMedia("(prefers-color-scheme: dark)")
+    const applySystemTheme = () => {
+      root.classList.remove("light", "dark")
+      root.classList.add(media.matches ? "dark" : "light")
+    }
+
+    applySystemTheme()
+    media.addEventListener("change", applySystemTheme)
+
+    return () => media.removeEventListener("change", applySystemTheme)
   }, [theme])
 
   useEffect(() => {
