@@ -19,6 +19,14 @@ if (!globalThis.ResizeObserver) {
   globalThis.ResizeObserver = ResizeObserverShim as unknown as typeof ResizeObserver;
 }
 
+// jsdom implements no Pointer Capture API, and Radix Select reads
+// target.hasPointerCapture on every pointer event it routes (DEF-25 tests).
+if (!Element.prototype.hasPointerCapture) {
+  Element.prototype.hasPointerCapture = () => false;
+  Element.prototype.setPointerCapture = () => {};
+  Element.prototype.releasePointerCapture = () => {};
+}
+
 afterEach(() => {
   cleanup();
   document.title = "RssReader";
