@@ -1,0 +1,305 @@
+{
+ "appConfigBefore": {
+  "defaultUserId": 1,
+  "isSetClickedRssToRead": true
+ },
+ "unreadBefore": {
+  "unread": 190
+ },
+ "unreadIdsBefore": 190,
+ "tabsExtraStart": 0,
+ "A_closed_before": {
+  "readerOptions": 124,
+  "readerSelIdx": 4,
+  "selectOpen": false,
+  "activeTag": "button",
+  "activeRole": "option",
+  "activeInPopover": false,
+  "dom": 761,
+  "uncaughtShown": 0
+ },
+ "A_closed": [
+  {
+   "key": "ArrowDown",
+   "hotkeyFired": true,
+   "newTabs": 0,
+   "selIdx": "4→0",
+   "selectStillOpen": false,
+   "activeRole": "option",
+   "activeInPopover": false
+  },
+  {
+   "key": "ArrowUp",
+   "hotkeyFired": true,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": false,
+   "activeRole": "option",
+   "activeInPopover": false
+  },
+  {
+   "key": "Home",
+   "hotkeyFired": true,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": false,
+   "activeRole": "option",
+   "activeInPopover": false
+  },
+  {
+   "key": "End",
+   "hotkeyFired": true,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": false,
+   "activeRole": null,
+   "activeInPopover": false
+  },
+  {
+   "key": "PageDown",
+   "hotkeyFired": true,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": false,
+   "activeRole": "option",
+   "activeInPopover": false
+  },
+  {
+   "key": "j",
+   "hotkeyFired": true,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": false,
+   "activeRole": "option",
+   "activeInPopover": false
+  },
+  {
+   "key": "k",
+   "hotkeyFired": false,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": false,
+   "activeRole": "option",
+   "activeInPopover": false
+  }
+ ],
+ "B_open_before": {
+  "readerOptions": 117,
+  "readerSelIdx": 0,
+  "selectOpen": true,
+  "activeTag": "div",
+  "activeRole": "option",
+  "activeInPopover": true,
+  "dom": 739,
+  "uncaughtShown": 0
+ },
+ "B_tabsBefore": 0,
+ "B_unreadBefore": {
+  "unread": 183
+ },
+ "B_keys": [
+  {
+   "key": "ArrowDown",
+   "hotkeyFired": false,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": true,
+   "activeRole": "option",
+   "activeInPopover": true
+  },
+  {
+   "key": "ArrowUp",
+   "hotkeyFired": false,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": true,
+   "activeRole": "option",
+   "activeInPopover": true
+  },
+  {
+   "key": "Home",
+   "hotkeyFired": false,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": true,
+   "activeRole": "option",
+   "activeInPopover": true
+  },
+  {
+   "key": "End",
+   "hotkeyFired": false,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": true,
+   "activeRole": "option",
+   "activeInPopover": true
+  },
+  {
+   "key": "PageDown",
+   "hotkeyFired": false,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": true,
+   "activeRole": "option",
+   "activeInPopover": true
+  },
+  {
+   "key": "j",
+   "hotkeyFired": false,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": true,
+   "activeRole": "option",
+   "activeInPopover": true
+  },
+  {
+   "key": "k",
+   "hotkeyFired": false,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": true,
+   "activeRole": "option",
+   "activeInPopover": true
+  },
+  {
+   "key": "m",
+   "hotkeyFired": false,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": true,
+   "activeRole": "option",
+   "activeInPopover": true
+  },
+  {
+   "key": "u",
+   "hotkeyFired": false,
+   "newTabs": 0,
+   "selIdx": "0→0",
+   "selectStillOpen": true,
+   "activeRole": "option",
+   "activeInPopover": true
+  },
+  {
+   "key": "Enter",
+   "hotkeyFired": true,
+   "newTabs": 1,
+   "selIdx": "0→0",
+   "selectStillOpen": false,
+   "activeRole": "combobox",
+   "activeInPopover": false
+  }
+ ],
+ "unreadAfterKeys": {
+  "unread": 179
+ },
+ "newlyReadIds": [
+  520,
+  696,
+  690,
+  672,
+  670,
+  579,
+  668,
+  666,
+  550,
+  591,
+  664
+ ],
+ "newlyUnreadIds": [],
+ "C_open_before": {
+  "readerOptions": 113,
+  "readerSelIdx": 0,
+  "selectOpen": true,
+  "activeTag": "div",
+  "activeRole": "option",
+  "activeInPopover": true,
+  "dom": 709,
+  "uncaughtShown": 0
+ },
+ "C_afterSlash": {
+  "key": "/",
+  "hotkeyFired": false,
+  "newTabs": 0,
+  "selIdx": "0→0",
+  "selectStillOpen": true,
+  "activeRole": "option",
+  "activeInPopover": true
+ },
+ "C_afterEscape": {
+  "key": "Escape",
+  "hotkeyFired": true,
+  "newTabs": 0,
+  "selIdx": "0→0",
+  "selectStillOpen": true,
+  "activeRole": null,
+  "activeInPopover": false
+ },
+ "errs": [],
+ "tabsClosed": 1,
+ "readStatusRestored": [
+  {
+   "id": 520,
+   "to": "unread",
+   "status": 200
+  },
+  {
+   "id": 696,
+   "to": "unread",
+   "status": 200
+  },
+  {
+   "id": 690,
+   "to": "unread",
+   "status": 200
+  },
+  {
+   "id": 672,
+   "to": "unread",
+   "status": 200
+  },
+  {
+   "id": 670,
+   "to": "unread",
+   "status": 200
+  },
+  {
+   "id": 579,
+   "to": "unread",
+   "status": 200
+  },
+  {
+   "id": 668,
+   "to": "unread",
+   "status": 200
+  },
+  {
+   "id": 666,
+   "to": "unread",
+   "status": 200
+  },
+  {
+   "id": 550,
+   "to": "unread",
+   "status": 200
+  },
+  {
+   "id": 591,
+   "to": "unread",
+   "status": 200
+  },
+  {
+   "id": 664,
+   "to": "unread",
+   "status": 200
+  }
+ ],
+ "unreadAfterCleanup": {
+  "unread": 190
+ },
+ "appConfigRestored": {
+  "status": 200,
+  "defaultUserId": 1
+ },
+ "tabsExtraEnd": 0,
+ "finishedAt": "2026-12-03T11:47:20.799Z"
+}
