@@ -51,6 +51,19 @@ const FEEDS_PANE_ID = "reader-feeds-pane";
 const HEADLINES_PANE_ID = "reader-headlines-pane";
 const CONTENT_PANE_ID = "reader-content-pane";
 
+// DEF-11: содержимое поповера (селектор пользователя, диалог, меню) рендерится порталом
+// Radix вне шелла, и цель keydown внутри такого контейнера означает «клавиатура у поповера».
+// Собственный список читалки — role=listbox без data-state, поэтому он под селектор не
+// попадает: стрелки продолжают работать, пока фокус в ленте.
+const POPUP_SELECTOR = [
+    '[role="dialog"]',
+    '[role="alertdialog"]',
+    '[role="menu"]',
+    '[role="listbox"][data-state="open"]',
+    '[data-radix-select-viewport]',
+    '[data-radix-popper-content-wrapper]',
+].join(", ");
+
 const SHORTCUTS: {keys: string; label: string}[] = [
     {keys: "/", label: "Focus search"},
     {keys: "↓ / j", label: "Next headline"},
@@ -660,6 +673,12 @@ function RssListPage() {
         const handler = (event: KeyboardEvent) => {
             const target = event.target as HTMLElement | null;
             const typing = !!target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+
+            // DEF-11: пока клавиатура у поповера, читалка молчит целиком — и в Escape тоже:
+            // её собственный blur() снимал фокус с опции Radix, и селектор не закрывался.
+            if (target instanceof Element && target.closest(POPUP_SELECTOR)) {
+                return;
+            }
 
             if (event.key === 'Escape') {
                 const active = document.activeElement as HTMLElement | null;
