@@ -240,7 +240,7 @@ public class RssLoaderService {
       return false;
     }
 
-    if (exists(userId, rss.getUuid(), sourceId, link)) {
+    if (exists(userId, rss.getUuid(), sourceId)) {
       log.trace("Item {} is exists, skipped.", sourceId);
       return false;
     }
@@ -278,13 +278,16 @@ public class RssLoaderService {
     return true;
   }
 
-  private boolean exists(Long userId, String rssUuid, String sourceId, String link) {
-    if (StringUtils.hasText(sourceId)
-        && rssItemRepository.findByUserIdAndRssUuidAndSourceId(userId, rssUuid, sourceId).isPresent()) {
-      return true;
-    }
-    return StringUtils.hasText(link)
-        && rssItemRepository.findByUserIdAndRssUuidAndLink(userId, rssUuid, link).isPresent();
+  /**
+   * Дедупликация — только по {@code sourceId}. Ссылка на неё не тянет: у форума или
+   * рассылки десятки разных записей с одним и тем же {@code <link>}, и проверка по ссылке
+   * съедала все, кроме первой (DEF-19). Когда {@code <guid>} у записи нет, парсер делает
+   * идентификатором саму ссылку ({@link SourceIdType#LINK}), так что и этот случай закрыт
+   * поиском по {@code sourceId}.
+   */
+  private boolean exists(Long userId, String rssUuid, String sourceId) {
+    return StringUtils.hasText(sourceId)
+        && rssItemRepository.findByUserIdAndRssUuidAndSourceId(userId, rssUuid, sourceId).isPresent();
   }
 
   private LocalDateTime getPubDate(Item item) {

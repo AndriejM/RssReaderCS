@@ -20,8 +20,6 @@ public interface RssItemRepository extends CrudRepository<RssItem, Long> {
 
   Optional<RssItem> findByUserIdAndRssUuidAndSourceId(Long userId, String rssUuid, String sourceId);
 
-  Optional<RssItem> findByUserIdAndRssUuidAndLink(Long userId, String rssUuid, String link);
-
   long countByUserIdAndRssUuid(Long userId, String rssUuid);
 
   long countByUserId(Long userId);

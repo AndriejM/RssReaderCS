@@ -20,6 +20,11 @@ public class ReadMarkerService {
 
   private final ReadMarkerRepository readMarkerRepository;
 
+  /**
+   * Признак прочитанности тоже ищется только по {@code sourceId} (DEF-19). Ссылка
+   * подключается лишь тогда, когда она и есть идентификатор записи, — иначе одна
+   * прочитанная запись форума съедала бы всех её соседей с тем же {@code <link>}.
+   */
   public boolean isRead(Long userId, String sourceId, String link) {
     if (userId == null) {
       return false;
@@ -27,7 +32,12 @@ public class ReadMarkerService {
     if (StringUtils.hasText(sourceId) && readMarkerRepository.existsByUserIdAndSourceId(userId, sourceId)) {
       return true;
     }
-    return StringUtils.hasText(link) && readMarkerRepository.existsByUserIdAndLink(userId, link);
+    return isLinkTheIdentity(sourceId, link)
+        && readMarkerRepository.existsByUserIdAndLink(userId, link);
+  }
+
+  private boolean isLinkTheIdentity(String sourceId, String link) {
+    return StringUtils.hasText(link) && (!StringUtils.hasText(sourceId) || sourceId.equals(link));
   }
 
   @Transactional
@@ -62,7 +72,9 @@ public class ReadMarkerService {
     if (StringUtils.hasText(sourceId)) {
       readMarkerRepository.deleteByUserIdAndSourceId(userId, sourceId);
     }
-    if (StringUtils.hasText(link)) {
+    // По ссылке маркеры удаляются только когда ссылка и есть идентификатор: иначе
+    // «снять прочтение» с одной записи стирало бы маркеры всех соседей с тем же link.
+    if (isLinkTheIdentity(sourceId, link)) {
       readMarkerRepository.deleteByUserIdAndLink(userId, link);
     }
   }
