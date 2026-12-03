@@ -1,28 +1,62 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ThemeProvider } from "@/shared/ui/components/theme/theme-provider.tsx";
 import { useTheme } from "@/shared/ui/components/theme/theme-context";
 
 const STORAGE_KEY = "vite-ui-theme";
 
-// jsdom has no matchMedia, and the "system" theme asks for it.
+// jsdom has no matchMedia, and the "system" theme asks for it. The stub keeps the
+// listeners it was given, so a test can flip the OS scheme the way the browser does:
+// `matches` changes first, then the "change" event fires.
 function stubMatchMedia(matches: boolean) {
-  vi.stubGlobal("matchMedia", vi.fn().mockImplementation((query: string) => ({
+  const listeners = new Set<(event: { matches: boolean }) => void>();
+  const mql = {
     matches,
-    media: query,
+    media: "",
     onchange: null,
     addListener: vi.fn(),
     removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
+    addEventListener: vi.fn((_type: string, handler: (event: { matches: boolean }) => void) => {
+      listeners.add(handler);
+    }),
+    removeEventListener: vi.fn((_type: string, handler: (event: { matches: boolean }) => void) => {
+      listeners.delete(handler);
+    }),
     dispatchEvent: vi.fn(),
-  })));
+  };
+
+  vi.stubGlobal("matchMedia", vi.fn().mockImplementation((query: string) => {
+    mql.media = query;
+    return mql;
+  }));
+
+  return {
+    /** Меняет схему ОС и рассылает подписчикам событие `change`. */
+    setOsTheme(dark: boolean) {
+      mql.matches = dark;
+      act(() => {
+        for (const handler of listeners) handler({ matches: dark });
+      });
+    },
+    /** Сколько слушателей `change` осталось жива. */
+    get listenerCount() {
+      return listeners.size;
+    },
+  };
 }
 
 function Probe() {
-  const { theme } = useTheme();
-  return <div>{theme}</div>;
+  const { theme, setTheme } = useTheme();
+  return (
+    <div>
+      {theme}
+      <button type="button" onClick={() => setTheme("light")}>to-light</button>
+    </div>
+  );
 }
+
+/** Схема ОС по умолчанию; тесты, которым нужно её менять, берут контроллер отсюда. */
+let os: ReturnType<typeof stubMatchMedia>;
 
 function renderProvider() {
   return render(
@@ -35,7 +69,7 @@ function renderProvider() {
 beforeEach(() => {
   localStorage.clear();
   document.documentElement.className = "";
-  stubMatchMedia(false);
+  os = stubMatchMedia(false);
 });
 
 afterEach(() => {
@@ -84,5 +118,59 @@ describe("ThemeProvider", () => {
 
     expect(screen.getByText("light")).toBeInTheDocument();
     expect(document.documentElement.classList).toContain("light");
+  });
+
+  it("follows the OS scheme while the theme is system", () => {
+    localStorage.setItem(STORAGE_KEY, "system");
+    renderProvider();
+
+    expect(document.documentElement.classList).toContain("light");
+
+    os.setOsTheme(true);
+
+    expect(document.documentElement.classList).toContain("dark");
+    expect(document.documentElement.classList).not.toContain("light");
+
+    os.setOsTheme(false);
+
+    expect(document.documentElement.classList).toContain("light");
+    expect(document.documentElement.classList).not.toContain("dark");
+  });
+
+  it("ignores the OS scheme when the theme is explicit", () => {
+    localStorage.setItem(STORAGE_KEY, "light");
+    renderProvider();
+
+    os.setOsTheme(true);
+
+    expect(document.documentElement.classList).toContain("light");
+    expect(document.documentElement.classList).not.toContain("dark");
+  });
+
+  it("stops following the OS scheme once unmounted", () => {
+    localStorage.setItem(STORAGE_KEY, "system");
+    const { unmount } = renderProvider();
+
+    expect(os.listenerCount).toBe(1);
+    unmount();
+    expect(os.listenerCount).toBe(0);
+
+    document.documentElement.className = "";
+    os.setOsTheme(true);
+
+    expect(document.documentElement.className).toBe("");
+  });
+
+  it("stops following the OS scheme after switching to an explicit theme", () => {
+    localStorage.setItem(STORAGE_KEY, "system");
+    renderProvider();
+
+    fireEvent.click(screen.getByRole("button", { name: "to-light" }));
+    expect(os.listenerCount).toBe(0);
+
+    os.setOsTheme(true);
+
+    expect(document.documentElement.classList).toContain("light");
+    expect(document.documentElement.classList).not.toContain("dark");
   });
 });
