@@ -21,7 +21,12 @@ import java.net.http.HttpHeaders;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
@@ -297,7 +302,80 @@ class RssLoaderServiceTest {
     assertThat(saved.getSourceIdType()).isEqualTo(SourceIdType.JSON_ID);
     assertThat(saved.getTitle()).isEqualTo("J1");
     assertThat(saved.getItemPayload().getDescription()).isEqualTo("hello");
-    assertThat(saved.getPubDate()).isEqualTo(LocalDateTime.of(2024, 1, 2, 15, 4, 5));
+    // DEF-62: дата из ленты приводится к зоне сервера, а не сохраняется своим wall-clock.
+    assertThat(saved.getPubDate()).isEqualTo(inServerZone("2024-01-02T15:04:05Z"));
+  }
+
+  @Test
+  void pubDateOfFreshGmtItemIsNotOlderThanTheServerClock() throws Exception {
+    // DEF-62: `toLocalDateTime()` без смены зоны сохранял wall-clock ленты. При зоне
+    // сервера UTC+1 запись, опубликованная «только что» (pubDate в GMT), лежала в БД
+    // часовой давности — и джоба чистки с cleanMinutes=60 срезала её как просроченную.
+    String gmtNow = java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME
+        .format(ZonedDateTime.now(ZoneOffset.UTC));
+    stubXml(200, rssXml(itemXml("Fresh", "https://example.com/1", "guid-1", gmtNow, "d")));
+
+    service.loadRss(USER_ID, GROUP_UUID, rss);
+
+    LocalDateTime saved = captureSaved().getFirst().getPubDate();
+    assertThat(Duration.between(saved, LocalDateTime.now()).abs().toMinutes()).isLessThan(5);
+  }
+
+  @Test
+  void sameInstantInDifferentOffsetsIsStoredAsOneLocalDateTime() throws Exception {
+    // Одна и та же секунда, записанная в GMT и в +0500. До правки в БД ложились два
+    // разных wall-clock — на 5 часов друг от друга (A3 харнеса def62-pubdate-tz.js).
+    stubXml(200, rssXml(
+        itemXml("Gmt", "https://example.com/g", "guid-gmt", "Mon, 02 Jan 2006 15:04:05 GMT", "d"),
+        itemXml("Offset", "https://example.com/o", "guid-off", "Mon, 02 Jan 2006 20:04:05 +0500", "d")));
+
+    service.loadRss(USER_ID, GROUP_UUID, rss);
+
+    List<RssItem> saved = captureSaved();
+    assertThat(saved).hasSize(2);
+    LocalDateTime expected = inServerZone("2006-01-02T15:04:05Z");
+    assertThat(saved).allSatisfy(item -> assertThat(item.getPubDate()).isEqualTo(expected));
+  }
+
+  @Test
+  void updatedDateIsUsedAsFallbackAndConvertedToServerZone() throws Exception {
+    // У Atom-записи нет <pubDate>, планировщик возраста опирается на <updated> —
+    // и этот путь обязан приводиться к зоне сервера так же.
+    String atom = """
+        <?xml version="1.0" encoding="utf-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <title>Atom feed</title><link href="https://example.com"/>
+          <updated>2006-01-02T15:04:05Z</updated>
+          <entry>
+            <title>A1</title><link href="https://example.com/a1"/>
+            <id>atom-1</id><updated>2006-01-02T20:04:05+05:00</updated>
+            <summary>summary</summary>
+          </entry>
+        </feed>""";
+    stubXml(200, atom);
+
+    service.loadRss(USER_ID, GROUP_UUID, rss);
+
+    assertThat(captureSaved().getFirst().getPubDate()).isEqualTo(inServerZone("2006-01-02T15:04:05Z"));
+  }
+
+  @Test
+  void jsonFeedDateWithOffsetIsConvertedToServerZone() throws Exception {
+    String json = """
+        {"version":"https://jsonfeed.org/version/1","title":"JSON feed","items":[
+          {"id":"json-2","url":"https://example.com/j2","title":"J2",
+           "date_published":"2024-01-02T15:04:05+05:00"}
+        ]}""";
+    stubResponse(200, json.getBytes(StandardCharsets.UTF_8), "application/feed+json", null, null);
+
+    service.loadRss(USER_ID, GROUP_UUID, rss);
+
+    assertThat(captureSaved().getFirst().getPubDate()).isEqualTo(inServerZone("2024-01-02T10:04:05Z"));
+  }
+
+  /** Момент из ISO-строки в wall-clock зоны сервера — та же шкала, что у `LocalDateTime.now()`. */
+  private static LocalDateTime inServerZone(String instant) {
+    return LocalDateTime.ofInstant(Instant.parse(instant), ZoneId.systemDefault());
   }
 
   @Test
