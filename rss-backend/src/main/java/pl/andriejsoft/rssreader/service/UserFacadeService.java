@@ -1,8 +1,8 @@
 package pl.andriejsoft.rssreader.service;
 
-import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
@@ -41,13 +41,14 @@ public class UserFacadeService {
   private ReadMarkerRepository readMarkerRepository;
 
   public void saveConfig(UserConfigDto config) {
-    // Конфиг читается ДО сохранения: так видно, какие фиды из него исчезли (DEF-29).
+    // Конфиг читается ДО сохранения: так видно, какие фиды из него исчезли (DEF-29)
+    // и какие переименовали (DEF-30).
     UserConfigDto previous = config.getId() == null
         ? null
         : userConfigService.findConfigById(config.getId());
 
     userConfigService.saveConfig(config);
-    removeItemsOfDeletedFeeds(config.getId(), previous, config);
+    syncItemsWithConfig(config.getId(), previous, config);
 
     AppConfigDto appConfig = appConfigService.getConfig();
     if (Objects.equals(appConfig.getAppConfigPayload().getDefaultUserId(), config.getId())) {
@@ -56,47 +57,61 @@ public class UserFacadeService {
   }
 
   /**
-   * Удаление фида (или всей группы) приходит сюда как {@code POST /user-config/save}
+   * Денормализованные поля {@code rss_item} живут по соседству с конфигом и сами не
+   * меняются, поэтому сверяются здесь:
+   *
+   * <p>Удаление фида (или всей группы) приходит сюда как {@code POST /user-config/save}
    * с конфигом, где фида уже нет. Каскада в БД нет, и записи фида вместе с отметками
    * о прочтении оставались в выдаче: были видны в колонке заголовков и в счётчике
-   * «Все фиды», но фильтр по такому фиду уже недоступен (DEF-29).
+   * «Все фиды», но недостижимы из UI — фильтр по такому фиду уже недоступен (DEF-29).
+   *
+   * <p>Переименование фида uuid не меняет, а {@code feedName} в записях — копия имени на
+   * момент загрузки, поэтому подпись источника в колонке заголовков оставалась старой,
+   * хотя список фидов и настройки показывали новое имя (DEF-30).
    */
-  private void removeItemsOfDeletedFeeds(Long userId, UserConfigDto previous, UserConfigDto current) {
+  private void syncItemsWithConfig(Long userId, UserConfigDto previous, UserConfigDto current) {
     if (userId == null || previous == null) {
       return;
     }
-    Set<String> kept = feedUuids(current);
-    Set<String> before = feedUuids(previous);
+    Map<String, String> kept = feedNames(current);
+    Map<String, String> before = feedNames(previous);
     if (kept == null || before == null) {
       // Конфиг без payload — это не «все фиды удалены», а неполный запрос: данные не трогаем.
       return;
     }
-    for (String rssUuid : before) {
-      if (!kept.contains(rssUuid)) {
+    for (Map.Entry<String, String> feed : before.entrySet()) {
+      String rssUuid = feed.getKey();
+      if (!kept.containsKey(rssUuid)) {
         rssItemRepository.deleteAllByUserIdAndRssUuid(userId, rssUuid);
         readMarkerRepository.deleteByUserIdAndRssUuid(userId, rssUuid);
+        continue;
+      }
+      String newName = kept.get(rssUuid);
+      // Пустое имя — не новое имя, а отсутствие данных: подписи записей не обнуляем.
+      if (StringUtils.hasText(newName) && !newName.equals(feed.getValue())) {
+        rssItemRepository.updateFeedNameByUserIdAndRssUuid(userId, rssUuid, newName);
       }
     }
   }
 
-  /** Все uuid фидов конфига; {@code null} — если конфиг нельзя считать полным. */
-  private Set<String> feedUuids(UserConfigDto config) {
+  /** Имена фидов конфига по uuid; {@code null} — если конфиг нельзя считать полным. */
+  private Map<String, String> feedNames(UserConfigDto config) {
     UserConfigPayload payload = config.getUserConfigPayload();
     if (payload == null || payload.getGroups() == null) {
       return null;
     }
-    Set<String> uuids = new HashSet<>();
+    Map<String, String> names = new HashMap<>();
     for (Group group : payload.getGroups()) {
       if (group.getRssConfigs() == null) {
         continue;
       }
       for (RssConfig rss : group.getRssConfigs()) {
         if (StringUtils.hasText(rss.getUuid())) {
-          uuids.add(rss.getUuid());
+          names.put(rss.getUuid(), rss.getName());
         }
       }
     }
-    return uuids;
+    return names;
   }
 
   public void deleteConfigById(Long userId) {
