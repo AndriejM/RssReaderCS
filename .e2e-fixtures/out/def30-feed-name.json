@@ -1,0 +1,195 @@
+{
+ "runId": "mx8xn2o1",
+ "names": {
+  "A": "HARNESS DEF-30 A",
+  "A_NEW": "HARNESS DEF-30 A renamed",
+  "A_BLANK": "",
+  "B": "HARNESS DEF-30 B",
+  "C": "HARNESS DEF-30 C",
+  "C_NEW": "HARNESS DEF-30 C renamed"
+ },
+ "cases": [
+  {
+   "id": "A1",
+   "what": "feedName записей переименованного фида A в GET /rss/list",
+   "expected": {
+    "HARNESS DEF-30 A renamed": 2
+   },
+   "actual": {
+    "HARNESS DEF-30 A renamed": 2
+   }
+  },
+  {
+   "id": "A2",
+   "what": "feedName записей переименованного фида B (контроль)",
+   "expected": {
+    "HARNESS DEF-30 B": 2
+   },
+   "actual": {
+    "HARNESS DEF-30 B": 2
+   }
+  },
+  {
+   "id": "A3",
+   "what": "feedName прочитанной записи фида A (GET /rss/rss/{id})",
+   "expected": "HARNESS DEF-30 A renamed",
+   "actual": {
+    "status": 200,
+    "feedName": "HARNESS DEF-30 A renamed"
+   }
+  },
+  {
+   "id": "A4",
+   "what": "колонка заголовков: подпись источника (старое имя должно уйти)",
+   "expected": {
+    "aOld": 0,
+    "aRenamed": 2
+   },
+   "actual": {
+    "before": {
+     "label": "читалка до переименования",
+     "aOld": 2,
+     "aRenamed": 0,
+     "b": 2,
+     "feedsOld": 1,
+     "feedsRenamed": 0
+    },
+    "after": {
+     "label": "читалка после переименования",
+     "aOld": 0,
+     "aRenamed": 2,
+     "b": 2,
+     "feedsOld": 0,
+     "feedsRenamed": 1
+    }
+   }
+  },
+  {
+   "id": "A5",
+   "what": "переименование в пустое имя не обнуляет feedName",
+   "expected": {
+    "HARNESS DEF-30 A renamed": 2
+   },
+   "actual": {
+    "HARNESS DEF-30 A renamed": 2
+   }
+  },
+  {
+   "id": "A6",
+   "what": "переименование фида без записей проходит",
+   "expected": 200,
+   "actual": 200
+  }
+ ],
+ "seedStatus": 200,
+ "refresh": {
+  "A": {
+   "status": 200,
+   "ok": true,
+   "seen": 3,
+   "added": 3,
+   "skipped": 0
+  },
+  "B": {
+   "status": 200,
+   "ok": true,
+   "seen": 2,
+   "added": 2,
+   "skipped": 0
+  }
+ },
+ "seeded": {
+  "label": "после загрузки фидов",
+  "aItems": 3,
+  "bItems": 2,
+  "aFeedNames": {
+   "HARNESS DEF-30 A": 3
+  },
+  "bFeedNames": {
+   "HARNESS DEF-30 B": 2
+  },
+  "feedNamesInConfig": [
+   "HARNESS DEF-30 A",
+   "HARNESS DEF-30 B",
+   "HARNESS DEF-30 C"
+  ]
+ },
+ "readProbeId": 1126,
+ "readProbeStatus": 200,
+ "beforeUi": {
+  "label": "читалка до переименования",
+  "aOld": 2,
+  "aRenamed": 0,
+  "b": 2,
+  "feedsOld": 1,
+  "feedsRenamed": 0
+ },
+ "renameStatus": 200,
+ "afterRename": {
+  "label": "после переименования A",
+  "aItems": 2,
+  "bItems": 2,
+  "aFeedNames": {
+   "HARNESS DEF-30 A renamed": 2
+  },
+  "bFeedNames": {
+   "HARNESS DEF-30 B": 2
+  },
+  "feedNamesInConfig": [
+   "HARNESS DEF-30 A renamed",
+   "HARNESS DEF-30 B",
+   "HARNESS DEF-30 C"
+  ]
+ },
+ "readItemFeedName": {
+  "status": 200,
+  "feedName": "HARNESS DEF-30 A renamed"
+ },
+ "afterRenameUi": {
+  "label": "читалка после переименования",
+  "aOld": 0,
+  "aRenamed": 2,
+  "b": 2,
+  "feedsOld": 0,
+  "feedsRenamed": 1
+ },
+ "blankStatus": 200,
+ "afterBlank": {
+  "label": "после переименования A в пустое имя",
+  "aItems": 2,
+  "bItems": 2,
+  "aFeedNames": {
+   "HARNESS DEF-30 A renamed": 2
+  },
+  "bFeedNames": {
+   "HARNESS DEF-30 B": 2
+  },
+  "feedNamesInConfig": [
+   "HARNESS DEF-30 B",
+   "HARNESS DEF-30 C"
+  ]
+ },
+ "noItemsRenameStatus": 200,
+ "afterCRename": {
+  "label": "после переименования C (без записей)",
+  "aItems": 2,
+  "bItems": 2,
+  "aFeedNames": {
+   "HARNESS DEF-30 A renamed": 2
+  },
+  "bFeedNames": {
+   "HARNESS DEF-30 B": 2
+  },
+  "feedNamesInConfig": [
+   "HARNESS DEF-30 B",
+   "HARNESS DEF-30 C renamed"
+  ]
+ },
+ "cleanup": {
+  "itemsMarkedRead": 4,
+  "itemsLeft": 0,
+  "feedsLeft": 0,
+  "groupsLeft": 1
+ },
+ "finishedAt": "2026-12-04T12:01:02.736Z"
+}
