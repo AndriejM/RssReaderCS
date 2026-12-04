@@ -16,13 +16,16 @@ import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
+import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import pl.andriejsoft.rssreader.entity.ReadMarker;
 import pl.andriejsoft.rssreader.entity.RssItem;
 import pl.andriejsoft.rssreader.enums.SourceIdType;
 import pl.andriejsoft.rssreader.repository.ReadMarkerRepository;
+import pl.andriejsoft.rssreader.repository.RssItemRepository;
 
 @ExtendWith(MockitoExtension.class)
 class ReadMarkerServiceTest {
@@ -31,6 +34,9 @@ class ReadMarkerServiceTest {
 
   @Mock
   private ReadMarkerRepository readMarkerRepository;
+
+  @Mock
+  private RssItemRepository rssItemRepository;
 
   @InjectMocks
   private ReadMarkerService service;
@@ -155,6 +161,34 @@ class ReadMarkerServiceTest {
     service.forget(USER_ID);
 
     verify(readMarkerRepository).deleteByUserId(USER_ID);
+  }
+
+  @Test
+  void forgetReturnsReadItemsToTheList() {
+    // DEF-33: маркеры — единственная память о прочитанном, но лента отдаёт только NEW,
+    // поэтому «забыть прочитанное» обязан сбросить и статус записей.
+    service.forget(USER_ID);
+
+    verify(rssItemRepository).resetReadItemsByUserId(USER_ID);
+  }
+
+  @Test
+  void forgetResetsStatusesBeforeDeletingMarkers() {
+    // Сбрасывать надо до удаления маркеров: упавший запрос оставляет маркеры на месте,
+    // и операция остаётся повторяемой, а не «половина прочитанного потеряна».
+    InOrder inOrder = Mockito.inOrder(rssItemRepository, readMarkerRepository);
+
+    service.forget(USER_ID);
+
+    inOrder.verify(rssItemRepository).resetReadItemsByUserId(USER_ID);
+    inOrder.verify(readMarkerRepository).deleteByUserId(USER_ID);
+  }
+
+  @Test
+  void forgetIsNoOpWithoutUserId() {
+    service.forget(null);
+
+    verifyNoInteractions(readMarkerRepository, rssItemRepository);
   }
 
   @Test
