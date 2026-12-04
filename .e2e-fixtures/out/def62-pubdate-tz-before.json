@@ -1,0 +1,137 @@
+{
+ "runId": "mx92n2iz",
+ "origin": "http://127.0.0.1:8082",
+ "nowIso": "2026-12-04T14:20:58.379Z",
+ "fixture": {
+  "gmt": {
+   "pubDate": "Fri, 04 Dec 2026 14:20:58 +0000",
+   "ageExpectedMin": 0
+  },
+  "off": {
+   "pubDate": "Fri, 04 Dec 2026 19:20:58 +0500",
+   "ageExpectedMin": 0
+  },
+  "past": {
+   "pubDate": "Fri, 04 Dec 2026 12:20:58 +0000",
+   "ageExpectedMin": 120
+  }
+ },
+ "cases": [
+  {
+   "id": "A1",
+   "what": "pubDate в GMT: возраст «только что» опубликованной записи < 5 мин",
+   "expected": "< 5 мин",
+   "actual": 60,
+   "ok": false
+  },
+  {
+   "id": "A2",
+   "what": "тот же момент в смещении +0500: возраст тоже < 5 мин (смещение гасится)",
+   "expected": "< 5 мин",
+   "actual": -240,
+   "ok": false
+  },
+  {
+   "id": "A3",
+   "what": "одна секунда в двух поясах лежит в БД на одном wall-clock (разброс pubDate)",
+   "expected": "< 5 мин",
+   "actual": 300,
+   "ok": false
+  },
+  {
+   "id": "A4",
+   "what": "читалка показывает время публикации = местное время этого момента",
+   "expected": "04.12.2026, 15:20:58",
+   "actual": "04.12.2026, 14:20:58",
+   "ok": false
+  },
+  {
+   "id": "A5",
+   "what": "запись возрастом 2 часа: возраст ≈ 120 мин (правка не приравнивает pubDate к now)",
+   "expected": "115…125 мин",
+   "actual": 180,
+   "ok": false
+  },
+  {
+   "id": "A6",
+   "what": "следствие S5-11: у фида с cleanMinutes=60 возраст свежей записи меньше порога",
+   "expected": "< 60 мин",
+   "actual": 60,
+   "ok": false
+  }
+ ],
+ "seedStatus": 200,
+ "refresh": {
+  "status": 200,
+  "body": {
+   "added": 3,
+   "busy": false,
+   "error": null,
+   "name": "HARNESS DEF-62 tz",
+   "notModified": false,
+   "ok": true,
+   "rssUuid": "hdef62-883a45792cc7",
+   "seen": 3,
+   "skipped": 0
+  }
+ },
+ "items": [
+  {
+   "title": "DEF62-TZ-PAST mx92n2iz",
+   "pubDate": "2026-12-04T12:20:58",
+   "fetchedAt": "2026-12-04T15:20:58.461847",
+   "ageMin": 180
+  },
+  {
+   "title": "DEF62-TZ-GMT mx92n2iz",
+   "pubDate": "2026-12-04T14:20:58",
+   "fetchedAt": "2026-12-04T15:20:58.461847",
+   "ageMin": 60
+  },
+  {
+   "title": "DEF62-TZ-OFF mx92n2iz",
+   "pubDate": "2026-12-04T19:20:58",
+   "fetchedAt": "2026-12-04T15:20:58.459841",
+   "ageMin": -240
+  }
+ ],
+ "feed": [
+  {
+   "name": "HARNESS DEF-62 tz",
+   "cleanMinutes": 60,
+   "lastCheckedAt": "2026-12-04T15:20:58.4648481"
+  }
+ ],
+ "found": {
+  "gmt": true,
+  "off": true,
+  "past": true
+ },
+ "ui": [
+  {
+   "title": "DEF62-TZ-OFF mx92n2iz",
+   "shown": "04.12.2026, 19:20:58",
+   "expected": "04.12.2026, 15:20:58"
+  },
+  {
+   "title": "DEF62-TZ-GMT mx92n2iz",
+   "shown": "04.12.2026, 14:20:58",
+   "expected": "04.12.2026, 15:20:58"
+  },
+  {
+   "title": "DEF62-TZ-PAST mx92n2iz",
+   "shown": "04.12.2026, 12:20:58",
+   "expected": "04.12.2026, 15:20:58"
+  }
+ ],
+ "uiExpected": "04.12.2026, 15:20:58",
+ "uiShownGmt": "04.12.2026, 14:20:58",
+ "uiShownOff": "04.12.2026, 19:20:58",
+ "cleanup": {
+  "itemsMarkedRead": 3,
+  "itemsLeft": 0,
+  "feedsLeft": 0,
+  "groupsLeft": 1
+ },
+ "finishedAt": "2026-12-04T14:21:00.351Z"
+}
