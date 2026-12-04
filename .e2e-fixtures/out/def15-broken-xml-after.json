@@ -1,0 +1,132 @@
+{
+ "runId": "mx98djn3",
+ "origin": "http://127.0.0.1:8082",
+ "feeds": {
+  "broken": {
+   "lastErrorCode": "PARSE_ERROR",
+   "lastErrorMessage": "Feed could not be parsed (XML document structures must start and end within the same entity.)",
+   "lastErrorAt": "2026-12-04T18:01:31.7937664",
+   "lastOkAt": null,
+   "fetchFailureCount": 1
+  },
+  "empty": {
+   "lastErrorCode": "EMPTY_FEED",
+   "lastErrorMessage": "Feed contains no items",
+   "lastErrorAt": "2026-12-04T18:01:31.8027658",
+   "lastOkAt": null,
+   "fetchFailureCount": 1
+  },
+  "good": {
+   "lastErrorCode": null,
+   "lastErrorMessage": null,
+   "lastErrorAt": null,
+   "lastOkAt": "2026-12-04T18:01:31.8177778",
+   "fetchFailureCount": 0
+  }
+ },
+ "refresh": {
+  "broken": {
+   "status": 200,
+   "ok": false,
+   "error": "Feed could not be parsed (XML document structures must start and end within the same entity.)",
+   "seen": 0,
+   "added": 0
+  },
+  "empty": {
+   "status": 200,
+   "ok": false,
+   "error": "Feed contains no items",
+   "seen": 0,
+   "added": 0
+  },
+  "good": {
+   "status": 200,
+   "ok": true,
+   "error": null,
+   "seen": 1,
+   "added": 1
+  }
+ },
+ "cases": [
+  {
+   "id": "A1",
+   "what": "обрезанный XML: загрузка не считается успешной, error непустой",
+   "expected": "ok=false, error != null",
+   "actual": {
+    "ok": false,
+    "error": "Feed could not be parsed (XML document structures must start and end within the same entity.)"
+   },
+   "ok": true
+  },
+  {
+   "id": "A2",
+   "what": "в диагностике фида код PARSE_ERROR, сообщение называет причину",
+   "expected": "PARSE_ERROR + текст",
+   "actual": {
+    "code": "PARSE_ERROR",
+    "message": "Feed could not be parsed (XML document structures must start and end within the same entity.)"
+   },
+   "ok": true
+  },
+  {
+   "id": "A3",
+   "what": "исправный, но пустой фид — код EMPTY_FEED (тоже не успех)",
+   "expected": "ok=false, EMPTY_FEED",
+   "actual": {
+    "ok": false,
+    "code": "EMPTY_FEED"
+   },
+   "ok": true
+  },
+  {
+   "id": "A4",
+   "what": "контроль: исправный фид грузится как раньше и ошибкой не помечен",
+   "expected": "ok=true, added=1, lastErrorCode == null",
+   "actual": {
+    "ok": true,
+    "added": 1,
+    "code": null
+   },
+   "ok": true
+  },
+  {
+   "id": "A5",
+   "what": "бейдж битого фида в /settings — «Ошибка»",
+   "expected": "Ошибка",
+   "actual": "Ошибка",
+   "ok": true
+  },
+  {
+   "id": "A6",
+   "what": "контроль: у исправного фида счётчик неудачных загрузок не вырос",
+   "expected": "null или 0",
+   "actual": 0,
+   "ok": true
+  }
+ ],
+ "seedStatus": 200,
+ "items": [
+  "DEF15 GOOD mx98djn3"
+ ],
+ "ui": [
+  {
+   "name": "HARNESS DEF-15 broken",
+   "badge": "Ошибка"
+  },
+  {
+   "name": "HARNESS DEF-15 empty",
+   "badge": "Ошибка"
+  },
+  {
+   "name": "HARNESS DEF-15 good",
+   "badge": "ОК"
+  }
+ ],
+ "cleanup": {
+  "itemsMarkedRead": 1,
+  "itemsLeft": 0,
+  "feedsLeft": 0,
+  "groupsLeft": 1
+ },
+ "finishedAt": "2026-12-04T17:01:33.242Z"
+}

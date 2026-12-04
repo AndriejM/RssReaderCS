@@ -1,0 +1,132 @@
+{
+ "runId": "mx98ci4p",
+ "origin": "http://127.0.0.1:8082",
+ "feeds": {
+  "broken": {
+   "lastErrorCode": null,
+   "lastErrorMessage": null,
+   "lastErrorAt": null,
+   "lastOkAt": "2026-12-04T18:00:43.1966885",
+   "fetchFailureCount": 0
+  },
+  "empty": {
+   "lastErrorCode": null,
+   "lastErrorMessage": null,
+   "lastErrorAt": null,
+   "lastOkAt": "2026-12-04T18:00:43.2066921",
+   "fetchFailureCount": 0
+  },
+  "good": {
+   "lastErrorCode": null,
+   "lastErrorMessage": null,
+   "lastErrorAt": null,
+   "lastOkAt": "2026-12-04T18:00:43.2162007",
+   "fetchFailureCount": 0
+  }
+ },
+ "refresh": {
+  "broken": {
+   "status": 200,
+   "ok": true,
+   "error": null,
+   "seen": 0,
+   "added": 0
+  },
+  "empty": {
+   "status": 200,
+   "ok": true,
+   "error": null,
+   "seen": 0,
+   "added": 0
+  },
+  "good": {
+   "status": 200,
+   "ok": true,
+   "error": null,
+   "seen": 1,
+   "added": 1
+  }
+ },
+ "cases": [
+  {
+   "id": "A1",
+   "what": "обрезанный XML: загрузка не считается успешной, error непустой",
+   "expected": "ok=false, error != null",
+   "actual": {
+    "ok": true,
+    "error": null
+   },
+   "ok": false
+  },
+  {
+   "id": "A2",
+   "what": "в диагностике фида код PARSE_ERROR, сообщение называет причину",
+   "expected": "PARSE_ERROR + текст",
+   "actual": {
+    "code": null,
+    "message": null
+   },
+   "ok": false
+  },
+  {
+   "id": "A3",
+   "what": "исправный, но пустой фид — код EMPTY_FEED (тоже не успех)",
+   "expected": "ok=false, EMPTY_FEED",
+   "actual": {
+    "ok": true,
+    "code": null
+   },
+   "ok": false
+  },
+  {
+   "id": "A4",
+   "what": "контроль: исправный фид грузится как раньше и ошибкой не помечен",
+   "expected": "ok=true, added=1, lastErrorCode == null",
+   "actual": {
+    "ok": true,
+    "added": 1,
+    "code": null
+   },
+   "ok": true
+  },
+  {
+   "id": "A5",
+   "what": "бейдж битого фида в /settings — «Ошибка»",
+   "expected": "Ошибка",
+   "actual": "ОК",
+   "ok": false
+  },
+  {
+   "id": "A6",
+   "what": "контроль: у исправного фида счётчик неудачных загрузок не вырос",
+   "expected": "null или 0",
+   "actual": 0,
+   "ok": true
+  }
+ ],
+ "seedStatus": 200,
+ "items": [
+  "DEF15 GOOD mx98ci4p"
+ ],
+ "ui": [
+  {
+   "name": "HARNESS DEF-15 broken",
+   "badge": "ОК"
+  },
+  {
+   "name": "HARNESS DEF-15 empty",
+   "badge": "ОК"
+  },
+  {
+   "name": "HARNESS DEF-15 good",
+   "badge": "ОК"
+  }
+ ],
+ "cleanup": {
+  "itemsMarkedRead": 1,
+  "itemsLeft": 0,
+  "feedsLeft": 0,
+  "groupsLeft": 1
+ },
+ "finishedAt": "2026-12-04T17:00:44.599Z"
+}
