@@ -1,0 +1,103 @@
+{
+ "runId": "mx93izfl",
+ "origin": "http://127.0.0.1:8082",
+ "feeds": {
+  "bad": {
+   "refreshCronExpression": "0 0 32 * *",
+   "refreshMinutes": null,
+   "nextRunAt": null,
+   "lastErrorCode": null,
+   "lastErrorMessage": null,
+   "lastErrorAt": null,
+   "fetchFailureCount": null
+  },
+  "good": {
+   "refreshCronExpression": "0 * * * * *",
+   "refreshMinutes": null,
+   "nextRunAt": "2026-12-04T15:46:00",
+   "lastErrorCode": null,
+   "lastErrorMessage": null,
+   "lastErrorAt": null,
+   "fetchFailureCount": null
+  },
+  "manual": {
+   "refreshCronExpression": "",
+   "refreshMinutes": null,
+   "nextRunAt": null,
+   "lastErrorCode": null,
+   "lastErrorMessage": null,
+   "lastErrorAt": null,
+   "fetchFailureCount": null
+  }
+ },
+ "cases": [
+  {
+   "id": "A1",
+   "what": "битый cron без интервала: в диагностике фида код INVALID_SCHEDULE",
+   "expected": "INVALID_SCHEDULE",
+   "actual": null,
+   "ok": false
+  },
+  {
+   "id": "A2",
+   "what": "сообщение диагностики называет битый cron",
+   "expected": "содержит '0 0 32 * *'",
+   "actual": null,
+   "ok": false
+  },
+  {
+   "id": "A3",
+   "what": "бейдж фида в /settings — «Ошибка»",
+   "expected": "Ошибка",
+   "actual": "Новый",
+   "ok": false
+  },
+  {
+   "id": "A4",
+   "what": "валидный cron запланирован и ошибкой не помечен",
+   "expected": "nextRunAt != null, lastErrorCode == null",
+   "actual": {
+    "nextRunAt": "2026-12-04T15:46:00",
+    "lastErrorCode": null
+   },
+   "ok": true
+  },
+  {
+   "id": "A5",
+   "what": "фид «только вручную» (cron=\"\" + minutes=null) ошибкой не помечен",
+   "expected": "lastErrorCode == null",
+   "actual": null,
+   "ok": true
+  },
+  {
+   "id": "A6",
+   "what": "диагностика планировщика не трогает счётчик неудачных загрузок",
+   "expected": "0",
+   "actual": null,
+   "ok": false
+  }
+ ],
+ "seedStatus": 200,
+ "ui": [
+  {
+   "name": "HARNESS DEF-63 bad",
+   "badge": "Новый"
+  },
+  {
+   "name": "HARNESS DEF-63 good",
+   "badge": "Новый"
+  },
+  {
+   "name": "HARNESS DEF-63 manual",
+   "badge": "Новый"
+  }
+ ],
+ "uiTooltip": null,
+ "cleanup": {
+  "itemsMarkedRead": 0,
+  "itemsLeft": 0,
+  "feedsLeft": 0,
+  "groupsLeft": 1
+ },
+ "finishedAt": "2026-12-04T14:45:48.749Z"
+}
