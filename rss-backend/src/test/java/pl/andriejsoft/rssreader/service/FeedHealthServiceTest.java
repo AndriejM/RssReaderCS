@@ -129,6 +129,38 @@ class FeedHealthServiceTest {
   }
 
   @Test
+  void recordScheduleErrorMarksFeedWithoutTouchingFetchCounters() {
+    service.recordScheduleError(USER_ID, UUID, FeedFailure.INVALID_SCHEDULE, "Feed is not scheduled");
+
+    RssConfig rss = RssConfig.builder()
+        .fetchFailureCount(3)
+        .nextRetryAt(LocalDateTime.now().plusMinutes(10))
+        .nextRunAt(LocalDateTime.now().plusMinutes(15))
+        .build();
+    applyUpdate(rss);
+
+    assertThat(rss.getLastErrorCode()).isEqualTo(FeedFailure.INVALID_SCHEDULE);
+    assertThat(rss.getLastErrorMessage()).isEqualTo("Feed is not scheduled");
+    assertThat(rss.getLastErrorAt()).isNotNull();
+    // Загрузки не было — счётчик и backoff не при чём, иначе починенный cron
+    // остался бы в паузе до 24 часов.
+    assertThat(rss.getFetchFailureCount()).isEqualTo(3);
+    assertThat(rss.getNextRetryAt()).isNotNull();
+    // А обещанное время следующего запуска больше не имеет смысла.
+    assertThat(rss.getNextRunAt()).isNull();
+  }
+
+  @Test
+  void recordScheduleErrorTruncatesLongMessages() {
+    service.recordScheduleError(USER_ID, UUID, FeedFailure.INVALID_SCHEDULE, "x".repeat(500));
+
+    RssConfig rss = RssConfig.builder().build();
+    applyUpdate(rss);
+
+    assertThat(rss.getLastErrorMessage()).hasSize(300);
+  }
+
+  @Test
   void backoffGrowsExponentiallyAndPlateaus() {
     assertBackoff(1, 1);
     assertBackoff(2, 2);

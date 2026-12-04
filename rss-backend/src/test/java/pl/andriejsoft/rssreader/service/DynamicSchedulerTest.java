@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.contains;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.doThrow;
@@ -188,6 +189,43 @@ class DynamicSchedulerTest {
 
     verify(scheduler, never()).schedule(any(Runnable.class), any(CronTrigger.class));
     verify(scheduler).scheduleWithFixedDelay(any(Runnable.class), eq(Duration.ofMinutes(30)));
+    verify(feedHealthService, never()).recordScheduleError(any(), any(), any(), any());
+  }
+
+  @Test
+  void brokenCronWithoutIntervalIsReportedInsteadOfSilentlyIgnored() throws Exception {
+    // DEF-63: 5-полевой cron Spring отвергает, интервала нет — задача не ставилась
+    // вообще, и ни nextRunAt, ни диагностика фида об этом не говорили.
+    stubCurrentUser(rss("rss-1", "0 0 32 * *", null));
+
+    service.startSchedulersForCurrentUser();
+
+    verifyNoInteractions(scheduler);
+    assertThat(tasks()).isEmpty();
+    verify(feedHealthService).recordScheduleError(eq(USER_ID), eq("rss-1"),
+        eq(FeedFailure.INVALID_SCHEDULE), contains("0 0 32 * *"));
+  }
+
+  @Test
+  void nonPositiveIntervalWithoutCronIsManualOnly() throws Exception {
+    // refreshMinutes=0 без cron — то же самое, что пустой интервал: «только вручную».
+    stubCurrentUser(rss("rss-1", "", 0));
+
+    service.startSchedulersForCurrentUser();
+
+    verifyNoInteractions(scheduler);
+    verify(feedHealthService, never()).recordScheduleError(any(), any(), any(), any());
+  }
+
+  @Test
+  void manualOnlyFeedWithoutScheduleIsNotReported() throws Exception {
+    // Пустые cron и refreshMinutes — режим «обновлять вручную», это не ошибка.
+    stubCurrentUser(rss("rss-1", "", null));
+
+    service.startSchedulersForCurrentUser();
+
+    verifyNoInteractions(scheduler);
+    verify(feedHealthService, never()).recordScheduleError(any(), any(), any(), any());
   }
 
   @Test

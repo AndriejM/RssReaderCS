@@ -144,6 +144,21 @@ class FeedFailureTest {
     assertThat(result.message()).contains("unknown host");
   }
 
+  @Test
+  void invalidScheduleNamesTheBrokenCronVerbatim() {
+    // DEF-63: 5-полевой unix-cron проходит UI-валидатор, но Spring его отвергает,
+    // а интервала нет — планировщик молча не ставил задачу вовсе. Сообщение должно
+    // называть ровно то, что пользователь вписал в поле, — иначе «невалидный cron»
+    // без значения невозможно починить.
+    FeedFailure result = FeedFailure.invalidSchedule("  0 0 32 * *  ");
+
+    assertThat(result.code()).isEqualTo(FeedFailure.INVALID_SCHEDULE);
+    assertThat(result.message())
+        .contains("'0 0 32 * *'")
+        .contains("6 fields")
+        .contains("never refreshes automatically");
+  }
+
   /** HttpClient бросает своё исключение поверх, поэтому оборачиваем в RuntimeException. */
   private static Exception wrapped(Exception cause) {
     return new RuntimeException(cause);
