@@ -54,15 +54,37 @@ public class FaviconService {
     }
   }
 
+  /**
+   * Иконка по умолчанию — {@code /favicon.ico} на том же хосте, что и лента. Порт
+   * сохраняется: лента на {@code http://localhost:8081/rss} живёт не на {@code :80},
+   * и адрес без порта фронт грузит как картинку, которая не отвечает (DEF-44).
+   * Порт схемы по умолчанию (80/443) не дописывается — он не меняет адрес.
+   */
   private String fallbackIcon(String feedUrl) {
     try {
       URI uri = URI.create(feedUrl);
-      if (uri.getScheme() == null || uri.getHost() == null) {
+      String scheme = uri.getScheme();
+      if (scheme == null || uri.getHost() == null) {
         return null;
       }
-      return uri.getScheme() + "://" + uri.getHost() + "/favicon.ico";
+      StringBuilder icon = new StringBuilder(scheme).append("://").append(uri.getHost());
+      int port = uri.getPort();
+      if (port != -1 && port != defaultPort(scheme)) {
+        icon.append(':').append(port);
+      }
+      return icon.append("/favicon.ico").toString();
     } catch (Exception e) {
       return null;
     }
+  }
+
+  private int defaultPort(String scheme) {
+    if ("http".equalsIgnoreCase(scheme)) {
+      return 80;
+    }
+    if ("https".equalsIgnoreCase(scheme)) {
+      return 443;
+    }
+    return -1;
   }
 }
