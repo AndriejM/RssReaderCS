@@ -1,0 +1,166 @@
+{
+ "runId": "mx95bmm5",
+ "origin": "http://127.0.0.1:8082",
+ "cases": [
+  {
+   "id": "A1",
+   "what": "precondition: джоба удалила запись возрастом 90 мин при cleanMinutes=60",
+   "expected": "нет в ленте",
+   "actual": {
+    "aged90Gone": true,
+    "waitedMs": 285431
+   },
+   "ok": true
+  },
+  {
+   "id": "A2",
+   "what": "3-минутная запись чистку пережила (ложных срабатываний нет)",
+   "expected": "есть в ленте",
+   "actual": {
+    "freshGone": false
+   },
+   "ok": true
+  },
+  {
+   "id": "A3",
+   "what": "precondition: 10-суточная запись удалена веткой daysForCleanRssItems",
+   "expected": "нет в ленте",
+   "actual": {
+    "old10dGone": true
+   },
+   "ok": true
+  },
+  {
+   "id": "A4",
+   "what": "refresh после чистки не добавляет вычищенные записи заново",
+   "expected": "added = 0",
+   "actual": {
+    "added": 0,
+    "perFeed": {
+     "clean": {
+      "added": 0,
+      "busy": false,
+      "error": null,
+      "name": "HARNESS DEF-64 clean",
+      "notModified": false,
+      "ok": true,
+      "rssUuid": "hdef64-mx95bmm5-clean",
+      "seen": 2,
+      "skipped": 2
+     },
+     "age": {
+      "added": 0,
+      "busy": false,
+      "error": null,
+      "name": "HARNESS DEF-64 age",
+      "notModified": false,
+      "ok": true,
+      "rssUuid": "hdef64-mx95bmm5-age",
+      "seen": 1,
+      "skipped": 1
+     }
+    },
+    "back": [
+     "DEF64 FRESH mx95bmm5"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "id": "A5",
+   "what": "счётчик непрочитанного после refresh не подскочил",
+   "expected": "дельта = 0",
+   "actual": {
+    "before": 457,
+    "after": 457,
+    "delta": 0
+   },
+   "ok": true
+  },
+  {
+   "id": "A6",
+   "what": "контроль: выжившая запись не задублирована (обычная дедупликация не сломана)",
+   "expected": "FRESH есть в ленте ровно один раз",
+   "actual": {
+    "freshCount": 1,
+    "cleanSkipped": 2
+   },
+   "ok": true
+  }
+ ],
+ "seedStatus": 200,
+ "refreshSeed": {
+  "clean": {
+   "added": 2,
+   "busy": false,
+   "error": null,
+   "name": "HARNESS DEF-64 clean",
+   "notModified": false,
+   "ok": true,
+   "rssUuid": "hdef64-mx95bmm5-clean",
+   "seen": 2,
+   "skipped": 0
+  },
+  "age": {
+   "added": 1,
+   "busy": false,
+   "error": null,
+   "name": "HARNESS DEF-64 age",
+   "notModified": false,
+   "ok": true,
+   "rssUuid": "hdef64-mx95bmm5-age",
+   "seen": 1,
+   "skipped": 0
+  }
+ },
+ "seeded": [
+  "DEF64 OLD10D mx95bmm5",
+  "DEF64 AGED90 mx95bmm5",
+  "DEF64 FRESH mx95bmm5"
+ ],
+ "cleaning": {
+  "waitedMs": 285431,
+  "after": [
+   "DEF64 FRESH mx95bmm5"
+  ],
+  "aged90Gone": true,
+  "old10dGone": true,
+  "freshGone": false
+ },
+ "unreadBeforeRefresh": 457,
+ "refreshAfter": {
+  "clean": {
+   "added": 0,
+   "busy": false,
+   "error": null,
+   "name": "HARNESS DEF-64 clean",
+   "notModified": false,
+   "ok": true,
+   "rssUuid": "hdef64-mx95bmm5-clean",
+   "seen": 2,
+   "skipped": 2
+  },
+  "age": {
+   "added": 0,
+   "busy": false,
+   "error": null,
+   "name": "HARNESS DEF-64 age",
+   "notModified": false,
+   "ok": true,
+   "rssUuid": "hdef64-mx95bmm5-age",
+   "seen": 1,
+   "skipped": 1
+  }
+ },
+ "unreadAfterRefresh": 457,
+ "afterRefresh": [
+  "DEF64 FRESH mx95bmm5"
+ ],
+ "cleanup": {
+  "itemsMarkedRead": 1,
+  "itemsLeft": 0,
+  "feedsLeft": 0,
+  "groupsLeft": 1
+ },
+ "finishedAt": "2026-12-04T15:40:49.132Z"
+}
