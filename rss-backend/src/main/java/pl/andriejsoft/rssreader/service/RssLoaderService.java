@@ -14,6 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -292,8 +293,8 @@ public class RssLoaderService {
 
   private LocalDateTime getPubDate(Item item) {
     return item.getPubDateZonedDateTime()
-        .map(ZonedDateTime::toLocalDateTime)
-        .orElseGet(() -> item.getUpdatedZonedDateTime().map(ZonedDateTime::toLocalDateTime).orElse(null));
+        .map(RssLoaderService::toServerZone)
+        .orElseGet(() -> item.getUpdatedZonedDateTime().map(RssLoaderService::toServerZone).orElse(null));
   }
 
   private LocalDateTime parseDate(String value) {
@@ -301,10 +302,26 @@ public class RssLoaderService {
       return null;
     }
     try {
-      return OffsetDateTime.parse(value).toLocalDateTime();
+      return toServerZone(OffsetDateTime.parse(value));
     } catch (DateTimeParseException e) {
       return null;
     }
+  }
+
+  /**
+   * Момент из ленты приводится к зоне сервера (DEF-62). В {@code rss_item.pub_date}
+   * лежит {@code LocalDateTime}, а сравнивается он с {@code LocalDateTime.now()} —
+   * то есть вся шкала приложения местная. {@code toLocalDateTime()} без смены зоны
+   * отбрасывает смещение ленты, не погасив его: запись, опубликованная «только что»
+   * ({@code pubDate} в GMT), при зоне сервера UTC+1 хранилась часовой давности, и
+   * джоба чистки с {@code cleanMinutes=60} срезала её как просроченную.
+   */
+  private static LocalDateTime toServerZone(ZonedDateTime value) {
+    return value.withZoneSameInstant(ZoneId.systemDefault()).toLocalDateTime();
+  }
+
+  private static LocalDateTime toServerZone(OffsetDateTime value) {
+    return value.atZoneSameInstant(ZoneId.systemDefault()).toLocalDateTime();
   }
 
   private String firstText(JsonNode node, String... fields) {
