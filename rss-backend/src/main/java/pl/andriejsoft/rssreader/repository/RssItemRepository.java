@@ -61,6 +61,16 @@ public interface RssItemRepository extends CrudRepository<RssItem, Long> {
   @Query("update RssItem u set u.feedName = ?3 where u.userId = ?1 and u.rssUuid = ?2")
   void updateFeedNameByUserIdAndRssUuid(Long userId, String rssUuid, String feedName);
 
+  /**
+   * DEF-33: «Забыть прочитанное» возвращает прочитанное в ленту. Read-маркеры — только
+   * память о прочитанном для дедупликации (DEF-19), а лента отдаёт лишь {@code NEW},
+   * поэтому вместе с маркерами сбрасывается и статус тех же записей.
+   */
+  @Modifying
+  @Transactional
+  @Query("update RssItem u set u.status = 'NEW' where u.userId = ?1 and u.status = 'READ'")
+  int resetReadItemsByUserId(Long userId);
+
   @Modifying
   @Transactional
   @Query("delete RssItem u where u.userId = ?1")

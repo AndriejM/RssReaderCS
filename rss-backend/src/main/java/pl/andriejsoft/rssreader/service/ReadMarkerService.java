@@ -10,6 +10,7 @@ import org.springframework.util.StringUtils;
 import pl.andriejsoft.rssreader.entity.ReadMarker;
 import pl.andriejsoft.rssreader.entity.RssItem;
 import pl.andriejsoft.rssreader.repository.ReadMarkerRepository;
+import pl.andriejsoft.rssreader.repository.RssItemRepository;
 
 @Service
 @RequiredArgsConstructor
@@ -19,6 +20,7 @@ public class ReadMarkerService {
   private static final int MAX_MARKERS_PER_USER = 1000;
 
   private final ReadMarkerRepository readMarkerRepository;
+  private final RssItemRepository rssItemRepository;
 
   /**
    * Признак прочитанности тоже ищется только по {@code sourceId} (DEF-19). Ссылка
@@ -79,12 +81,21 @@ public class ReadMarkerService {
     }
   }
 
+  /**
+   * DEF-33: одних маркеров мало — лента ({@code GET /rss/list/…}) отдаёт только {@code NEW},
+   * поэтому прочитанная запись после удаления маркеров так и оставалась скрытой. «Забыть
+   * прочитанное» сбрасывает статус тех же записей обратно в {@code NEW}: ранее прочитанное
+   * возвращается в ленту, а удалённые маркеры больше не мешают ему появиться при следующей
+   * загрузке фида (DEF-19).
+   */
   @Transactional
   public void forget(Long userId) {
     if (userId == null) {
       return;
     }
+    int reset = rssItemRepository.resetReadItemsByUserId(userId);
     readMarkerRepository.deleteByUserId(userId);
+    log.info("Forgotten read markers for user {}: {} items returned to the list", userId, reset);
   }
 
   @Transactional
