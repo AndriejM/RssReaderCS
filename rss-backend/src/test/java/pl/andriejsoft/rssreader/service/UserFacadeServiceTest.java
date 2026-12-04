@@ -144,6 +144,59 @@ class UserFacadeServiceTest {
     verify(readMarkerRepository, never()).deleteByUserIdAndRssUuid(anyLong(), anyString());
   }
 
+  @Test
+  void renamingAFeedRenewsFeedNameOfItsItems() {
+    when(userConfigService.findConfigById(1L)).thenReturn(
+        config(1L, group("g1", feed("rss-a", "E2E OK"), feed("rss-b", "E2E Keep"))));
+    when(appConfigService.getConfig()).thenReturn(appConfig(2L));
+
+    service.saveConfig(config(1L, group("g1", feed("rss-a", "E2E OK renamed"), feed("rss-b", "E2E Keep"))));
+
+    verify(rssItemRepository).updateFeedNameByUserIdAndRssUuid(1L, "rss-a", "E2E OK renamed");
+    // Фид, имени которого не касались, свои подписи не теряет; записи никто не удаляет.
+    verify(rssItemRepository, never()).updateFeedNameByUserIdAndRssUuid(anyLong(), eq("rss-b"), anyString());
+    verify(rssItemRepository, never()).deleteAllByUserIdAndRssUuid(anyLong(), anyString());
+    verify(readMarkerRepository, never()).deleteByUserIdAndRssUuid(anyLong(), anyString());
+  }
+
+  @Test
+  void sameFeedNameTouchesNothing() {
+    when(userConfigService.findConfigById(1L)).thenReturn(
+        config(1L, group("g1", feed("rss-a", "E2E OK"))));
+    when(appConfigService.getConfig()).thenReturn(appConfig(2L));
+
+    service.saveConfig(config(1L, group("g1", feed("rss-a", "E2E OK"))));
+
+    verify(rssItemRepository, never()).updateFeedNameByUserIdAndRssUuid(anyLong(), anyString(), anyString());
+    verify(rssItemRepository, never()).deleteAllByUserIdAndRssUuid(anyLong(), anyString());
+  }
+
+  @Test
+  void blankFeedNameDoesNotWipeItemFeedNames() {
+    when(userConfigService.findConfigById(1L)).thenReturn(
+        config(1L, group("g1", feed("rss-a", "E2E OK"))));
+    when(appConfigService.getConfig()).thenReturn(appConfig(2L));
+
+    // Пустое имя — отсутствие данных, а не новое имя: подписи записей не обнуляются.
+    service.saveConfig(config(1L, group("g1", feed("rss-a", ""))));
+
+    verify(rssItemRepository, never()).updateFeedNameByUserIdAndRssUuid(anyLong(), anyString(), anyString());
+    verify(rssItemRepository, never()).deleteAllByUserIdAndRssUuid(anyLong(), anyString());
+  }
+
+  @Test
+  void renamedAndRemovedFeedIsOnlyRemovedOnce() {
+    when(userConfigService.findConfigById(1L)).thenReturn(
+        config(1L, group("g1", feed("rss-a", "E2E OK"), feed("rss-b", "E2E Keep"))));
+    when(appConfigService.getConfig()).thenReturn(appConfig(2L));
+
+    // Фид переименовали И удалили другим запросом: каскад не должен превратиться в правку имени.
+    service.saveConfig(config(1L, group("g1", feed("rss-b", "E2E Keep"))));
+
+    verify(rssItemRepository).deleteAllByUserIdAndRssUuid(1L, "rss-a");
+    verify(rssItemRepository, never()).updateFeedNameByUserIdAndRssUuid(anyLong(), anyString(), anyString());
+  }
+
   private UserConfigDto config(Long id, Group... groups) {
     return UserConfigDto.builder()
         .id(id)
@@ -158,6 +211,14 @@ class UserFacadeServiceTest {
             .map(rssUuid -> RssConfig.builder().uuid(rssUuid).build())
             .collect(Collectors.toList()))
         .build();
+  }
+
+  private Group group(String uuid, RssConfig... rssConfigs) {
+    return Group.builder().uuid(uuid).rssConfigs(List.of(rssConfigs)).build();
+  }
+
+  private RssConfig feed(String rssUuid, String name) {
+    return RssConfig.builder().uuid(rssUuid).name(name).build();
   }
 
   private AppConfigDto appConfig(Long defaultUserId) {
