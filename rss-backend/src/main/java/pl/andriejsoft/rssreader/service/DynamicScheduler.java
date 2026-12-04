@@ -15,6 +15,7 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import org.springframework.scheduling.support.CronExpression;
 import org.springframework.scheduling.support.CronTrigger;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 import org.springframework.web.servlet.View;
 import pl.andriejsoft.rssreader.dto.UserConfigDto;
 import pl.andriejsoft.rssreader.entity.AppConfigEntity;
@@ -158,6 +159,8 @@ public class DynamicScheduler {
         ScheduledFuture<?> future = scheduler.scheduleWithFixedDelay(job, interval);
         scheduledTasks.put(id, future);
         updateNextRunAt(task, LocalDateTime.now().plus(interval));
+      } else {
+        reportUnschedulable(task, cron);
       }
     }
 
@@ -196,6 +199,28 @@ public class DynamicScheduler {
     } finally {
       feedLockService.unlock(id);
     }
+  }
+
+  /**
+   * DEF-63: ни cron, ни интервал не подошли — задача не поставлена, и раньше об этом
+   * не сообщалось никогда (`nextRunAt=null`, ответ импорта `ok:true`).
+   *
+   * Пустые `refreshCronExpression` и `refreshMinutes` (в том числе `refreshMinutes=0`) —
+   * осознанный режим «только вручную», он ошибкой не считается. А вот незавершённую
+   * конфигурацию — битый cron без рабочего интервала — планировщик обязан показать
+   * в диагностике фида.
+   */
+  private void reportUnschedulable(JobParams task, String cron) {
+    String id = task.getRss().getUuid();
+    Integer refreshMinutes = task.getRss().getRefreshMinutes();
+    if (!StringUtils.hasText(cron) && (refreshMinutes == null || refreshMinutes <= 0)) {
+      log.debug("Feed {} has no refresh schedule — manual refresh only", id);
+      return;
+    }
+
+    FeedFailure failure = FeedFailure.invalidSchedule(cron);
+    log.warn("Cannot schedule feed {} [{}] {}", id, failure.code(), failure.message());
+    feedHealthService.recordScheduleError(task.getUserId(), id, failure.code(), failure.message());
   }
 
   private void updateNextRunAt(JobParams task, LocalDateTime nextRunAt) {

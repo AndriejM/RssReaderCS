@@ -36,9 +36,20 @@ public record FeedFailure(String code, String message) {
   public static final String PARSE_ERROR = "PARSE_ERROR";
   public static final String HTTP_ERROR = "HTTP_ERROR";
   public static final String FETCH_ERROR = "FETCH_ERROR";
+  public static final String INVALID_SCHEDULE = "INVALID_SCHEDULE";
 
   public static FeedFailure httpError(int status) {
     return new FeedFailure(HTTP_ERROR, "HTTP " + status);
+  }
+
+  /**
+   * DEF-63: cron, который планировщик отвергает, а рабочего интервала нет —
+   * задача обновления не ставится вообще. Вызывается только для непустого cron:
+   * пустой cron без интервала — это режим «только вручную», а не ошибка.
+   */
+  public static FeedFailure invalidSchedule(String cron) {
+    return new FeedFailure(INVALID_SCHEDULE, "Feed is not scheduled: refresh cron '" + cron.trim()
+        + "' is not valid (Spring expects 6 fields), so it never refreshes automatically");
   }
 
   public static FeedFailure of(Throwable error, String feedUrl) {

@@ -57,6 +57,22 @@ public class FeedHealthService {
     });
   }
 
+  /**
+   * DEF-63: планировщик не смог поставить задачу обновления — фид не будет обновляться
+   * сам, и диагностика фида обязана об этом сказать.
+   *
+   * В отличие от {@link #recordFailure} загрузки не было: счётчик неудачных загрузок и
+   * backoff трогать нельзя, иначе починенный cron остался бы в паузе до 24 часов.
+   */
+  public void recordScheduleError(Long userId, String rssUuid, String errorCode, String errorMessage) {
+    userConfigService.updateRssConfig(userId, rssUuid, rss -> {
+      rss.setLastErrorAt(LocalDateTime.now());
+      rss.setLastErrorCode(errorCode);
+      rss.setLastErrorMessage(truncate(errorMessage));
+      rss.setNextRunAt(null);
+    });
+  }
+
   public void updateIcon(Long userId, String rssUuid, String icon) {
     if (!StringUtils.hasText(icon)) {
       return;
