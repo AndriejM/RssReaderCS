@@ -1,0 +1,221 @@
+{
+ "runId": "mx91aq35",
+ "cases": [
+  {
+   "id": "A1",
+   "what": "статус прочитанных записей после «Забыть прочитанное» (READ → NEW)",
+   "expected": {
+    "before": "READ",
+    "after": "NEW"
+   },
+   "actual": {
+    "before": [
+     "READ",
+     "READ"
+    ],
+    "after": [
+     "READ",
+     "READ"
+    ]
+   }
+  },
+  {
+   "id": "A2",
+   "what": "прочитанные записи вернулись в GET /rss/list",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "actual": {
+    "before": 0,
+    "after": 0
+   }
+  },
+  {
+   "id": "A3",
+   "what": "счётчик непрочитанных вырос не менее чем на число сброшенных записей",
+   "expected": ">= 2",
+   "actual": 0
+  },
+  {
+   "id": "A4",
+   "what": "колонка заголовков: прочитанные записи появились (остальные и так видны)",
+   "expected": {
+    "before": 2,
+    "after": 4
+   },
+   "actual": {
+    "before": 2,
+    "after": 2,
+    "beforeShown": {
+     "1": 1,
+     "2": 1,
+     "3": 0,
+     "4": 0
+    },
+    "afterShown": {
+     "1": 1,
+     "2": 1,
+     "3": 0,
+     "4": 0
+    }
+   }
+  },
+  {
+   "id": "A5",
+   "what": "повторный «Забыть прочитанное» идемпотентен",
+   "expected": {
+    "statuses": [
+     "NEW",
+     "NEW"
+    ],
+    "inList": 2
+   },
+   "actual": {
+    "statuses": [
+     "READ",
+     "READ"
+    ],
+    "inList": 0
+   }
+  },
+  {
+   "id": "A6",
+   "what": "refresh фида после сброса не добавляет дубли",
+   "expected": {
+    "added": 0,
+    "listTotal": 2
+   },
+   "actual": {
+    "added": 0,
+    "listTotal": 2
+   }
+  }
+ ],
+ "seedStatus": 200,
+ "refresh": {
+  "status": 200,
+  "ok": true,
+  "seen": 4,
+  "added": 4
+ },
+ "seeded": {
+  "items": 4,
+  "unread": 441
+ },
+ "readIds": [
+  1177,
+  1178
+ ],
+ "markReadStatuses": [
+  200,
+  200
+ ],
+ "before": {
+  "statuses": [
+   "READ",
+   "READ"
+  ],
+  "inList": 0,
+  "listTotal": 2,
+  "unread": 439
+ },
+ "beforeUi": {
+  "label": "читалка до «Забыть прочитанное»",
+  "shown": {
+   "1": 1,
+   "2": 1,
+   "3": 0,
+   "4": 0
+  },
+  "total": 2
+ },
+ "forgetUi": {
+  "dialog": {
+   "title": "",
+   "buttons": [
+    "Отмена",
+    "Забыть"
+   ]
+  },
+  "deleteReqs": [
+   {
+    "m": "DELETE",
+    "p": "/read-markers/1",
+    "s": 200
+   }
+  ]
+ },
+ "after": {
+  "statuses": [
+   "READ",
+   "READ"
+  ],
+  "inList": 0,
+  "listTotal": 2,
+  "unread": 439
+ },
+ "afterUi": {
+  "label": "читалка после «Забыть прочитанное»",
+  "shown": {
+   "1": 1,
+   "2": 1,
+   "3": 0,
+   "4": 0
+  },
+  "total": 2
+ },
+ "globalUnreadDelta": 0,
+ "forgetAgain": {
+  "dialog": {
+   "title": "",
+   "buttons": [
+    "Отмена",
+    "Забыть"
+   ]
+  },
+  "deleteReqs": [
+   {
+    "m": "DELETE",
+    "p": "/read-markers/1",
+    "s": 200
+   }
+  ]
+ },
+ "afterSecond": {
+  "statuses": [
+   "READ",
+   "READ"
+  ],
+  "inList": 0,
+  "unread": 439
+ },
+ "reRefresh": {
+  "status": 200,
+  "ok": true,
+  "seen": 4,
+  "added": 0,
+  "skipped": 4,
+  "listTotal": 2
+ },
+ "diag": {
+  "settings": {
+   "url": "/settings",
+   "dom": 300,
+   "heapMB": 79.9,
+   "dialogs": 0,
+   "reqs": 5,
+   "uncaught": 0,
+   "uncaughtShown": 0,
+   "errs": 0,
+   "at": "settings"
+  }
+ },
+ "cleanup": {
+  "itemsMarkedRead": 2,
+  "itemsLeft": 0,
+  "feedsLeft": 0,
+  "groupsLeft": 1
+ },
+ "finishedAt": "2026-12-04T13:43:28.190Z"
+}
