@@ -23,6 +23,8 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import pl.andriejsoft.rssreader.entity.ReadMarker;
 import pl.andriejsoft.rssreader.entity.RssItem;
+import pl.andriejsoft.rssreader.entity.RssItemProjection;
+import pl.andriejsoft.rssreader.enums.RssItemStatus;
 import pl.andriejsoft.rssreader.enums.SourceIdType;
 import pl.andriejsoft.rssreader.repository.ReadMarkerRepository;
 import pl.andriejsoft.rssreader.repository.RssItemRepository;
@@ -124,6 +126,39 @@ class ReadMarkerServiceTest {
     assertThat(saved.getSourceId()).isEqualTo("guid-1");
     assertThat(saved.getSourceIdType()).isEqualTo(SourceIdType.GUID);
     assertThat(saved.getRssUuid()).isEqualTo("rss-1");
+  }
+
+  @Test
+  void rememberAsReadWritesSameMarkerAsMarkRead() {
+    // DEF-64: джоба чистки удаляет строку и видит запись только проекцией — маркер должен
+    // получаться тот же, иначе saveIfNew его не распознает и вернёт запись в ленту.
+    service.rememberAsRead(new Projection(USER_ID, "rss-1", "guid-1", SourceIdType.GUID,
+        "https://example.com/a", LocalDateTime.now()));
+
+    ReadMarker saved = captureSaved();
+    assertThat(saved.getUserId()).isEqualTo(USER_ID);
+    assertThat(saved.getRssUuid()).isEqualTo("rss-1");
+    assertThat(saved.getSourceId()).isEqualTo("guid-1");
+    assertThat(saved.getSourceIdType()).isEqualTo(SourceIdType.GUID);
+    assertThat(saved.getLink()).isEqualTo("https://example.com/a");
+    assertThat(saved.getMarkedAt()).isNotNull();
+  }
+
+  @Test
+  void rememberAsReadIsNoOpWhenAlreadyRead() {
+    when(readMarkerRepository.existsByUserIdAndSourceId(USER_ID, "guid-1")).thenReturn(true);
+
+    assertThat(service.rememberAsRead(new Projection(USER_ID, "rss-1", "guid-1",
+        SourceIdType.GUID, "https://example.com/a", LocalDateTime.now()))).isNull();
+    verify(readMarkerRepository, never()).save(any());
+  }
+
+  @Test
+  void rememberAsReadIsNoOpForNullOrItemWithoutUser() {
+    assertThat(service.rememberAsRead((RssItemProjection) null)).isNull();
+    assertThat(service.rememberAsRead(new Projection(null, "rss-1", "guid-1",
+        SourceIdType.GUID, "https://example.com/a", LocalDateTime.now()))).isNull();
+    verifyNoInteractions(readMarkerRepository);
   }
 
   @Test
@@ -238,6 +273,71 @@ class ReadMarkerServiceTest {
     service.trim(null);
 
     verifyNoInteractions(readMarkerRepository);
+  }
+
+  /** DEF-64: то, что отдаёт {@code RssItemRepository#findReadItemsOlderThan}. */
+  private record Projection(Long userId, String rssUuid, String sourceId, SourceIdType sourceIdType,
+      String link, LocalDateTime pubDate) implements RssItemProjection {
+
+    @Override
+    public Long getUserId() {
+      return userId;
+    }
+
+    @Override
+    public String getRssUuid() {
+      return rssUuid;
+    }
+
+    @Override
+    public String getSourceId() {
+      return sourceId;
+    }
+
+    @Override
+    public SourceIdType getSourceIdType() {
+      return sourceIdType;
+    }
+
+    @Override
+    public String getLink() {
+      return link;
+    }
+
+    @Override
+    public LocalDateTime getPubDate() {
+      return pubDate;
+    }
+
+    @Override
+    public Long getId() {
+      return 1L;
+    }
+
+    @Override
+    public String getGroupUuid() {
+      return "group-1";
+    }
+
+    @Override
+    public RssItemStatus getStatus() {
+      return RssItemStatus.READ;
+    }
+
+    @Override
+    public String getTitle() {
+      return "Title";
+    }
+
+    @Override
+    public String getFeedName() {
+      return "Example";
+    }
+
+    @Override
+    public LocalDateTime getFetchedAt() {
+      return pubDate;
+    }
   }
 
   private RssItem item(String link) {

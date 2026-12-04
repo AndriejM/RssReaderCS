@@ -3,12 +3,14 @@ package pl.andriejsoft.rssreader.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -33,10 +35,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
+import org.mockito.InOrder;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import pl.andriejsoft.rssreader.entity.RssItem;
+import pl.andriejsoft.rssreader.entity.RssItemProjection;
 import pl.andriejsoft.rssreader.entity.model.RssConfig;
+import pl.andriejsoft.rssreader.enums.RssItemStatus;
 import pl.andriejsoft.rssreader.enums.SourceIdType;
 import pl.andriejsoft.rssreader.repository.RssItemRepository;
 
@@ -499,6 +504,116 @@ class RssLoaderServiceTest {
 
     verify(rssItemRepository).setStatusByUserIdAndStatusAndPubDate(USER_ID, cutoff);
     verify(rssItemRepository).deleteByUserIdAndStatusAndPubDate(USER_ID, cutoff);
+  }
+
+  @Test
+  void marksExpiredItemsReadBeforeDeletingThem() {
+    // DEF-64: после удаления строки память о записи держится только на read-маркере.
+    // Без него saveIfNew на ближайшем refresh возвращает запись в ленту непрочитанной,
+    // и цикл «удалили — добавили» повторяется каждые 15 минут.
+    LocalDateTime cutoff = LocalDateTime.now().minusDays(4);
+    when(rssItemRepository.findReadItemsOlderThan(USER_ID, cutoff))
+        .thenReturn(List.of(projection("guid-old"), projection("guid-ancient")));
+
+    service.deleteForExpiredItems(USER_ID, cutoff);
+
+    InOrder inOrder = inOrder(rssItemRepository, readMarkerService);
+    inOrder.verify(rssItemRepository).findReadItemsOlderThan(USER_ID, cutoff);
+    inOrder.verify(readMarkerService).rememberAsRead(projectionEq("guid-old"));
+    inOrder.verify(readMarkerService).rememberAsRead(projectionEq("guid-ancient"));
+    inOrder.verify(rssItemRepository).deleteByUserIdAndStatusAndPubDate(USER_ID, cutoff);
+  }
+
+  @Test
+  void marksFeedItemsReadBeforeDeletingThem() {
+    LocalDateTime cutoff = LocalDateTime.now().minusHours(60);
+    when(rssItemRepository.findFeedItemsOlderThan(USER_ID, "rss-1", cutoff))
+        .thenReturn(List.of(projection("guid-90m")));
+
+    service.deleteFeedItemsBefore(USER_ID, "rss-1", cutoff);
+
+    InOrder inOrder = inOrder(rssItemRepository, readMarkerService);
+    inOrder.verify(rssItemRepository).findFeedItemsOlderThan(USER_ID, "rss-1", cutoff);
+    inOrder.verify(readMarkerService).rememberAsRead(projectionEq("guid-90m"));
+    inOrder.verify(rssItemRepository).deleteByUserIdAndRssUuidAndPubDateBefore(USER_ID, "rss-1", cutoff);
+  }
+
+  @Test
+  void cleanupWritesNoMarkersWhenNothingIsExpired() {
+    LocalDateTime cutoff = LocalDateTime.now().minusDays(4);
+
+    service.deleteForExpiredItems(USER_ID, cutoff);
+    service.deleteFeedItemsBefore(USER_ID, "rss-1", cutoff);
+
+    verify(readMarkerService, never()).rememberAsRead(any(RssItemProjection.class));
+  }
+
+  private static RssItemProjection projection(String sourceId) {
+    return new RssItemProjection() {
+      @Override
+      public Long getId() {
+        return 7L;
+      }
+
+      @Override
+      public Long getUserId() {
+        return USER_ID;
+      }
+
+      @Override
+      public String getGroupUuid() {
+        return GROUP_UUID;
+      }
+
+      @Override
+      public String getRssUuid() {
+        return "rss-1";
+      }
+
+      @Override
+      public RssItemStatus getStatus() {
+        return RssItemStatus.READ;
+      }
+
+      @Override
+      public String getLink() {
+        return "https://example.com/" + sourceId;
+      }
+
+      @Override
+      public String getTitle() {
+        return sourceId;
+      }
+
+      @Override
+      public LocalDateTime getPubDate() {
+        return LocalDateTime.now().minusDays(5);
+      }
+
+      @Override
+      public String getSourceId() {
+        return sourceId;
+      }
+
+      @Override
+      public SourceIdType getSourceIdType() {
+        return SourceIdType.GUID;
+      }
+
+      @Override
+      public String getFeedName() {
+        return "Example";
+      }
+
+      @Override
+      public LocalDateTime getFetchedAt() {
+        return LocalDateTime.now().minusDays(5);
+      }
+    };
+  }
+
+  private static RssItemProjection projectionEq(String sourceId) {
+    return argThat((RssItemProjection item) -> sourceId.equals(item.getSourceId()));
   }
 
   private void stubXml(int status, String xml) throws Exception {
