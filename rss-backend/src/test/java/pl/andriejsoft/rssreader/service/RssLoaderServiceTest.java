@@ -384,25 +384,86 @@ class RssLoaderServiceTest {
   }
 
   @Test
-  void jsonFeedWithoutItemsArrayIsIgnored() throws Exception {
+  void jsonFeedWithoutItemsIsRecordedAsEmptyFeed() throws Exception {
     stubResponse(200, "{\"title\":\"no items\"}".getBytes(StandardCharsets.UTF_8), "application/json", null, null);
 
     RssLoadResult result = service.loadRss(USER_ID, GROUP_UUID, rss);
 
-    assertThat(result.isOk()).isTrue();
-    assertThat(result.getSeen()).isZero();
+    assertThat(result.isOk()).isFalse();
+    assertThat(result.getError()).isEqualTo("Feed contains no items");
+    verify(feedHealthService).recordFailure(USER_ID, "rss-1", FeedFailure.EMPTY_FEED, result.getError());
     verifyNoInteractions(rssItemRepository);
   }
 
   @Test
-  void blankBodyIsTreatedAsEmptyFeed() throws Exception {
+  void blankBodyIsRecordedAsEmptyResponse() throws Exception {
     stubXml(200, "");
 
     RssLoadResult result = service.loadRss(USER_ID, GROUP_UUID, rss);
 
-    assertThat(result.isOk()).isTrue();
-    assertThat(result.getSeen()).isZero();
+    assertThat(result.isOk()).isFalse();
+    assertThat(result.getError()).isEqualTo("Feed returned an empty response");
+    verify(feedHealthService).recordFailure(USER_ID, "rss-1", FeedFailure.EMPTY_FEED, result.getError());
     verifyNoInteractions(rssItemRepository);
+  }
+
+  /**
+   * DEF-15: обрезанный XML. rss-reader проглатывает {@code XMLStreamException} и отдаёт
+   * пустой поток, поэтому раньше этот случай доходил до UI как успешная загрузка
+   * ({@code ok:true, seen:0}) и фид выглядел здоровым.
+   */
+  @Test
+  void truncatedXmlIsRecordedAsParseError() throws Exception {
+    String truncated = rssXml(
+        itemXml("First", "https://example.com/1", "guid-1", "Mon, 02 Jan 2006 15:04:05 GMT", "d"));
+    truncated = truncated.substring(0, truncated.indexOf("<pubDate>"));
+    stubXml(200, truncated);
+
+    RssLoadResult result = service.loadRss(USER_ID, GROUP_UUID, rss);
+
+    assertThat(result.isOk()).isFalse();
+    assertThat(result.getError()).startsWith("Feed could not be parsed");
+    verify(feedHealthService).recordFailure(USER_ID, "rss-1", FeedFailure.PARSE_ERROR, result.getError());
+    verifyNoInteractions(rssItemRepository);
+  }
+
+  @Test
+  void validFeedWithoutItemsIsRecordedAsEmptyFeed() throws Exception {
+    stubXml(200, rssXml());
+
+    RssLoadResult result = service.loadRss(USER_ID, GROUP_UUID, rss);
+
+    assertThat(result.isOk()).isFalse();
+    assertThat(result.getError()).isEqualTo("Feed contains no items");
+    verify(feedHealthService).recordFailure(USER_ID, "rss-1", FeedFailure.EMPTY_FEED, result.getError());
+  }
+
+  @Test
+  void htmlPageInsteadOfFeedIsRecordedAsParseError() throws Exception {
+    stubResponse(200, "<!DOCTYPE html><html><body><p>News</p></body></html>".getBytes(StandardCharsets.UTF_8),
+        "text/html", null, null);
+
+    RssLoadResult result = service.loadRss(USER_ID, GROUP_UUID, rss);
+
+    assertThat(result.isOk()).isFalse();
+    assertThat(result.getError()).contains("not an RSS/Atom document (root element <html>)");
+    verify(feedHealthService).recordFailure(USER_ID, "rss-1", FeedFailure.PARSE_ERROR, result.getError());
+  }
+
+  /**
+   * Пустой фид не должен выглядеть как успех ни в одном из его признаков: ни
+   * {@code lastOkAt}, ни иконка, ни счётчик прочитанного.
+   */
+  @Test
+  void emptyFeedDoesNotRecordSuccess() throws Exception {
+    rss.setIcon(null);
+    stubXml(200, rssXml());
+
+    service.loadRss(USER_ID, GROUP_UUID, rss);
+
+    verify(feedHealthService, never()).recordSuccess(any(), anyString(), any(), any(), any());
+    verify(feedHealthService, never()).updateIcon(any(), anyString(), anyString());
+    verifyNoInteractions(faviconService, rssItemRepository);
   }
 
   @Test

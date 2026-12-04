@@ -159,6 +159,28 @@ class FeedFailureTest {
         .contains("never refreshes automatically");
   }
 
+  @Test
+  void parseErrorCarriesTheReasonFromTheProbe() {
+    // DEF-15: rss-reader не бросает ошибку разбора, поэтому причину приносит XmlFeedProbe —
+    // и она обязана дойти до пользователя, а не превратиться в «пустой фид».
+    FeedFailure result = FeedFailure.parseError("XML document structures must start and end within the same entity");
+
+    assertThat(result.code()).isEqualTo(FeedFailure.PARSE_ERROR);
+    assertThat(result.message())
+        .startsWith("Feed could not be parsed")
+        .contains("XML document structures must start and end within the same entity");
+  }
+
+  @Test
+  void emptyFeedAndEmptyResponseShareTheCodeButSayDifferentThings() {
+    // DEF-15: «загрузилось, но записей нет» и «сервер ничего не прислал» — один код
+    // (пользователю важно, что фид не работает), но разные сообщения.
+    assertThat(FeedFailure.emptyFeed().code()).isEqualTo(FeedFailure.EMPTY_FEED);
+    assertThat(FeedFailure.emptyFeed().message()).isEqualTo("Feed contains no items");
+    assertThat(FeedFailure.emptyResponse().code()).isEqualTo(FeedFailure.EMPTY_FEED);
+    assertThat(FeedFailure.emptyResponse().message()).isEqualTo("Feed returned an empty response");
+  }
+
   /** HttpClient бросает своё исключение поверх, поэтому оборачиваем в RuntimeException. */
   private static Exception wrapped(Exception cause) {
     return new RuntimeException(cause);
