@@ -1,0 +1,91 @@
+{
+ "runId": "mx923c82",
+ "origin": "http://127.0.0.1:8082",
+ "cases": [
+  {
+   "id": "A1",
+   "what": "icon фида A (без icon в конфиге) сохранил порт ленты",
+   "expected": "http://127.0.0.1:8082/favicon.ico",
+   "actual": "http://127.0.0.1/favicon.ico",
+   "ok": false
+  },
+  {
+   "id": "A2",
+   "what": "icon фида B (явный icon) не тронут",
+   "expected": "http://127.0.0.1:8082/favicon.ico",
+   "actual": "http://127.0.0.1:8082/favicon.ico",
+   "ok": true
+  },
+  {
+   "id": "A3",
+   "what": "читалка: src у <img> с портом, картинка загружена, ошибок нет",
+   "expected": {
+    "withPort": 2,
+    "loaded": 2,
+    "imgErrors": 0
+   },
+   "actual": {
+    "withPort": 1,
+    "loaded": 1,
+    "imgErrors": 0
+   }
+  },
+  {
+   "id": "A4",
+   "what": "повторный refresh не перезаписывает уже сохранённый icon",
+   "expected": "http://127.0.0.1/favicon.ico",
+   "actual": "http://127.0.0.1/favicon.ico",
+   "ok": true
+  }
+ ],
+ "seedStatus": 200,
+ "refresh": {
+  "A": {
+   "status": 200,
+   "ok": true,
+   "error": null,
+   "added": 2
+  },
+  "B": {
+   "status": 200,
+   "ok": true,
+   "error": null,
+   "added": 1
+  }
+ },
+ "iconA": "http://127.0.0.1/favicon.ico",
+ "iconB": "http://127.0.0.1:8082/favicon.ico",
+ "items": 3,
+ "ui": {
+  "label": "колонка фидов",
+  "feeds": [
+   {
+    "name": "HHARNESS DEF-44 A0",
+    "src": "<нет img>",
+    "loaded": false
+   },
+   {
+    "name": "HARNESS DEF-44 B0",
+    "src": "http://127.0.0.1:8082/favicon.ico",
+    "loaded": true
+   }
+  ]
+ },
+ "imgErrors": 0,
+ "refresh2": {
+  "A": {
+   "status": 200,
+   "ok": true,
+   "error": null,
+   "added": 0
+  }
+ },
+ "iconA2": "http://127.0.0.1/favicon.ico",
+ "cleanup": {
+  "itemsMarkedRead": 3,
+  "itemsLeft": 0,
+  "feedsLeft": 0,
+  "groupsLeft": 1
+ },
+ "finishedAt": "2026-12-04T14:05:39.760Z"
+}
