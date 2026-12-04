@@ -34,6 +34,7 @@ public record FeedFailure(String code, String message) {
   public static final String TLS_ERROR = "TLS_ERROR";
   public static final String NETWORK_ERROR = "NETWORK_ERROR";
   public static final String PARSE_ERROR = "PARSE_ERROR";
+  public static final String EMPTY_FEED = "EMPTY_FEED";
   public static final String HTTP_ERROR = "HTTP_ERROR";
   public static final String FETCH_ERROR = "FETCH_ERROR";
   public static final String INVALID_SCHEDULE = "INVALID_SCHEDULE";
@@ -50,6 +51,31 @@ public record FeedFailure(String code, String message) {
   public static FeedFailure invalidSchedule(String cron) {
     return new FeedFailure(INVALID_SCHEDULE, "Feed is not scheduled: refresh cron '" + cron.trim()
         + "' is not valid (Spring expects 6 fields), so it never refreshes automatically");
+  }
+
+  /**
+   * DEF-15: загрузка прошла (2xx, документ разобран), но ни одной записи в нём нет.
+   * Успехом это быть не может: фид либо сломан, либо пуст, и в обоих случаях
+   * пользователю об этом надо сказать.
+   */
+  public static FeedFailure emptyFeed() {
+    return new FeedFailure(EMPTY_FEED, "Feed contains no items");
+  }
+
+  /** DEF-15: сервер ответил 2xx, но тело ответа пустое. */
+  public static FeedFailure emptyResponse() {
+    return new FeedFailure(EMPTY_FEED, "Feed returned an empty response");
+  }
+
+  /**
+   * DEF-15: документ не является разбором — причина из {@code XmlFeedProbe}.
+   *
+   * Обычного пути «исключение → {@link #of}» для этого случая нет: rss-reader пишет
+   * {@code XMLStreamException} в свой лог и заканчивает поток записей, поэтому обрезанный
+   * XML приходит в приложение как пустой список.
+   */
+  public static FeedFailure parseError(String detail) {
+    return describe(PARSE_ERROR, "Feed could not be parsed", detail);
   }
 
   public static FeedFailure of(Throwable error, String feedUrl) {

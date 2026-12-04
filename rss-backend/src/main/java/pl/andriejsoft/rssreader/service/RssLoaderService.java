@@ -34,6 +34,7 @@ import pl.andriejsoft.rssreader.entity.model.RssItemPayload;
 import pl.andriejsoft.rssreader.enums.SourceIdType;
 import pl.andriejsoft.rssreader.repository.RssItemRepository;
 import pl.andriejsoft.rssreader.utils.InvalidXmlCharacterFilter;
+import pl.andriejsoft.rssreader.utils.XmlFeedProbe;
 
 @Service
 @RequiredArgsConstructor
@@ -78,6 +79,15 @@ public class RssLoaderService {
 
       String decoded = encodingService.decode(response.body(), response.contentType());
       List<FeedEntry> entries = parse(decoded, response.contentType());
+      if (entries.isEmpty()) {
+        // DEF-15: ни одной записи — это не успех. RSS-ридер не отдаёт ошибку разбора
+        // наружу, поэтому обрезанный XML приходил сюда как пустой список, и фид
+        // выглядел здоровым: ok:true, lastOkAt обновлён, бейдж «ОК».
+        FeedFailure failure = emptyFeedFailure(decoded, response.contentType());
+        log.warn("Feed {} yielded no items [{}] {}", rss.getUrl(), failure.code(), failure.message());
+        feedHealthService.recordFailure(userId, rss.getUuid(), failure.code(), failure.message());
+        return RssLoadResult.builder().ok(false).error(failure.message()).build();
+      }
       entries.sort(Comparator.comparing(FeedEntry::pubDate,
           Comparator.nullsFirst(Comparator.naturalOrder())).reversed());
 
@@ -183,6 +193,25 @@ public class RssLoaderService {
       return parseJsonFeed(trimmed);
     }
     return parseXmlFeed(decoded);
+  }
+
+  /**
+   * DEF-15: почему из фида не прочиталось ни одной записи. JSON-разбор (Jackson) ошибку
+   * бросает, и она уходит в общий {@code catch}, а XML-ридер — нет, поэтому кривой XML
+   * различаем отдельной пробой ({@code XmlFeedProbe}).
+   */
+  private FeedFailure emptyFeedFailure(String decoded, String contentType) {
+    if (!StringUtils.hasText(decoded)) {
+      return FeedFailure.emptyResponse();
+    }
+    if (isJson(contentType, decoded.trim())) {
+      return FeedFailure.emptyFeed();
+    }
+    InputStream stream = new InvalidXmlCharacterFilter()
+        .filter(new ByteArrayInputStream(decoded.getBytes(StandardCharsets.UTF_8)));
+    return XmlFeedProbe.firstProblem(stream)
+        .map(FeedFailure::parseError)
+        .orElseGet(FeedFailure::emptyFeed);
   }
 
   private boolean isJson(String contentType, String trimmed) {
