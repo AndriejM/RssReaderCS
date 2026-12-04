@@ -9,6 +9,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 import pl.andriejsoft.rssreader.entity.ReadMarker;
 import pl.andriejsoft.rssreader.entity.RssItem;
+import pl.andriejsoft.rssreader.entity.RssItemProjection;
+import pl.andriejsoft.rssreader.enums.SourceIdType;
 import pl.andriejsoft.rssreader.repository.ReadMarkerRepository;
 import pl.andriejsoft.rssreader.repository.RssItemRepository;
 
@@ -44,23 +46,41 @@ public class ReadMarkerService {
 
   @Transactional
   public ReadMarker markRead(RssItem item) {
-    if (item == null || item.getUserId() == null) {
+    return item == null ? null : rememberAsRead(item.getUserId(), item.getRssUuid(), item.getLink(),
+        item.getSourceId(), item.getSourceIdType(), item.getPubDate());
+  }
+
+  /**
+   * DEF-64: тот же маркер, что пишет {@link #markRead(RssItem)}, но для записи, отданной
+   * проекцией. Нужен джобе чистки: она удаляет строку, а вместе с ней исчезает и единственная
+   * память о записи, кроме маркера, — без него ближайший refresh возвращает запись в ленту
+   * непрочитанной.
+   */
+  @Transactional
+  public ReadMarker rememberAsRead(RssItemProjection item) {
+    return item == null ? null : rememberAsRead(item.getUserId(), item.getRssUuid(), item.getLink(),
+        item.getSourceId(), item.getSourceIdType(), item.getPubDate());
+  }
+
+  private ReadMarker rememberAsRead(Long userId, String rssUuid, String link, String itemSourceId,
+      SourceIdType sourceIdType, LocalDateTime pubDate) {
+    if (userId == null) {
       return null;
     }
-    String sourceId = StringUtils.hasText(item.getSourceId()) ? item.getSourceId() : item.getLink();
-    if (!StringUtils.hasText(sourceId) && !StringUtils.hasText(item.getLink())) {
+    String sourceId = StringUtils.hasText(itemSourceId) ? itemSourceId : link;
+    if (!StringUtils.hasText(sourceId) && !StringUtils.hasText(link)) {
       return null;
     }
-    if (isRead(item.getUserId(), sourceId, item.getLink())) {
+    if (isRead(userId, sourceId, link)) {
       return null;
     }
     ReadMarker marker = ReadMarker.builder()
-        .userId(item.getUserId())
-        .rssUuid(item.getRssUuid())
-        .link(item.getLink())
+        .userId(userId)
+        .rssUuid(rssUuid)
+        .link(link)
         .sourceId(sourceId)
-        .sourceIdType(item.getSourceIdType())
-        .pubDate(item.getPubDate())
+        .sourceIdType(sourceIdType)
+        .pubDate(pubDate)
         .markedAt(LocalDateTime.now())
         .build();
     return readMarkerRepository.save(marker);

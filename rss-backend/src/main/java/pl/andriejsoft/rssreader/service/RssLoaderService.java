@@ -24,8 +24,10 @@ import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 import pl.andriejsoft.rssreader.entity.RssItem;
+import pl.andriejsoft.rssreader.entity.RssItemProjection;
 import pl.andriejsoft.rssreader.entity.model.JobParams;
 import pl.andriejsoft.rssreader.entity.model.RssConfig;
 import pl.andriejsoft.rssreader.entity.model.RssItemPayload;
@@ -119,11 +121,26 @@ public class RssLoaderService {
     rssItemRepository.setStatusByUserIdAndStatusAndPubDate(userId, expiredDate);
   }
 
+  /**
+   * DEF-64: до удаления строки оставляем о ней read-маркер. Иначе джоба чистки стирает
+   * запись вместе с единственной памятью о ней, а {@code saveIfNew} на ближайшем refresh
+   * не находит ни маркера, ни строки и возвращает её в ленту непрочитанной — цикл
+   * повторяется каждые 15 минут, пока лента отдаёт эти записи.
+   */
+  @Transactional
   public void deleteForExpiredItems(Long userId, LocalDateTime expiredDate) {
+    for (RssItemProjection item : rssItemRepository.findReadItemsOlderThan(userId, expiredDate)) {
+      readMarkerService.rememberAsRead(item);
+    }
     rssItemRepository.deleteByUserIdAndStatusAndPubDate(userId, expiredDate);
   }
 
+  @Transactional
   public void deleteFeedItemsBefore(Long userId, String rssUuid, LocalDateTime expiredDate) {
+    for (RssItemProjection item
+        : rssItemRepository.findFeedItemsOlderThan(userId, rssUuid, expiredDate)) {
+      readMarkerService.rememberAsRead(item);
+    }
     rssItemRepository.deleteByUserIdAndRssUuidAndPubDateBefore(userId, rssUuid, expiredDate);
   }
 

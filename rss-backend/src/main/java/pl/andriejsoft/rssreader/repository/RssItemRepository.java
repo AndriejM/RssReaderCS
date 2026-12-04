@@ -36,10 +36,31 @@ public interface RssItemRepository extends CrudRepository<RssItem, Long> {
   @Query("update RssItem u set u.status = 'READ' where u.userId = ?1 and u.pubDate < ?2 and u.status = 'NEW'")
   void setStatusByUserIdAndStatusAndPubDate(Long userId, LocalDateTime pubDate);
 
+  /**
+   * DEF-64: строки, которые джоба чистки вот-вот удалит. После удаления память о записи
+   * держится только на read-маркере, поэтому её нужно оставить, пока строка ещё видна.
+   * Проекция, а не сущность: {@code item_payload} для маркера не нужен, а выгружать его
+   * за каждую удаляемую запись — самая дорогая часть операции.
+   */
+  @Query("select u.id as id, u.userId as userId, u.groupUuid as groupUuid, u.rssUuid as rssUuid, "
+      + "u.status as status, u.link as link, u.title as title, u.pubDate as pubDate, "
+      + "u.sourceId as sourceId, u.sourceIdType as sourceIdType, u.feedName as feedName, "
+      + "u.fetchedAt as fetchedAt from RssItem u "
+      + "where u.userId = ?1 and u.status = 'READ' and u.pubDate < ?2")
+  List<RssItemProjection> findReadItemsOlderThan(Long userId, LocalDateTime pubDate);
+
   @Modifying
   @Transactional
   @Query("delete RssItem u where u.userId = ?1 and u.status = 'READ' and u.pubDate < ?2")
   void deleteByUserIdAndStatusAndPubDate(Long userId, LocalDateTime pubDate);
+
+  /** DEF-64: то же, что {@link #findReadItemsOlderThan}, для чистки фида по {@code cleanMinutes}. */
+  @Query("select u.id as id, u.userId as userId, u.groupUuid as groupUuid, u.rssUuid as rssUuid, "
+      + "u.status as status, u.link as link, u.title as title, u.pubDate as pubDate, "
+      + "u.sourceId as sourceId, u.sourceIdType as sourceIdType, u.feedName as feedName, "
+      + "u.fetchedAt as fetchedAt from RssItem u "
+      + "where u.userId = ?1 and u.rssUuid = ?2 and u.pubDate < ?3")
+  List<RssItemProjection> findFeedItemsOlderThan(Long userId, String rssUuid, LocalDateTime pubDate);
 
   @Modifying
   @Transactional
