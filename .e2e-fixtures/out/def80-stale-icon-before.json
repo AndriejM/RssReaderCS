@@ -1,0 +1,28 @@
+{
+ "runId": "mxarxg7e",
+ "brokenIcon": "http://127.0.0.1/favicon.ico",
+ "fixedIcon": "http://127.0.0.1:8082/favicon.ico",
+ "steps": [
+  {
+   "step": "seed",
+   "status": 200
+  },
+  {
+   "step": "refresh",
+   "status": 200,
+   "ok": true,
+   "added": 1,
+   "error": null
+  }
+ ],
+ "iconAfterRefresh": "http://127.0.0.1/favicon.ico",
+ "repaired": false,
+ "stillBroken": true,
+ "cleanup": {
+  "itemsMarkedRead": 1,
+  "itemsLeft": 0,
+  "feedsLeft": 0,
+  "groupsLeft": 1
+ },
+ "finishedAt": "2026-12-05T18:56:39.367Z"
+}

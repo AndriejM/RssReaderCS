@@ -1,0 +1,28 @@
+{
+ "runId": "mxary5v0",
+ "brokenIcon": "http://127.0.0.1/favicon.ico",
+ "fixedIcon": "http://127.0.0.1:8082/favicon.ico",
+ "steps": [
+  {
+   "step": "seed",
+   "status": 200
+  },
+  {
+   "step": "refresh",
+   "status": 200,
+   "ok": true,
+   "added": 1,
+   "error": null
+  }
+ ],
+ "iconAfterRefresh": "http://127.0.0.1:8082/favicon.ico",
+ "repaired": true,
+ "stillBroken": false,
+ "cleanup": {
+  "itemsMarkedRead": 1,
+  "itemsLeft": 0,
+  "feedsLeft": 0,
+  "groupsLeft": 1
+ },
+ "finishedAt": "2026-12-05T18:57:12.606Z"
+}
