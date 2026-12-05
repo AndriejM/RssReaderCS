@@ -1,0 +1,66 @@
+{
+ "cases": [
+  {
+   "id": "A1",
+   "what": "каждая опция — `<id> · <userName>`, опций ровно столько, сколько пользователей",
+   "expected": [
+    "1 · DEFAULT"
+   ],
+   "actual": [
+    "1 · DEFAULT"
+   ],
+   "ok": true
+  },
+  {
+   "id": "A2",
+   "what": "триггер показывает выбранного пользователя в формате `<id> · <userName>`",
+   "expected": {
+    "format": "`<id> · <userName>`",
+    "equalsCheckedOption": true
+   },
+   "actual": {
+    "triggerText": "1 · DEFAULT",
+    "checkedOptionText": "1 · DEFAULT"
+   },
+   "ok": true
+  },
+  {
+   "id": "B1",
+   "what": "ровно одна отмеченная опция с иконкой-индикатором (страж)",
+   "expected": "1 опция data-state=checked с svg",
+   "actual": {
+    "checkedCount": 1,
+    "withIndicator": 1
+   },
+   "ok": true
+  },
+  {
+   "id": "B2",
+   "what": "нет необработанных реджекций (страж)",
+   "expected": "uncaughtShown === 0",
+   "actual": 0,
+   "ok": true
+  }
+ ],
+ "users": [
+  {
+   "id": 1,
+   "userName": "DEFAULT"
+  }
+ ],
+ "defaultUserId": 1,
+ "options": [
+  {
+   "text": "1 · DEFAULT",
+   "checked": true,
+   "hasIndicator": true
+  }
+ ],
+ "triggerText": "1 · DEFAULT",
+ "diag": {
+  "url": "/rss-list",
+  "dom": 2178,
+  "uncaughtShown": 0
+ },
+ "finishedAt": "2026-12-05T11:32:03.778Z"
+}
