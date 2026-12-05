@@ -41,9 +41,6 @@ public class RssItem {
   @Column(name = "group_uuid")
   private String groupUuid;
 
-  @Column(name = "item_uuid")
-  private String itemUuid;
-
   @Column(name = "rss_uuid")
   @Default
   private String rssUuid = UUID.randomUUID().toString();

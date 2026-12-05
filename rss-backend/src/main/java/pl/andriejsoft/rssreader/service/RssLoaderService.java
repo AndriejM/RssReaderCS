@@ -34,6 +34,7 @@ import pl.andriejsoft.rssreader.entity.model.RssItemPayload;
 import pl.andriejsoft.rssreader.enums.SourceIdType;
 import pl.andriejsoft.rssreader.repository.RssItemRepository;
 import pl.andriejsoft.rssreader.utils.InvalidXmlCharacterFilter;
+import pl.andriejsoft.rssreader.utils.SourceIdHasher;
 import pl.andriejsoft.rssreader.utils.XmlFeedProbe;
 
 @Service
@@ -233,12 +234,12 @@ public class RssLoaderService {
     for (Item item : items) {
       String link = item.getLink().filter(StringUtils::hasText).orElse(null);
       String guid = item.getGuid().filter(StringUtils::hasText).orElse(null);
-      String sourceId = StringUtils.hasText(guid) ? guid : link;
-      if (!StringUtils.hasText(sourceId)) {
+      String identity = StringUtils.hasText(guid) ? guid : link;
+      if (!StringUtils.hasText(identity)) {
         continue;
       }
       entries.add(new FeedEntry(
-          sourceId,
+          SourceIdHasher.hash(identity),
           StringUtils.hasText(guid) ? SourceIdType.GUID : SourceIdType.LINK,
           link,
           item.getTitle().orElse(null),
@@ -260,14 +261,14 @@ public class RssLoaderService {
       String id = text(item, "id");
       String url = text(item, "url");
       String externalUrl = text(item, "external_url");
-      String sourceId = StringUtils.hasText(id) ? id : url;
-      if (!StringUtils.hasText(sourceId)) {
+      String identity = StringUtils.hasText(id) ? id : url;
+      if (!StringUtils.hasText(identity)) {
         continue;
       }
       String link = StringUtils.hasText(url) ? url : externalUrl;
       String description = cleanDescription(firstText(item, "content_text", "content_html"));
       entries.add(new FeedEntry(
-          sourceId,
+          SourceIdHasher.hash(identity),
           SourceIdType.JSON_ID,
           link,
           text(item, "title"),
@@ -285,7 +286,7 @@ public class RssLoaderService {
       return false;
     }
 
-    if (readMarkerService.isRead(userId, sourceId, link)) {
+    if (readMarkerService.isRead(userId, sourceId)) {
       log.trace("Item {} is already read, skipped.", sourceId);
       return false;
     }
@@ -312,7 +313,6 @@ public class RssLoaderService {
         .userId(userId)
         .groupUuid(groupUuid)
         .rssUuid(rss.getUuid())
-        .itemUuid(sourceId)
         .sourceId(sourceId)
         .sourceIdType(entry.sourceIdType())
         .feedName(rss.getName())

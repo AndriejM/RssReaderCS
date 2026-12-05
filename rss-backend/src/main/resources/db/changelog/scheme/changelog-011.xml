@@ -7,31 +7,28 @@
 
   <changeSet id="changeset-011-1" author="kilo">
     <addColumn tableName="rss_item">
-      <column name="source_id" type="varchar2(1024)"/>
-      <column name="source_id_type" type="varchar2(16)"/>
-      <column name="feed_name" type="varchar2(255)"/>
-      <column name="fetched_at" type="timestamp"/>
+      <column name="source_id" type="VARCHAR(64)"/>
+      <column name="source_id_type" type="VARCHAR(16)"/>
+      <column name="feed_name" type="VARCHAR(255)"/>
+      <column name="fetched_at" type="TIMESTAMP"/>
     </addColumn>
   </changeSet>
 
+  <!--
+    Backfill fetched_at for rows that predate the column. Portable (COALESCE and CURRENT_TIMESTAMP
+    work on every supported DBMS) and idempotent via the precondition.
+
+    The previous backfill also derived source_id from the raw link and shuffled item_uuid around;
+    both are gone now. source_id is a fixed-length SHA-256 hash computed in the application
+    (SourceIdHasher), which portable SQL cannot reproduce, and the item_uuid column has been dropped.
+    Pre-existing rows simply keep a NULL source_id until a feed refresh re-inserts them; a fresh
+    database has no such rows.
+  -->
   <changeSet id="changeset-011-2" author="kilo">
-    <sql dbms="h2"
-      endDelimiter=";"
-      splitStatements="true"
-      stripComments="true">
-      UPDATE rss_item
-      SET source_id = COALESCE(link, 'id:' || id),
-          source_id_type = 'LINK'
-      WHERE source_id IS NULL;
-
-      UPDATE rss_item
-      SET rss_uuid = COALESCE(item_uuid, rss_uuid)
-      WHERE item_uuid IS NOT NULL;
-
-      UPDATE rss_item
-      SET item_uuid = source_id
-      WHERE source_id IS NOT NULL;
-
+    <preConditions onFail="MARK_RAN">
+      <sqlCheck expectedResult="1">SELECT CASE WHEN COUNT(*) > 0 THEN 1 ELSE 0 END FROM rss_item WHERE fetched_at IS NULL</sqlCheck>
+    </preConditions>
+    <sql>
       UPDATE rss_item
       SET fetched_at = COALESCE(pub_date, CURRENT_TIMESTAMP)
       WHERE fetched_at IS NULL;
@@ -40,35 +37,35 @@
 
   <changeSet id="changeset-011-3" author="kilo">
     <createIndex indexName="idx_rss_item_source" tableName="rss_item">
-      <column name="user_id" type="number(19,0)"/>
-      <column name="rss_uuid" type="char(36)"/>
-      <column name="source_id" type="varchar2(1024)"/>
+      <column name="user_id"/>
+      <column name="rss_uuid"/>
+      <column name="source_id"/>
     </createIndex>
   </changeSet>
 
   <changeSet id="changeset-011-4" author="kilo">
     <createIndex indexName="idx_rss_item_feed_status" tableName="rss_item">
-      <column name="user_id" type="number(19,0)"/>
-      <column name="rss_uuid" type="char(36)"/>
-      <column name="status" type="varchar2(10)"/>
-      <column name="pub_date" type="timestamp"/>
+      <column name="user_id"/>
+      <column name="rss_uuid"/>
+      <column name="status"/>
+      <column name="pub_date"/>
     </createIndex>
   </changeSet>
 
   <changeSet id="changeset-011-5" author="kilo">
     <createTable tableName="read_marker">
-      <column name="id" type="number(19,0)">
+      <column name="id" type="BIGINT">
         <constraints primaryKey="true" primaryKeyName="PK_ReadMarker"/>
       </column>
-      <column name="user_id" type="number(19,0)">
+      <column name="user_id" type="BIGINT">
         <constraints nullable="false"/>
       </column>
-      <column name="rss_uuid" type="char(36)"/>
-      <column name="link" type="varchar2(1024)"/>
-      <column name="source_id" type="varchar2(1024)"/>
-      <column name="source_id_type" type="varchar2(16)"/>
-      <column name="pub_date" type="timestamp"/>
-      <column name="marked_at" type="timestamp">
+      <column name="rss_uuid" type="CHAR(36)"/>
+      <column name="link" type="VARCHAR(1024)"/>
+      <column name="source_id" type="VARCHAR(64)"/>
+      <column name="source_id_type" type="VARCHAR(16)"/>
+      <column name="pub_date" type="TIMESTAMP"/>
+      <column name="marked_at" type="TIMESTAMP">
         <constraints nullable="false"/>
       </column>
     </createTable>
@@ -76,22 +73,15 @@
 
   <changeSet id="changeset-011-6" author="kilo">
     <createIndex indexName="idx_read_marker_source" tableName="read_marker">
-      <column name="user_id" type="number(19,0)"/>
-      <column name="source_id" type="varchar2(1024)"/>
-    </createIndex>
-  </changeSet>
-
-  <changeSet id="changeset-011-7" author="kilo">
-    <createIndex indexName="idx_read_marker_link" tableName="read_marker">
-      <column name="user_id" type="number(19,0)"/>
-      <column name="link" type="varchar2(1024)"/>
+      <column name="user_id"/>
+      <column name="source_id"/>
     </createIndex>
   </changeSet>
 
   <changeSet id="changeset-011-8" author="kilo">
     <createIndex indexName="idx_read_marker_marked_at" tableName="read_marker">
-      <column name="user_id" type="number(19,0)"/>
-      <column name="marked_at" type="timestamp"/>
+      <column name="user_id"/>
+      <column name="marked_at"/>
     </createIndex>
   </changeSet>
 

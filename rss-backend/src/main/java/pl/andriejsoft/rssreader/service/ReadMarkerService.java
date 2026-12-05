@@ -13,6 +13,7 @@ import pl.andriejsoft.rssreader.entity.RssItemProjection;
 import pl.andriejsoft.rssreader.enums.SourceIdType;
 import pl.andriejsoft.rssreader.repository.ReadMarkerRepository;
 import pl.andriejsoft.rssreader.repository.RssItemRepository;
+import pl.andriejsoft.rssreader.utils.SourceIdHasher;
 
 @Service
 @RequiredArgsConstructor
@@ -25,23 +26,17 @@ public class ReadMarkerService {
   private final RssItemRepository rssItemRepository;
 
   /**
-   * Признак прочитанности тоже ищется только по {@code sourceId} (DEF-19). Ссылка
-   * подключается лишь тогда, когда она и есть идентификатор записи, — иначе одна
-   * прочитанная запись форума съедала бы всех её соседей с тем же {@code <link>}.
+   * Признак прочитанности ищется только по {@code sourceId} (DEF-19). {@code sourceId} всегда
+   * фиксированной длины (хэш идентификатора записи), поэтому ссылка для сверки больше не нужна:
+   * раньше она подключалась лишь тогда, когда и была идентификатором, и съедала бы соседей с тем
+   * же {@code <link>} форума.
    */
-  public boolean isRead(Long userId, String sourceId, String link) {
+  public boolean isRead(Long userId, String sourceId) {
     if (userId == null) {
       return false;
     }
-    if (StringUtils.hasText(sourceId) && readMarkerRepository.existsByUserIdAndSourceId(userId, sourceId)) {
-      return true;
-    }
-    return isLinkTheIdentity(sourceId, link)
-        && readMarkerRepository.existsByUserIdAndLink(userId, link);
-  }
-
-  private boolean isLinkTheIdentity(String sourceId, String link) {
-    return StringUtils.hasText(link) && (!StringUtils.hasText(sourceId) || sourceId.equals(link));
+    return StringUtils.hasText(sourceId)
+        && readMarkerRepository.existsByUserIdAndSourceId(userId, sourceId);
   }
 
   @Transactional
@@ -67,11 +62,15 @@ public class ReadMarkerService {
     if (userId == null) {
       return null;
     }
-    String sourceId = StringUtils.hasText(itemSourceId) ? itemSourceId : link;
-    if (!StringUtils.hasText(sourceId) && !StringUtils.hasText(link)) {
+    // sourceId is always a fixed-length hash: the item's own source_id when present, otherwise the
+    // hash of the link (the same identity the loader derives for a link-keyed item). This keeps
+    // source_id short enough to index on every DBMS and lets isRead match on it directly.
+    String sourceId = StringUtils.hasText(itemSourceId) ? itemSourceId
+        : StringUtils.hasText(link) ? SourceIdHasher.hash(link) : null;
+    if (!StringUtils.hasText(sourceId)) {
       return null;
     }
-    if (isRead(userId, sourceId, link)) {
+    if (isRead(userId, sourceId)) {
       return null;
     }
     ReadMarker marker = ReadMarker.builder()
@@ -87,17 +86,12 @@ public class ReadMarkerService {
   }
 
   @Transactional
-  public void remove(Long userId, String sourceId, String link) {
+  public void remove(Long userId, String sourceId) {
     if (userId == null) {
       return;
     }
     if (StringUtils.hasText(sourceId)) {
       readMarkerRepository.deleteByUserIdAndSourceId(userId, sourceId);
-    }
-    // По ссылке маркеры удаляются только когда ссылка и есть идентификатор: иначе
-    // «снять прочтение» с одной записи стирало бы маркеры всех соседей с тем же link.
-    if (isLinkTheIdentity(sourceId, link)) {
-      readMarkerRepository.deleteByUserIdAndLink(userId, link);
     }
   }
 

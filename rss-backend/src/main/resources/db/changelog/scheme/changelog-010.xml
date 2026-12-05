@@ -5,25 +5,25 @@
 		http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.3.xsd"
   logicalFilePath="db/changelog/scheme/changelog-010.xml">
 
+  <!--
+    Seed data. Portable across all supported DBMS: uses fixed ids instead of DB-specific
+    sequence "next value" syntax (NEXTVAL / nextval / NEXT VALUE FOR). The "global_sequence"
+    sequence (and the MySQL/SQLite fallback tables) start at 3 so they never collide with the
+    seeded ids 1 and 2. The app_config payload embeds defaultUserId=1 (the DEFAULT user_config).
+  -->
   <changeSet id="changeset-010-1" author="andzrej.mielnik">
-    <sql dbms="h2"
-      endDelimiter=";"
-      splitStatements="true"
-      stripComments="true">
-      INSERT INTO user_config (id, user_name, user_config_payload)
-      select NEXTVAL('global_sequence'), 'DEFAULT', '{"defaultCronExpression": "0 */15 * ? * *"}';
-    </sql>
+    <insert tableName="user_config">
+      <column name="id" valueNumeric="1"/>
+      <column name="user_name" value="DEFAULT"/>
+      <column name="user_config_payload" value='{"defaultCronExpression": "0 */15 * ? * *"}'/>
+    </insert>
   </changeSet>
 
   <changeSet id="changeset-010-2" author="andzrej.mielnik">
-    <sql dbms="h2"
-      endDelimiter=";"
-      splitStatements="true"
-      stripComments="true">
-      INSERT INTO app_config (id, app_config_payload)
-      select NEXTVAL('global_sequence'),
-             '{"defaultUserId": ' || (select id from user_config where user_name = 'DEFAULT') ||
-             ', "daysForSetRead": 3, "daysForCleanRssItems": 4}';
-    </sql>
+    <insert tableName="app_config">
+      <column name="id" valueNumeric="2"/>
+      <column name="app_config_payload" value='{"defaultUserId": 1, "daysForSetRead": 3, "daysForCleanRssItems": 4}'/>
+    </insert>
   </changeSet>
+
 </databaseChangeLog>

@@ -12,8 +12,6 @@ public interface ReadMarkerRepository extends CrudRepository<ReadMarker, Long> {
 
   boolean existsByUserIdAndSourceId(Long userId, String sourceId);
 
-  boolean existsByUserIdAndLink(Long userId, String link);
-
   long countByUserId(Long userId);
 
   List<ReadMarker> findByUserIdOrderByMarkedAtDesc(Long userId);
@@ -27,11 +25,6 @@ public interface ReadMarkerRepository extends CrudRepository<ReadMarker, Long> {
   @Transactional
   @Query("delete from ReadMarker m where m.userId = ?1 and m.sourceId = ?2")
   void deleteByUserIdAndSourceId(Long userId, String sourceId);
-
-  @Modifying
-  @Transactional
-  @Query("delete from ReadMarker m where m.userId = ?1 and m.link = ?2")
-  void deleteByUserIdAndLink(Long userId, String link);
 
   @Modifying
   @Transactional

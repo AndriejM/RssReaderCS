@@ -5,19 +5,57 @@
 		http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.3.xsd"
   logicalFilePath="db/changelog/scheme/changelog-001.xml">
 
-  <changeSet id="changeset-000-1" author="andzrej.mielnik">
-    <sql dbms="h2"
-      endDelimiter=";"
-      splitStatements="true"
-      stripComments="true">CREATE SEQUENCE global_sequence MINVALUE 1 MAXVALUE 999999999 INCREMENT BY 1 START WITH 1 NOCACHE NOCYCLE;
-    </sql>
+  <!--
+    ID generation.
+    Entities use @SequenceGenerator + GenerationType.AUTO (see UserConfigEntity, AppConfigEntity,
+    ReadMarker -> "global_sequence"; RssItem -> "rss_item_sequence").
+    Hibernate 6 SequenceStyleGenerator resolves AUTO as:
+      - a real database sequence, when the dialect supports sequences
+        (H2, Oracle, PostgreSQL, Microsoft SQL Server);
+      - a transparent TABLE fallback named after the sequence, with a single "next_val" column,
+        when the dialect has no sequences (MySQL, SQLite).
+    Therefore sequences are created only for DBMS that support them, and for MySQL/SQLite the
+    equivalent Hibernate fallback tables are created instead.
+
+    "global_sequence" starts at 3 because the seed data (changelog-010) consumes ids 1 and 2.
+    NOTE: the dbms attribute is not allowed on <createSequence>, so it is set on the <changeSet>.
+  -->
+  <changeSet id="changeset-000-1" author="andzrej.mielnik" dbms="h2, oracle, postgresql, mssql">
+    <createSequence sequenceName="global_sequence"
+                    startValue="3"
+                    incrementBy="1"
+                    minValue="1"
+                    maxValue="999999999"
+                    cycle="false"/>
   </changeSet>
 
-  <changeSet id="changeset-000-2" author="andzrej.mielnik">
-    <sql dbms="h2"
-      endDelimiter=";"
-      splitStatements="true"
-      stripComments="true">CREATE SEQUENCE rss_item_sequence MINVALUE 1 MAXVALUE 999999999 INCREMENT BY 1 START WITH 1 NOCACHE NOCYCLE;
-    </sql>
+  <changeSet id="changeset-000-2" author="andzrej.mielnik" dbms="h2, oracle, postgresql, mssql">
+    <createSequence sequenceName="rss_item_sequence"
+                    startValue="1"
+                    incrementBy="1"
+                    minValue="1"
+                    maxValue="999999999"
+                    cycle="false"/>
   </changeSet>
+
+  <!-- MySQL / SQLite: no sequence support -> Hibernate table-based fallback structures. -->
+  <changeSet id="changeset-000-3" author="andzrej.mielnik" dbms="mysql, sqlite">
+    <createTable tableName="global_sequence">
+      <column name="next_val" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+    <insert tableName="global_sequence">
+      <column name="next_val" valueNumeric="3"/>
+    </insert>
+    <createTable tableName="rss_item_sequence">
+      <column name="next_val" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+    <insert tableName="rss_item_sequence">
+      <column name="next_val" valueNumeric="1"/>
+    </insert>
+  </changeSet>
+
 </databaseChangeLog>

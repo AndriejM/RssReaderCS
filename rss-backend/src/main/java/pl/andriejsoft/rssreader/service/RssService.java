@@ -45,7 +45,7 @@ public class RssService {
         .map(rssItem -> rssItem.toBuilder().status(RssItemStatus.NEW).build())
         .map(this::save)
         .map(item -> {
-          readMarkerService.remove(item.getUserId(), item.getSourceId(), item.getLink());
+          readMarkerService.remove(item.getUserId(), item.getSourceId());
           return toDto(item);
         })
         .orElse(null);
@@ -69,7 +69,7 @@ public class RssService {
         .map(rssItem -> rssItem.toBuilder().status(RssItemStatus.NEW).build())
         .map(this::save)
         .map(item -> {
-          readMarkerService.remove(item.getUserId(), item.getSourceId(), item.getLink());
+          readMarkerService.remove(item.getUserId(), item.getSourceId());
           return toDto(item);
         })
         .orElse(null);
