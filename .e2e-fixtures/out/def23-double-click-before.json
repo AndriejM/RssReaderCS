@@ -1,0 +1,52 @@
+{
+ "cases": [
+  {
+   "key": "A1 (двойной клик шлёт ровно один PUT set-status-read)",
+   "count": 2,
+   "pass": false
+  },
+  {
+   "key": "A2 (страж: запись помечена прочитанной — её нет в ленте)",
+   "itemId": 1213,
+   "stillThere": false,
+   "pass": true
+  },
+  {
+   "key": "B1 (страж: профиль не изменился)",
+   "identical": true,
+   "pass": true
+  },
+  {
+   "key": "B2 (страж: uncaughtShown === 0)",
+   "uncaughtShown": 0,
+   "pass": true
+  },
+  {
+   "key": "B3 (страж: очистка вернула запись в NEW)",
+   "markUnreadStatus": 200,
+   "status": "NEW",
+   "pass": true
+  }
+ ],
+ "put": {
+  "count": 2,
+  "ids": [
+   1213
+  ],
+  "statuses": [
+   200,
+   200
+  ]
+ },
+ "diag": {
+  "url": "/rss-list",
+  "dom": 2267,
+  "heapMB": 40.3,
+  "dialogs": 0,
+  "reqs": 13,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0
+ },
+ "finishedAt": "2026-12-05T13:52:06.783Z"
+}
