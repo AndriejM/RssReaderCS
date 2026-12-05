@@ -1,0 +1,41 @@
+{
+ "steps": [
+  {
+   "step": "snapshot",
+   "status": 200,
+   "config": {
+    "id": 2,
+    "appConfigPayload": {
+     "defaultUserId": 1,
+     "daysForSetRead": 3,
+     "daysForCleanRssItems": 4,
+     "isSetClickedRssToRead": true
+    }
+   }
+  },
+  {
+   "step": "saveDangling",
+   "status": 404,
+   "body": {
+    "error": "Not Found",
+    "message": "UserId: 999999 is not exist!",
+    "path": "/app-config/save",
+    "status": 404,
+    "timestamp": "2026-12-05T18:28:45.978736900Z"
+   }
+  },
+  {
+   "step": "configAfterSave",
+   "status": 200,
+   "defaultUserId": 1
+  },
+  {
+   "step": "restore",
+   "status": 200,
+   "defaultUserId": 1
+  }
+ ],
+ "danglingPersisted": false,
+ "restored": true,
+ "finishedAt": "2026-12-05T18:28:45.986Z"
+}

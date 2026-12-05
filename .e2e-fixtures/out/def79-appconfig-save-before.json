@@ -1,0 +1,43 @@
+{
+ "steps": [
+  {
+   "step": "snapshot",
+   "status": 200,
+   "config": {
+    "id": 2,
+    "appConfigPayload": {
+     "defaultUserId": 1,
+     "daysForSetRead": 3,
+     "daysForCleanRssItems": 4,
+     "isSetClickedRssToRead": true
+    }
+   }
+  },
+  {
+   "step": "saveDangling",
+   "status": 200,
+   "body": {
+    "id": 2,
+    "appConfigPayload": {
+     "defaultUserId": 999999,
+     "daysForSetRead": 3,
+     "daysForCleanRssItems": 4,
+     "isSetClickedRssToRead": true
+    }
+   }
+  },
+  {
+   "step": "configAfterSave",
+   "status": 200,
+   "defaultUserId": 999999
+  },
+  {
+   "step": "restore",
+   "status": 200,
+   "defaultUserId": 1
+  }
+ ],
+ "danglingPersisted": true,
+ "restored": true,
+ "finishedAt": "2026-12-05T18:27:02.362Z"
+}
