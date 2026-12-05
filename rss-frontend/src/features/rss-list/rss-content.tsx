@@ -9,6 +9,17 @@ import {useRssContentStore, useRssContentStoreValue} from "@/shared/storage/rss-
 import {useI18n} from "@/shared/i18n/use-i18n.ts";
 import type {RssFullText, RssItem} from "@/shared/model/types.ts";
 
+// DEF-18: DOMPurify не добавляет rel/target — ссылка из HTML-описания открывалась
+// в той же вкладке, и целевая страница получала window.opener (ссылка источника
+// RssLink оба атрибута всегда имела — эталон). Хук — штатный механизм пост-обработки
+// DOMPurify: атрибуты, выставленные в afterSanitizeAttributes, сохраняются.
+DOMPurify.addHook("afterSanitizeAttributes", (node) => {
+    if (node.nodeName === "A") {
+        node.setAttribute("target", "_blank");
+        node.setAttribute("rel", "noopener noreferrer");
+    }
+});
+
 export type RssContentProps = {
     rssId: number | null
     item: RssItem | null
