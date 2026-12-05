@@ -1,0 +1,50 @@
+{
+ "cases": [
+  {
+   "id": "A1",
+   "what": "нет предупреждений «Matched leaf route ... does not have an element» на /",
+   "expected": "0 предупреждений",
+   "actual": 2,
+   "ok": false
+  },
+  {
+   "id": "A2",
+   "what": "нет предупреждений «No HydrateFallback element provided» на /",
+   "expected": "0 предупреждений",
+   "actual": 1,
+   "ok": false
+  },
+  {
+   "id": "B1",
+   "what": "редирект / → /rss-list сработал (страж)",
+   "expected": "final url === /rss-list",
+   "actual": "/rss-list",
+   "ok": true
+  },
+  {
+   "id": "B2",
+   "what": "нет необработанных реджекций (страж)",
+   "expected": "uncaughtShown === 0",
+   "actual": 0,
+   "ok": true
+  }
+ ],
+ "diag": {
+  "url": "/rss-list",
+  "dom": 2158,
+  "uncaughtShown": 0
+ },
+ "leafWarnings": [
+  "warning: Matched leaf route at location \"/\" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an \"",
+  "warning: Matched leaf route at location \"/\" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an \""
+ ],
+ "hydrateWarnings": [
+  "warning: No `HydrateFallback` element provided to render during initial hydration"
+ ],
+ "consoleTail": [
+  "warning: Matched leaf route at location \"/\" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an \"",
+  "warning: No `HydrateFallback` element provided to render during initial hydration",
+  "warning: Matched leaf route at location \"/\" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an \""
+ ],
+ "finishedAt": "2026-12-05T11:56:07.724Z"
+}
