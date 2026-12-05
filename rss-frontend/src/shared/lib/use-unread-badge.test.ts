@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { renderHook } from "@testing-library/react";
+import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getRssUnreadCount } from "@/shared/api/api.ts";
 import { useUnreadBadge } from "@/shared/lib/use-unread-badge.ts";
@@ -113,5 +113,87 @@ describe("useUnreadBadge", () => {
     await flush();
 
     expect(getRssUnreadCountMock).toHaveBeenCalledTimes(1);
+  });
+
+  // DEF-43: опрос сравнивает число с предыдущим и при внешнем изменении зовёт
+  // onCountChange — читалка перезагружает список, колонка фидов не отстаёт от бейджа.
+  it("notifies onCountChange when polling sees the count change", async () => {
+    getRssUnreadCountMock.mockReturnValue(unreadResponse(7));
+    const onCountChange = vi.fn();
+
+    renderHook(() => useUnreadBadge(1, onCountChange));
+    await flush();
+
+    // Немедленный fetch при монтировании — не опрос: список уже грузится.
+    expect(onCountChange).not.toHaveBeenCalled();
+
+    getRssUnreadCountMock.mockReturnValue(unreadResponse(5));
+    await vi.advanceTimersByTimeAsync(60_000);
+    await flush();
+
+    expect(onCountChange).toHaveBeenCalledTimes(1);
+    expect(onCountChange).toHaveBeenCalledWith(5);
+    expect(document.title).toBe("(5) RssReader");
+  });
+
+  it("does not notify on a manual refresh — the page invalidates the list itself", async () => {
+    getRssUnreadCountMock.mockReturnValue(unreadResponse(7));
+    const onCountChange = vi.fn();
+    const { result } = renderHook(() => useUnreadBadge(1, onCountChange));
+    await flush();
+
+    getRssUnreadCountMock.mockReturnValue(unreadResponse(5));
+    // Хук возвращает саму функцию refresh (не объект с полем .refresh).
+    await act(async () => {
+      await result.current();
+    });
+
+    expect(document.title).toBe("(5) RssReader");
+    expect(onCountChange).not.toHaveBeenCalled();
+
+    // Следующий опрос сверяется с числом, которое уже применил ручной refresh.
+    await vi.advanceTimersByTimeAsync(60_000);
+    await flush();
+    expect(onCountChange).not.toHaveBeenCalled();
+  });
+
+  it("does not notify when the count did not change", async () => {
+    getRssUnreadCountMock.mockReturnValue(unreadResponse(7));
+    const onCountChange = vi.fn();
+
+    renderHook(() => useUnreadBadge(1, onCountChange));
+    await flush();
+    await vi.advanceTimersByTimeAsync(60_000);
+    await flush();
+
+    expect(getRssUnreadCountMock).toHaveBeenCalledTimes(2);
+    expect(onCountChange).not.toHaveBeenCalled();
+  });
+
+  it("does not compare counts across users", async () => {
+    getRssUnreadCountMock.mockReturnValue(unreadResponse(7));
+    const onCountChange = vi.fn();
+    const { rerender } = renderHook(
+      ({ userId }: { userId: number | null }) => useUnreadBadge(userId, onCountChange),
+      { initialProps: { userId: 1 as number | null } },
+    );
+    await flush();
+
+    // Немедленный fetch нового пользователя падает — база сравнения должна сброситься,
+    // иначе первый опрос сравнил бы число нового пользователя со старым.
+    getRssUnreadCountMock.mockReturnValue(
+      vi.fn(async () => {
+        throw new Error("boom");
+      }),
+    );
+    rerender({ userId: 2 });
+    await flush();
+
+    getRssUnreadCountMock.mockReturnValue(unreadResponse(3));
+    await vi.advanceTimersByTimeAsync(60_000);
+    await flush();
+
+    expect(onCountChange).not.toHaveBeenCalled();
+    expect(document.title).toBe("(3) RssReader");
   });
 });
