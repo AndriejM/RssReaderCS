@@ -1,6 +1,8 @@
 package pl.andriejsoft.rssreader.service;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -93,6 +95,45 @@ class UserFacadeServiceTest {
     service.setCurrentUser(2L);
 
     verify(dynamicScheduler).startSchedulersForCurrentUser();
+  }
+
+  @Test
+  void saveAppConfigWithUnknownDefaultUserIsNotFoundAndPersistsNothing() {
+    when(appConfigService.getAppConfig()).thenReturn(entity(1L));
+    when(userConfigService.findConfigById(999999L)).thenReturn(null);
+
+    // DEF-79: гонка §71 — профиль удалён между открытием диалога конфигурации и submit.
+    assertThatThrownBy(() -> service.saveAppConfig(appConfig(999999L)))
+        .isInstanceOf(ResourceNotFoundException.class)
+        .hasMessage("UserId: 999999 is not exist!");
+
+    // Отказ должен произойти до того, как что-либо сохранено.
+    verify(appConfigService, never()).saveDto(any());
+  }
+
+  @Test
+  void saveAppConfigWithKnownDefaultUserPersists() {
+    when(appConfigService.getAppConfig()).thenReturn(entity(1L));
+    when(userConfigService.findConfigById(2L)).thenReturn(UserConfigDto.builder().id(2L).build());
+    when(appConfigService.saveDto(any())).thenReturn(appConfig(2L));
+
+    AppConfigDto result = service.saveAppConfig(appConfig(2L));
+
+    assertThat(result.getAppConfigPayload().getDefaultUserId()).isEqualTo(2L);
+    verify(appConfigService).saveDto(any());
+  }
+
+  @Test
+  void saveAppConfigWithoutChangingDefaultUserSkipsValidation() {
+    when(appConfigService.getAppConfig()).thenReturn(entity(1L));
+    when(appConfigService.saveDto(any())).thenReturn(appConfig(1L));
+
+    service.saveAppConfig(appConfig(1L));
+
+    // Обычный save (daysForSetRead и т.п.) текущего пользователя не меняет —
+    // новой зависимости от репозитория профилей у него нет.
+    verify(userConfigService, never()).findConfigById(anyLong());
+    verify(appConfigService).saveDto(any());
   }
 
   @Test
@@ -223,6 +264,12 @@ class UserFacadeServiceTest {
 
   private AppConfigDto appConfig(Long defaultUserId) {
     return AppConfigDto.builder()
+        .appConfigPayload(AppConfigPayload.builder().defaultUserId(defaultUserId).build())
+        .build();
+  }
+
+  private AppConfigEntity entity(Long defaultUserId) {
+    return AppConfigEntity.builder()
         .appConfigPayload(AppConfigPayload.builder().defaultUserId(defaultUserId).build())
         .build();
   }
