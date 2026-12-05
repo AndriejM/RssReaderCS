@@ -19,7 +19,21 @@ export const useRssContentStore = create<RssContentStore>((set, get) => ({
         return await getRssById(id);
     }, (s) => [s.rssId]),
     rssId: null,
-    updateRssId: (rssId: number | null) => set(() => ({ rssId })),
+    // DEF-75: при смене rssId старый ответ ещё лежал в value — панель показывала
+    // предыдущую запись (заголовок и описание), пока не приходил новый
+    // GET /rss/rss/{id}. Сбрасываем value/error и снимаем in-flight промис:
+    // запоздалый старый ответ не ляжет в value (гонка), а debounce не склеит
+    // новый запрос со старым. При неизменном rssId состояние не трогаем — value
+    // и так соответствует текущему rssId.
+    updateRssId: (rssId: number | null) => set((s) => {
+        if (s.rssId === rssId) {
+            return { rssId };
+        }
+        return {
+            rssId,
+            rss: { ...s.rss, value: undefined, error: undefined, isLoading: false, __trigger: undefined },
+        };
+    }),
 }));
 
 export const useRssContentStoreAsync = hook(useRssContentStore);
