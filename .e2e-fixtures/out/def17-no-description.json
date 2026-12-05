@@ -1,0 +1,88 @@
+{
+ "runId": "mxado8sc",
+ "feedUuid": "hdef17-e56c5d06685b",
+ "cases": [
+  {
+   "key": "A1 (запись без описания → reader.noDescription)",
+   "paneFound": true,
+   "htmlLang": "ru",
+   "text": "Открыта запись: DEF17 no descriptionhttp://127.0.0.1:8082/t/mxado8sc/withoutОписание недоступно",
+   "hasNoDescription": true,
+   "hasBody": false,
+   "buttons": [
+    "Полный текст",
+    "Прочитано",
+    "Удалить"
+   ],
+   "pass": true
+  },
+  {
+   "key": "A2 (описание, пустеющее после санитизации → reader.noDescription)",
+   "paneFound": true,
+   "htmlLang": "ru",
+   "text": "Открыта запись: DEF17 script onlyhttp://127.0.0.1:8082/t/mxado8sc/scriptОписание недоступно",
+   "hasNoDescription": true,
+   "hasBody": false,
+   "buttons": [
+    "Полный текст",
+    "Прочитано",
+    "Удалить"
+   ],
+   "pass": true
+  },
+  {
+   "key": "B1 (запись с описанием → описание рендерится, плейсхолдера нет)",
+   "paneFound": true,
+   "htmlLang": "ru",
+   "text": "Открыта запись: DEF17 with descriptionhttp://127.0.0.1:8082/t/mxado8sc/withDEF17 body text with description",
+   "hasNoDescription": false,
+   "hasBody": true,
+   "buttons": [
+    "Полный текст",
+    "Прочитано",
+    "Удалить"
+   ],
+   "pass": true
+  },
+  {
+   "key": "B2 (кнопки тулбара доступны у записи без описания)",
+   "buttons": [
+    "Полный текст",
+    "Прочитано",
+    "Удалить"
+   ],
+   "pass": true
+  }
+ ],
+ "saveStatus": 200,
+ "refresh": {
+  "status": 200,
+  "ok": true,
+  "added": 3,
+  "skipped": 0,
+  "error": null
+ },
+ "items": {
+  "with": 1327,
+  "without": 1328,
+  "script": 1329
+ },
+ "diag": {
+  "url": "/rss-list",
+  "dom": 2202,
+  "heapMB": 54.8,
+  "dialogs": 0,
+  "reqs": 8,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0
+ },
+ "cleanup": {
+  "itemsMarkedRead": 3,
+  "itemsLeft": 0,
+  "leftovers": 0,
+  "unreadBefore": 411,
+  "unreadAfter": 411
+ },
+ "finishedAt": "2026-12-05T12:17:38.770Z"
+}
