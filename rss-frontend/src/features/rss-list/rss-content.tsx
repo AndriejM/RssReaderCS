@@ -45,10 +45,16 @@ export function RssContent(props: RssContentProps) {
     const isRead = display?.status === 'READ';
     const link = typeof display?.link === "string" && display.link ? display.link : null;
 
-    const description = useMemo(
-        () => parse(DOMPurify.sanitize(display?.itemPayload?.description || display?.description || "")),
+    // DEF-17: плейсхолдер noDescription раньше рендерился лишь когда запись вообще
+    // не выбрана (display === null) — у записи с пустым описанием панель молчала.
+    // Пустота проверяется по очищенной строке: описание, которое DOMPurify вырезает
+    // целиком (например, <script>), — это тоже «описания нет».
+    const sanitizedDescription = useMemo(
+        () => DOMPurify.sanitize(display?.itemPayload?.description || display?.description || ""),
         [display]
     );
+    const description = useMemo(() => parse(sanitizedDescription), [sanitizedDescription]);
+    const hasDescription = sanitizedDescription.trim() !== "";
 
     if (props.rssId === null) {
         return <div>{t("reader.noRss")}</div>;
@@ -134,11 +140,7 @@ export function RssContent(props: RssContentProps) {
                     </div>
                 )}
                 <div>
-                    {display ? (
-                        description
-                    ) : (
-                        <span>{t("reader.noDescription")}</span>
-                    )}
+                    {hasDescription ? description : <span>{t("reader.noDescription")}</span>}
                 </div>
             </div>
         </ErrorBoundary>
