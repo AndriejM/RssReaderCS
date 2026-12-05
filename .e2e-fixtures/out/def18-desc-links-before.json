@@ -1,0 +1,78 @@
+{
+ "cases": [
+  {
+   "key": "A1 (ссылки описания имеют rel noopener noreferrer)",
+   "descAnchors": [
+    {
+     "href": "https://nnmclub.to/forum/viewtopic.php?t=1900890",
+     "rel": "noopener noreferrer"
+    },
+    {
+     "href": "https://nnmclub.to/forum/viewtopic.php?t=1900890",
+     "rel": null
+    },
+    {
+     "href": "https://nnmclub.to/forum/viewtopic.php?t=1900890",
+     "rel": null
+    }
+   ],
+   "pass": false
+  },
+  {
+   "key": "A2 (ссылки описания имеют target=_blank)",
+   "descAnchors": [
+    {
+     "href": "https://nnmclub.to/forum/viewtopic.php?t=1900890",
+     "target": "_blank"
+    },
+    {
+     "href": "https://nnmclub.to/forum/viewtopic.php?t=1900890",
+     "target": null
+    },
+    {
+     "href": "https://nnmclub.to/forum/viewtopic.php?t=1900890",
+     "target": null
+    }
+   ],
+   "pass": false
+  },
+  {
+   "key": "B1 (страж: ссылка источника цела)",
+   "source": {
+    "href": "https://nnmclub.to/forum/viewtopic.php?t=1900890",
+    "rel": "noopener noreferrer",
+    "target": "_blank"
+   },
+   "pass": true
+  },
+  {
+   "key": "B2 (страж: профиль не изменился)",
+   "identical": true,
+   "pass": true
+  },
+  {
+   "key": "B3 (страж: uncaughtShown === 0)",
+   "uncaughtShown": 0,
+   "pass": true
+  }
+ ],
+ "item": {
+  "id": 1015,
+  "title": "Мумия: Гробница императора драконов / The Mummy: Tomb of the Dragon Emperor (2008) BDRip [H.264/1080p] [Remastered] [Platinum]",
+  "link": "https://nnmclub.to/forum/viewtopic.php?t=1900890",
+  "hrefs": [
+   "https://nnmclub.to/forum/viewtopic.php?t=1900890"
+  ]
+ },
+ "diag": {
+  "url": "/rss-list",
+  "dom": 2262,
+  "heapMB": 42.6,
+  "dialogs": 0,
+  "reqs": 7,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0
+ },
+ "finishedAt": "2026-12-05T13:39:55.558Z"
+}
