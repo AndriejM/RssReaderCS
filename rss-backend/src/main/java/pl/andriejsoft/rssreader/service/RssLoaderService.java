@@ -101,7 +101,10 @@ public class RssLoaderService {
         }
       }
 
-      if (!StringUtils.hasText(rss.getIcon())) {
+      // DEF-80: перепрашиваем не только пустую иконку, но и устаревший фолбэк без порта,
+      // который до DEF-44 сохранил загрузчик (иначе битый адрес не лечится сам).
+      if (!StringUtils.hasText(rss.getIcon())
+          || FaviconService.isStaleFallbackIcon(rss.getUrl(), rss.getIcon())) {
         String icon = faviconService.fetchIcon(rss.getUrl());
         if (StringUtils.hasText(icon)) {
           rss.setIcon(icon);

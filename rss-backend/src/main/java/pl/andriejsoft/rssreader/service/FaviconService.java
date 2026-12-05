@@ -78,7 +78,37 @@ public class FaviconService {
     }
   }
 
-  private int defaultPort(String scheme) {
+  /**
+   * DEF-80: до DEF-44 {@link #fallbackIcon} строил адрес без порта
+   * ({@code scheme://host/favicon.ico}). Фиды, проглоченные тем кодом, хранят такую
+   * иконку в конфиге, а {@link RssLoaderService} перепрашивает только пустую — битый
+   * адрес сам не лечится. Иконка считается устаревшей, только если она в точности равна
+   * старому фолбэку И у URL ленты нестандартный порт: иначе старый и новый фолбэк
+   * совпадают, и чинить нечего (иначе перепрашивали бы корректную иконку на каждом
+   * refresh). Метод чистый и статический — формат старого фолбэка заморожен и живёт
+   * здесь же, рядом с {@link #fallbackIcon}.
+   */
+  public static boolean isStaleFallbackIcon(String feedUrl, String icon) {
+    if (!StringUtils.hasText(feedUrl) || !StringUtils.hasText(icon)) {
+      return false;
+    }
+    try {
+      URI uri = URI.create(feedUrl);
+      String scheme = uri.getScheme();
+      if (scheme == null || uri.getHost() == null) {
+        return false;
+      }
+      int port = uri.getPort();
+      if (port == -1 || port == defaultPort(scheme)) {
+        return false;
+      }
+      return (scheme + "://" + uri.getHost() + "/favicon.ico").equals(icon);
+    } catch (Exception e) {
+      return false;
+    }
+  }
+
+  private static int defaultPort(String scheme) {
     if ("http".equalsIgnoreCase(scheme)) {
       return 80;
     }
