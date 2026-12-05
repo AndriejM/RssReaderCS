@@ -123,6 +123,28 @@ describe("group view feed refresh", () => {
   });
 });
 
+describe("group view long values", () => {
+  // DEF-31: длинные имя/URL растягивали таблицу до 2230 px в контейнере 1398 px,
+  // `title` не было нигде — полное значение недоступно. Обрезку и переполнение
+  // меряет харнес def31-long-feed-name.js в Chrome, юнит-тест закрепляет атрибуты.
+  it("truncates long feed name and URL and exposes them as cell titles", async () => {
+    const longName = "HARNESS DEF-31 " + "D".repeat(80);
+    const longUrl = "http://127.0.0.1:8081/def31.xml?" + "U".repeat(120);
+    const wide = {
+      ...group,
+      rssConfigs: [{ ...feed, name: longName, url: longUrl }],
+    };
+
+    render(<GroupView group={wide} />);
+
+    const nameCell = (await screen.findByText(longName)).closest("td");
+    expect(nameCell).toHaveAttribute("title", longName);
+
+    const urlCell = screen.getByText(longUrl).closest("td");
+    expect(urlCell).toHaveAttribute("title", longUrl);
+  });
+});
+
 describe("group view delete confirmation", () => {
   // DEF-32: диалог подтверждения удаления обязан содержать имя удаляемого объекта —
   // у удаления профиля имя уже есть (profile.deleteDesc с {name}), у фида/группы не было.

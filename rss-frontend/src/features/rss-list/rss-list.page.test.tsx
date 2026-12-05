@@ -168,6 +168,19 @@ describe("reader page", () => {
     ]);
   });
 
+  it("exposes the full feed name as a title when the feed column truncates it", async () => {
+    // DEF-31: имя фида обрезается `truncate`, а `title` нет — полное имя узнать нельзя.
+    // Обрезку и переполнение меряет харнес def31-long-feed-name.js в Chrome,
+    // юнит-тест закрепляет сам атрибут.
+    renderPage();
+
+    const feeds = within(await screen.findByRole("listbox", { name: "Feeds" }));
+    const option = feeds.getByRole("option", { name: /Feed One/ });
+    const nameSpan = [...option.querySelectorAll("span")].find((s) => s.textContent === "Feed One");
+
+    expect(nameSpan).toHaveAttribute("title", "Feed One");
+  });
+
   it("selects a headline on click and shows it in the content panel", async () => {
     renderPage();
 
