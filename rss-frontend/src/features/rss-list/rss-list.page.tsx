@@ -181,6 +181,12 @@ function RssListPage() {
     // one selected now (DEF-61). `shownIdRef` mirrors what the content panel shows.
     const fullTextRequest = useRef<AbortController | null>(null);
     const shownIdRef = useRef<number | null>(null);
+    // DEF-23: второй клик двойного клика приходит до того, как invalidate() перечитает
+    // ленту: в списке всё ещё старый NEW, и проверка status !== 'READ' пропускает его
+    // мимо in-flight-защиты. Множество по id держит повтор до ответа PUT (тот же приём,
+    // что refreshingAllRef у refreshAll, DEF-41); после ответа или ошибки id уходит,
+    // поэтому повторный клик после неудачи — штатный retry.
+    const markingReadRef = useRef<Set<number>>(new Set());
 
     const cancelFullText = useCallback(() => {
         if (!fullTextRequest.current) {
@@ -389,13 +395,17 @@ function RssListPage() {
         setFullText(null);
         setFullTextError(null);
 
-        if (item.id !== null && item.status !== 'READ' && appConfig?.appConfigPayload?.isSetClickedRssToRead) {
+        if (item.id !== null && item.status !== 'READ' && appConfig?.appConfigPayload?.isSetClickedRssToRead
+            && !markingReadRef.current.has(item.id)) {
+            markingReadRef.current.add(item.id);
             try {
                 await setStatusRssRead(item.id);
                 invalidate();
                 void refreshUnread();
             } catch {
                 toast.error(t("reader.markReadError"));
+            } finally {
+                markingReadRef.current.delete(item.id);
             }
         }
     }, [appConfig, cancelFullText, invalidate, refreshUnread, t]);
