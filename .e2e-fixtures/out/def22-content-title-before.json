@@ -1,0 +1,48 @@
+{
+ "cases": [
+  {
+   "key": "A1 (заголовок записи виден heading'ом в панели)",
+   "headings": [],
+   "pass": false
+  },
+  {
+   "key": "A2 (heading видим и не sr-only — не aria-live дубль)",
+   "heading": null,
+   "pass": false
+  },
+  {
+   "key": "B1 (страж: ссылка источника цела)",
+   "link": {
+    "href": "http://127.0.0.1:8082/t/mx7x0lmw/C/item-40",
+    "rel": "noopener noreferrer"
+   },
+   "pass": true
+  },
+  {
+   "key": "B2 (страж: тулбар и блок описания целы)",
+   "buttons": [
+    "Полный текст",
+    "Прочитано",
+    "Удалить"
+   ],
+   "pass": true
+  }
+ ],
+ "item": {
+  "id": 889,
+  "title": "DEF19-C item 40",
+  "link": "http://127.0.0.1:8082/t/mx7x0lmw/C/item-40",
+  "descSlice": "harness def19 C 40"
+ },
+ "diag": {
+  "url": "/rss-list",
+  "dom": 2151,
+  "heapMB": 47.6,
+  "dialogs": 0,
+  "reqs": 8,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0
+ },
+ "finishedAt": "2026-12-05T12:27:44.016Z"
+}
