@@ -46,6 +46,7 @@ vi.mock("@/shared/api/api.ts", () => {
     exportFeeds: vi.fn(),
     importFeeds: vi.fn(),
     forgetReadMarkers: vi.fn(),
+    getReadCount: vi.fn(),
     getAppConfig: vi.fn(async () => appConfig),
     saveAppConfig: vi.fn(),
     setCurrentUser: vi.fn(),
@@ -135,19 +136,41 @@ describe("feeds settings", () => {
   });
 
   it("forgets read markers after confirmation", async () => {
+    vi.mocked(api.getReadCount).mockResolvedValue({read: 0});
     vi.mocked(api.forgetReadMarkers).mockResolvedValue("ok");
 
     render(<FeedsSettings />);
     fireEvent.click(await screen.findByRole("button", { name: "Forget read" }));
 
+    await waitFor(() => expect(useConfirmationStore.getState().open).toBe(true));
     const state = useConfirmationStore.getState();
-    expect(state.open).toBe(true);
     expect(state.title).toBe("Forget read markers?");
 
     await state.onAction();
 
     await waitFor(() => expect(api.forgetReadMarkers).toHaveBeenCalledWith(1));
     expect(toastMock.success).toHaveBeenCalledWith("Read markers forgotten.");
+  });
+
+  it("shows the read count in the forget confirmation", async () => {
+    vi.mocked(api.getReadCount).mockResolvedValue({read: 42});
+
+    render(<FeedsSettings />);
+    fireEvent.click(await screen.findByRole("button", { name: "Forget read" }));
+
+    await waitFor(() => expect(useConfirmationStore.getState().open).toBe(true));
+    expect(useConfirmationStore.getState().description).toContain("42");
+  });
+
+  it("opens the forget confirmation without the count when it cannot be fetched", async () => {
+    vi.mocked(api.getReadCount).mockRejectedValue(new Error("boom"));
+
+    render(<FeedsSettings />);
+    fireEvent.click(await screen.findByRole("button", { name: "Forget read" }));
+
+    await waitFor(() => expect(useConfirmationStore.getState().open).toBe(true));
+    expect(useConfirmationStore.getState().description)
+        .toBe("Previously read articles may appear again in the reader list.");
   });
 
   it("reports an import rejected by the server", async () => {
