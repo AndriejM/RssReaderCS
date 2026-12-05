@@ -5,6 +5,7 @@ import { GroupView } from "@/features/settings/group-view.tsx";
 import * as api from "@/shared/api/api.ts";
 import type { RssRefreshResult } from "@/shared/model/types.ts";
 import { userConfigStore } from "@/shared/storage/user-config-store.ts";
+import useConfirmationStore from "@/shared/storage/confirmation-store.ts";
 
 const { toastMock, userConfig } = vi.hoisted(() => ({
   toastMock: Object.assign(vi.fn(), {
@@ -63,6 +64,15 @@ const refreshResult = (
 beforeEach(() => {
   vi.clearAllMocks();
   userConfigStore.getState().getUserConfig.setValue(userConfig);
+  useConfirmationStore.setState({
+    open: false,
+    title: null,
+    description: null,
+    cancelLabel: null,
+    actionLabel: null,
+    onAction: () => {},
+    onCancel: () => {},
+  });
 });
 
 describe("group view feed refresh", () => {
@@ -110,5 +120,27 @@ describe("group view feed refresh", () => {
     await userEvent.hover(badge);
 
     expect(await screen.findByText("Could not connect to 127.0.0.1:9")).toBeInTheDocument();
+  });
+});
+
+describe("group view delete confirmation", () => {
+  // DEF-32: диалог подтверждения удаления обязан содержать имя удаляемого объекта —
+  // у удаления профиля имя уже есть (profile.deleteDesc с {name}), у фида/группы не было.
+  it("names the feed in the delete RSS confirmation", async () => {
+    render(<GroupView group={group} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Remove RSS config" }));
+
+    const state = useConfirmationStore.getState();
+    expect(state.open).toBe(true);
+    expect(state.description).toContain(feed.name);
+  });
+
+  it("names the group in the delete group confirmation", async () => {
+    render(<GroupView group={group} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Remove group" }));
+
+    const state = useConfirmationStore.getState();
+    expect(state.open).toBe(true);
+    expect(state.description).toContain(group.name);
   });
 });
