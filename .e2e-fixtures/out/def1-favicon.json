@@ -1,0 +1,69 @@
+{
+ "cases": [
+  {
+   "id": "B1",
+   "what": "страница объявляет иконку, и она грузится (200, image)",
+   "expected": "≥1 link[rel~=icon], все href отвечают 200 c image/*",
+   "actual": {
+    "declared": 1,
+    "loads": [
+     {
+      "href": "/favicon.svg",
+      "status": 200,
+      "ct": "image/svg+xml"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "id": "B2",
+   "what": "файл /favicon.ico отвечает 200 (собственный «фактически» карточки DEF-1)",
+   "expected": "200 c image/*",
+   "actual": {
+    "status": 200,
+    "ct": "image/x-icon"
+   },
+   "ok": true
+  },
+  {
+   "id": "B3",
+   "what": "браузер не делает собственный запрос /favicon.ico (страж)",
+   "expected": "0 событий request/response на /favicon.ico",
+   "actual": 0,
+   "ok": true
+  },
+  {
+   "id": "B4",
+   "what": "консоль загрузки без шума про favicon (страж)",
+   "expected": "0 строк с favicon",
+   "actual": [],
+   "ok": true
+  }
+ ],
+ "icons": [
+  {
+   "rel": "icon",
+   "href": "/favicon.svg",
+   "type": "image/svg+xml"
+  }
+ ],
+ "iconLoads": [
+  {
+   "href": "/favicon.svg",
+   "status": 200,
+   "ct": "image/svg+xml"
+  }
+ ],
+ "faviconEvents": [],
+ "faviconProbe": {
+  "status": 200,
+  "ct": "image/x-icon"
+ },
+ "faviconConsoleNoise": [],
+ "diag": {
+  "url": "/rss-list",
+  "dom": 2763
+ },
+ "finishedAt": "2026-12-05T11:19:00.894Z"
+}

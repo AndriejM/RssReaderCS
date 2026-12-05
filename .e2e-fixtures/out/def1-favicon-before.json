@@ -1,0 +1,45 @@
+{
+ "cases": [
+  {
+   "id": "B1",
+   "what": "страница объявляет иконку, и она грузится (200, image)",
+   "expected": "≥1 link[rel~=icon], все href отвечают 200 c image/*",
+   "actual": {
+    "declared": 0,
+    "loads": []
+   },
+   "ok": false
+  },
+  {
+   "id": "B2",
+   "what": "файл /favicon.ico отвечает 200 (собственный «фактически» карточки DEF-1)",
+   "expected": "200",
+   "actual": 404,
+   "ok": false
+  },
+  {
+   "id": "B3",
+   "what": "браузер не делает собственный запрос /favicon.ico (страж)",
+   "expected": "0 событий request/response на /favicon.ico",
+   "actual": 0,
+   "ok": true
+  },
+  {
+   "id": "B4",
+   "what": "консоль загрузки без шума про favicon (страж)",
+   "expected": "0 строк с favicon",
+   "actual": [],
+   "ok": true
+  }
+ ],
+ "icons": [],
+ "iconLoads": [],
+ "faviconEvents": [],
+ "faviconProbe": 404,
+ "faviconConsoleNoise": [],
+ "diag": {
+  "url": "/rss-list",
+  "dom": 2762
+ },
+ "finishedAt": "2026-12-05T11:17:40.942Z"
+}
