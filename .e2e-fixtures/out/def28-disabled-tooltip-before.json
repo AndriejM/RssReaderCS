@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "id": "A1",
+   "what": "наведение на disabled-кнопку удаления текущего профиля → тултип с текстом cannotDeleteCurrent, закрывается при уходе курсора",
+   "expected": {
+    "count": 1,
+    "text": "Нельзя удалить текущий профиль.",
+    "role": "tooltip",
+    "closedAfterLeave": true
+   },
+   "actual": {
+    "tipsOnHover": [],
+    "tipsAfterLeave": []
+   },
+   "ok": false
+  },
+  {
+   "id": "B1",
+   "what": "тултип кнопки «Переименовать профиль» открывается (страж: механизм тултипов рабочий)",
+   "expected": {
+    "count": 1,
+    "text": "Переименовать профиль"
+   },
+   "actual": {
+    "tipsOnHover": [
+     {
+      "text": "Переименовать профиль",
+      "role": "tooltip",
+      "state": "delayed-open"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "id": "B2",
+   "what": "кнопка удаления текущего профиля остаётся disabled (страж)",
+   "expected": "1 кнопка[disabled] до и после наведения",
+   "actual": {
+    "disabledBefore": 1,
+    "disabledAfter": 1
+   },
+   "ok": true
+  },
+  {
+   "id": "B3",
+   "what": "нет необработанных реджекций (страж)",
+   "expected": "uncaughtShown === 0",
+   "actual": 0,
+   "ok": true
+  }
+ ],
+ "users": [
+  {
+   "id": 1,
+   "userName": "DEFAULT"
+  }
+ ],
+ "defaultUserId": 1,
+ "diag": {
+  "url": "/settings",
+  "dom": 277,
+  "uncaughtShown": 0
+ },
+ "finishedAt": "2026-12-05T13:12:36.116Z"
+}
