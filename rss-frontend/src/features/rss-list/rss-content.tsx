@@ -122,6 +122,13 @@ export function RssContent(props: RssContentProps) {
                         </Tooltip>
                     )}
                 </div>
+                {/* DEF-22: заголовок был виден лишь в колонке заголовков и в sr-only
+                    aria-live строке — при длинном описании читатель не видел, какую
+                    запись открывает. Эталон (titleHeading) держит заголовок heading'ом
+                    в самой панели. */}
+                {display?.title && (
+                    <h2 className="text-lg font-semibold leading-snug break-words">{display.title}</h2>
+                )}
                 <div>
                     {link ? (
                         <RssLink link={link}/>
