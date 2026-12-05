@@ -52,7 +52,11 @@ export function RssContent(props: RssContentProps) {
     // A malformed answer — an empty body reads as `""` — used to win here, because
     // `??` does not drop an empty string. `"".link` is String.prototype.link, a
     // function, and it ended up as <a href> (DEF-58).
-    const display = rss && typeof rss === "object" ? rss : props.item;
+    // DEF-81: fetched item whose id no longer matches the selection is stale. After a
+    // render crash RssContent is unmounted, so its updateRssId effect never runs and the
+    // store keeps the crashed item's value; rendering it again would re-crash the boundary
+    // right after a reset. Fall back to the list item in that case.
+    const display = rss && typeof rss === "object" && rss.id === props.rssId ? rss : props.item;
     const isRead = display?.status === 'READ';
     const link = typeof display?.link === "string" && display.link ? display.link : null;
 
@@ -81,7 +85,15 @@ export function RssContent(props: RssContentProps) {
     }
 
     return (
-        <ErrorBoundary fallback={<div>{t("reader.errorLoading")}</div>}>
+        <ErrorBoundary
+            resetKeys={[props.rssId]}
+            fallbackRender={({ resetErrorBoundary }) => (
+                <div className="flex flex-col items-start gap-2" role="alert">
+                    <span className="text-sm text-destructive">{t("reader.errorLoading")}</span>
+                    <Button size="sm" variant="outline" onClick={() => resetErrorBoundary()}>{t("common.retry")}</Button>
+                </div>
+            )}
+        >
             <div className="space-y-4">
                 {/* DEF-60: содержимое панели менялось молча — скринригер объявлял только
                     счётчик в колонке заголовков. aria-live висит на этой невидимой строке,

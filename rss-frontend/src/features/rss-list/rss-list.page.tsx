@@ -911,7 +911,15 @@ function RssListPage() {
             {/* Last resort only: the queries no longer throw into this render (they are
                 read without suspense), so what can still reach here is a render error of
                 the content itself, e.g. while sanitising a malformed description. */}
-            <ErrorBoundary fallback={<div>{t("reader.errorLoading")}</div>}>
+            <ErrorBoundary
+                resetKeys={[activeId]}
+                fallbackRender={({ resetErrorBoundary }) => (
+                    <div className="flex flex-col items-start gap-2" role="alert">
+                        <span className="text-sm text-destructive">{t("reader.errorLoading")}</span>
+                        <Button size="sm" variant="outline" onClick={() => resetErrorBoundary()}>{t("common.retry")}</Button>
+                    </div>
+                )}
+            >
                 <RssContent
                     rssId={activeId}
                     item={selected}
