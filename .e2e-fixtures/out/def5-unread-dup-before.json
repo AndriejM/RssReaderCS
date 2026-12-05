@@ -1,0 +1,60 @@
+{
+ "cases": [
+  {
+   "key": "A1 (первый цикл: ровно один unread-count)",
+   "count": 2,
+   "times": [
+    239,
+    239
+   ],
+   "pass": false
+  },
+  {
+   "key": "B1 (страж: title соответствует count из API)",
+   "title": "(99+) RssReader",
+   "pass": true
+  },
+  {
+   "key": "B2 (страж: нет других дублей путей в первом цикле)",
+   "dupPaths": [],
+   "pass": true
+  },
+  {
+   "key": "B3 (страж: нет unhandled rejection)",
+   "uncaughtShown": 0,
+   "pass": true
+  },
+  {
+   "key": "B4 (страж: polling через 60 с жив)",
+   "pass": true
+  }
+ ],
+ "expectedTitle": "(99+) RssReader",
+ "unreadReqs": [
+  {
+   "m": "GET",
+   "p": "/rss/unread-count/1",
+   "s": 200,
+   "t": 239
+  },
+  {
+   "m": "GET",
+   "p": "/rss/unread-count/1",
+   "s": 200,
+   "t": 239
+  }
+ ],
+ "dupPaths": [],
+ "title": "(99+) RssReader",
+ "diag": {
+  "url": "/rss-list",
+  "dom": 2207,
+  "heapMB": 31.7,
+  "dialogs": 0,
+  "reqs": 8,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0
+ },
+ "finishedAt": "2026-12-05T12:48:01.628Z"
+}
