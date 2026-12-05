@@ -546,6 +546,36 @@ class RssLoaderServiceTest {
   }
 
   @Test
+  void refetchesIconWhenStoredIconIsLegacyBroken() throws Exception {
+    // DEF-80: до DEF-44 fallbackIcon строил адрес без порта (scheme://host/favicon.ico).
+    // Фиды, проглоченные тем кодом, хранят такую иконку в конфиге, а загрузчик перепрашивает
+    // только пустую — битый адрес сам не лечится.
+    rss.setUrl("http://localhost:8081/feed.xml");
+    rss.setIcon("http://localhost/favicon.ico");
+    lenient().when(faviconService.fetchIcon("http://localhost:8081/feed.xml"))
+        .thenReturn("http://localhost:8081/favicon.ico");
+    stubXml(200, rssXml(itemXml("First", "https://example.com/1", "guid-1", "Mon, 02 Jan 2006 15:04:05 GMT", "d")));
+
+    service.loadRss(USER_ID, GROUP_UUID, rss);
+
+    assertThat(rss.getIcon()).isEqualTo("http://localhost:8081/favicon.ico");
+    verify(feedHealthService).updateIcon(USER_ID, "rss-1", "http://localhost:8081/favicon.ico");
+  }
+
+  @Test
+  void keepsIconWhenFeedHasNonDefaultPortButIconIsNotLegacy() throws Exception {
+    // Иконка с портом (корректная) или объявленная сайтом — не устаревший фолбэк, не трогаем.
+    rss.setUrl("http://localhost:8081/feed.xml");
+    rss.setIcon("http://localhost:8081/favicon.ico");
+    stubXml(200, rssXml(itemXml("First", "https://example.com/1", "guid-1", "Mon, 02 Jan 2006 15:04:05 GMT", "d")));
+
+    service.loadRss(USER_ID, GROUP_UUID, rss);
+
+    verifyNoInteractions(faviconService);
+    assertThat(rss.getIcon()).isEqualTo("http://localhost:8081/favicon.ico");
+  }
+
+  @Test
   void storesNewestItemFirst() throws Exception {
     stubXml(200, rssXml(
         itemXml("Older", "https://example.com/1", "guid-old", "Mon, 02 Jan 2006 15:04:05 GMT", "d"),
