@@ -20,8 +20,10 @@ public class InvalidXmlCharacterFilter implements FeedFilter {
       @Override
       public int read(byte[] b, int off, int len) throws IOException {
         int n = in.read(b, off, len);
+        // DEF-74: ридер кладёт данные в [off, off + n) — приводить нужно ровно эти байты,
+        // а не начало буфера; при off = 0 оба варианта совпадают.
         for (int i = 0; i < n; i++) {
-          b[i] = (byte) convert(b[i]);
+          b[off + i] = (byte) convert(b[off + i]);
         }
         return n;
       }
