@@ -44,6 +44,7 @@ import pl.andriejsoft.rssreader.entity.model.RssConfig;
 import pl.andriejsoft.rssreader.enums.RssItemStatus;
 import pl.andriejsoft.rssreader.enums.SourceIdType;
 import pl.andriejsoft.rssreader.repository.RssItemRepository;
+import pl.andriejsoft.rssreader.utils.SourceIdHasher;
 
 @ExtendWith(MockitoExtension.class)
 class RssLoaderServiceTest {
@@ -166,13 +167,12 @@ class RssLoaderServiceTest {
 
     List<RssItem> saved = captureSaved();
     RssItem guidItem = saved.stream()
-        .filter(i -> "guid-1".equals(i.getSourceId())).findFirst().orElseThrow();
+        .filter(i -> SourceIdHasher.hash("guid-1").equals(i.getSourceId())).findFirst().orElseThrow();
     RssItem linkItem = saved.stream()
-        .filter(i -> "https://example.com/2".equals(i.getSourceId())).findFirst().orElseThrow();
+        .filter(i -> SourceIdHasher.hash("https://example.com/2").equals(i.getSourceId())).findFirst().orElseThrow();
 
     assertThat(guidItem.getSourceIdType()).isEqualTo(SourceIdType.GUID);
     assertThat(linkItem.getSourceIdType()).isEqualTo(SourceIdType.LINK);
-    assertThat(linkItem.getItemUuid()).isEqualTo("https://example.com/2");
     assertThat(guidItem.getGroupUuid()).isEqualTo(GROUP_UUID);
     assertThat(guidItem.getUserId()).isEqualTo(USER_ID);
     assertThat(guidItem.getFeedName()).isEqualTo("Example");
@@ -192,7 +192,8 @@ class RssLoaderServiceTest {
 
   @Test
   void skipsAlreadyStoredItemBySourceId() throws Exception {
-    when(rssItemRepository.findByUserIdAndRssUuidAndSourceId(USER_ID, "rss-1", "guid-1"))
+    when(rssItemRepository.findByUserIdAndRssUuidAndSourceId(USER_ID, "rss-1",
+        SourceIdHasher.hash("guid-1")))
         .thenReturn(Optional.of(RssItem.builder().id(7L).build()));
     stubXml(200, rssXml(itemXml("First", "https://example.com/1", "guid-1", "Mon, 02 Jan 2006 15:04:05 GMT", "d")));
 
@@ -207,7 +208,8 @@ class RssLoaderServiceTest {
   void skipsAlreadyStoredItemWhenLinkIsTheIdentifier() throws Exception {
     // Без <guid> идентификатором записи становится сама ссылка (SourceIdType.LINK),
     // поэтому и дедупликация идёт по sourceId — отдельной проверки по link больше нет.
-    when(rssItemRepository.findByUserIdAndRssUuidAndSourceId(USER_ID, "rss-1", "https://example.com/1"))
+    when(rssItemRepository.findByUserIdAndRssUuidAndSourceId(USER_ID, "rss-1",
+        SourceIdHasher.hash("https://example.com/1")))
         .thenReturn(Optional.of(RssItem.builder().id(7L).build()));
     stubXml(200, rssXml(itemXmlWithoutGuid("First", "https://example.com/1", "Mon, 02 Jan 2006 15:04:05 GMT", "d")));
 
@@ -233,12 +235,13 @@ class RssLoaderServiceTest {
     assertThat(result.getAdded()).isEqualTo(3);
     assertThat(result.getSkipped()).isZero();
     assertThat(captureSaved()).extracting(RssItem::getSourceId)
-        .containsExactly("guid-3", "guid-2", "guid-1");
+        .containsExactly(SourceIdHasher.hash("guid-3"), SourceIdHasher.hash("guid-2"),
+            SourceIdHasher.hash("guid-1"));
   }
 
   @Test
   void skipsItemsTheUserAlreadyRead() throws Exception {
-    when(readMarkerService.isRead(USER_ID, "guid-1", "https://example.com/1")).thenReturn(true);
+    when(readMarkerService.isRead(USER_ID, SourceIdHasher.hash("guid-1"))).thenReturn(true);
     stubXml(200, rssXml(itemXml("First", "https://example.com/1", "guid-1", "Mon, 02 Jan 2006 15:04:05 GMT", "d")));
 
     RssLoadResult result = service.loadRss(USER_ID, GROUP_UUID, rss);
@@ -303,7 +306,7 @@ class RssLoaderServiceTest {
 
     assertThat(result.getAdded()).isEqualTo(1);
     RssItem saved = captureSaved().getFirst();
-    assertThat(saved.getSourceId()).isEqualTo("json-1");
+    assertThat(saved.getSourceId()).isEqualTo(SourceIdHasher.hash("json-1"));
     assertThat(saved.getSourceIdType()).isEqualTo(SourceIdType.JSON_ID);
     assertThat(saved.getTitle()).isEqualTo("J1");
     assertThat(saved.getItemPayload().getDescription()).isEqualTo("hello");
@@ -583,7 +586,7 @@ class RssLoaderServiceTest {
 
     service.loadRss(USER_ID, GROUP_UUID, rss);
 
-    assertThat(captureSaved().getFirst().getSourceId()).isEqualTo("guid-new");
+    assertThat(captureSaved().getFirst().getSourceId()).isEqualTo(SourceIdHasher.hash("guid-new"));
   }
 
   @Test

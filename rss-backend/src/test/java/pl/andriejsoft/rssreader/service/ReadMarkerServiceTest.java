@@ -28,6 +28,7 @@ import pl.andriejsoft.rssreader.enums.RssItemStatus;
 import pl.andriejsoft.rssreader.enums.SourceIdType;
 import pl.andriejsoft.rssreader.repository.ReadMarkerRepository;
 import pl.andriejsoft.rssreader.repository.RssItemRepository;
+import pl.andriejsoft.rssreader.utils.SourceIdHasher;
 
 @ExtendWith(MockitoExtension.class)
 class ReadMarkerServiceTest {
@@ -45,42 +46,28 @@ class ReadMarkerServiceTest {
 
   @Test
   void isReadIsFalseWithoutUserId() {
-    assertThat(service.isRead(null, "src", "link")).isFalse();
+    assertThat(service.isRead(null, "src")).isFalse();
     verifyNoInteractions(readMarkerRepository);
   }
 
   @Test
-  void isReadMatchesBySourceIdFirst() {
+  void isReadMatchesBySourceId() {
     when(readMarkerRepository.existsByUserIdAndSourceId(USER_ID, "src")).thenReturn(true);
 
-    assertThat(service.isRead(USER_ID, "src", "https://example.com/a")).isTrue();
-    verify(readMarkerRepository, never()).existsByUserIdAndLink(anyLong(), anyString());
+    assertThat(service.isRead(USER_ID, "src")).isTrue();
   }
 
   @Test
-  void isReadMatchesByLinkOnlyWhenLinkIsTheIdentifier() {
-    // DEF-19: у записей форума свой guid, но общий link. Проверка по ссылке для записи
-    // с guid съедала бы прочитанного соседа, поэтому link участвует только когда он и есть
-    // идентификатор (sourceId пуст или совпадает со ссылкой).
-    when(readMarkerRepository.existsByUserIdAndSourceId(USER_ID, "https://example.com/a")).thenReturn(false);
-    when(readMarkerRepository.existsByUserIdAndLink(USER_ID, "https://example.com/a")).thenReturn(true);
-
-    assertThat(service.isRead(USER_ID, "https://example.com/a", "https://example.com/a")).isTrue();
-    assertThat(service.isRead(USER_ID, null, "https://example.com/a")).isTrue();
-  }
-
-  @Test
-  void isReadIgnoresLinkOfGuidItem() {
+  void isReadIsFalseWhenSourceIdNotMarked() {
     when(readMarkerRepository.existsByUserIdAndSourceId(USER_ID, "guid-1")).thenReturn(false);
 
-    assertThat(service.isRead(USER_ID, "guid-1", "https://example.com/a")).isFalse();
-    verify(readMarkerRepository, never()).existsByUserIdAndLink(anyLong(), anyString());
+    assertThat(service.isRead(USER_ID, "guid-1")).isFalse();
   }
 
   @Test
   void isReadSkipsBlankIdentifiers() {
-    assertThat(service.isRead(USER_ID, null, null)).isFalse();
-    assertThat(service.isRead(USER_ID, "  ", "  ")).isFalse();
+    assertThat(service.isRead(USER_ID, null)).isFalse();
+    assertThat(service.isRead(USER_ID, "  ")).isFalse();
     verifyNoInteractions(readMarkerRepository);
   }
 
@@ -106,13 +93,13 @@ class ReadMarkerServiceTest {
   }
 
   @Test
-  void markReadFallsBackToLinkAsSourceId() {
+  void markReadFallsBackToHashOfLinkAsSourceId() {
     RssItem rssItem = item("https://example.com/a").toBuilder().sourceId(null).build();
 
     service.markRead(rssItem);
 
     ReadMarker saved = captureSaved();
-    assertThat(saved.getSourceId()).isEqualTo("https://example.com/a");
+    assertThat(saved.getSourceId()).isEqualTo(SourceIdHasher.hash("https://example.com/a"));
     assertThat(saved.getLink()).isEqualTo("https://example.com/a");
     assertThat(saved.getUserId()).isEqualTo(USER_ID);
     assertThat(saved.getMarkedAt()).isNotNull();
@@ -162,33 +149,24 @@ class ReadMarkerServiceTest {
   }
 
   @Test
-  void removeDeletesLinkOnlyWhenLinkIsTheIdentifier() {
-    // DEF-19: у записей с guid общий link — удаление маркеров по ссылке стирало бы
-    // прочитанность всех соседей по треду.
-    service.remove(USER_ID, "guid-1", "https://example.com/a");
+  void removeDeletesBySourceId() {
+    service.remove(USER_ID, "guid-1");
 
     verify(readMarkerRepository).deleteByUserIdAndSourceId(USER_ID, "guid-1");
-    verify(readMarkerRepository, never()).deleteByUserIdAndLink(anyLong(), anyString());
-
-    service.remove(USER_ID, "https://example.com/a", "https://example.com/a");
-
-    verify(readMarkerRepository).deleteByUserIdAndSourceId(USER_ID, "https://example.com/a");
-    verify(readMarkerRepository).deleteByUserIdAndLink(USER_ID, "https://example.com/a");
   }
 
   @Test
   void removeIsNoOpWithoutUserId() {
-    service.remove(null, "guid-1", "link");
+    service.remove(null, "guid-1");
 
     verifyNoInteractions(readMarkerRepository);
   }
 
   @Test
   void removeSkipsBlankIdentifiers() {
-    service.remove(USER_ID, null, "https://example.com/a");
+    service.remove(USER_ID, null);
 
     verify(readMarkerRepository, never()).deleteByUserIdAndSourceId(anyLong(), anyString());
-    verify(readMarkerRepository).deleteByUserIdAndLink(USER_ID, "https://example.com/a");
   }
 
   @Test

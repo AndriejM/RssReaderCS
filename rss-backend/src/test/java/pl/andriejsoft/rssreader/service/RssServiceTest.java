@@ -81,7 +81,7 @@ class RssServiceTest {
     verify(rssItemRepository).save(saved.capture());
     assertThat(saved.getValue().getStatus()).isEqualTo(RssItemStatus.READ);
     verify(readMarkerService).markRead(saved.getValue());
-    verify(readMarkerService, never()).remove(any(), any(), any());
+    verify(readMarkerService, never()).remove(any(), any());
   }
 
   @Test
@@ -91,7 +91,7 @@ class RssServiceTest {
     RssItemDto dto = service.setRssStatusToUnread(ITEM_ID);
 
     assertThat(dto.getStatus()).isEqualTo(RssItemStatus.NEW);
-    verify(readMarkerService).remove(USER_ID, "guid-1", "https://example.com/1");
+    verify(readMarkerService).remove(USER_ID, "guid-1");
     verify(readMarkerService, never()).markRead(any());
   }
 
@@ -112,7 +112,7 @@ class RssServiceTest {
     RssItemDto dto = service.restoreRssItem(ITEM_ID);
 
     assertThat(dto.getStatus()).isEqualTo(RssItemStatus.NEW);
-    verify(readMarkerService).remove(USER_ID, "guid-1", "https://example.com/1");
+    verify(readMarkerService).remove(USER_ID, "guid-1");
   }
 
   @Test
@@ -126,7 +126,7 @@ class RssServiceTest {
 
     verify(rssItemRepository, never()).save(any());
     verify(readMarkerService, never()).markRead(any());
-    verify(readMarkerService, never()).remove(any(), any(), any());
+    verify(readMarkerService, never()).remove(any(), any());
   }
 
   @Test
@@ -177,7 +177,6 @@ class RssServiceTest {
         .userId(USER_ID)
         .groupUuid("group-1")
         .rssUuid("rss-1")
-        .itemUuid("guid-1")
         .sourceId("guid-1")
         .sourceIdType(SourceIdType.GUID)
         .feedName("Example")
