@@ -166,3 +166,32 @@ describe("group view delete confirmation", () => {
     expect(state.description).toContain(group.name);
   });
 });
+
+describe("group view load-now tooltip (DEF-76)", () => {
+  // DEF-76: кнопка «Загрузить фид» отключается на время обновления
+  // (disabled={refreshingUuid === uuid}), а TooltipTrigger asChild висит на самой
+  // кнопке. Disabled-кнопка несёт disabled:pointer-events-none и прозрачна для
+  // указателя, поэтому тултип во время обновления не открывается (механика DEF-28,
+  // §61). Триггер обязан быть на обёртке span вокруг кнопки (паттерн Radix для
+  // disabled-триггеров). jsdom не воспроизводит подавление pointer-событий у
+  // disabled-контролов в Chrome, поэтому тест закрепляет структуру правки:
+  // триггер — обёртка, а не сама кнопка. Живое поведение меряет харнес
+  // .e2e-fixtures/def76-loadnow-tooltip.js.
+  it("puts the load-now button behind a wrapper tooltip trigger while refreshing", async () => {
+    // refreshFeed возвращает промис, который никогда не резолвится, — кнопка
+    // остаётся disabled на всё время проверки.
+    vi.mocked(api.refreshFeed).mockReturnValue(
+      async () => new Promise<RssRefreshResult>(() => {}),
+    );
+
+    render(<GroupView group={group} />);
+    const loadNow = await screen.findByRole("button", { name: "Load now" });
+    fireEvent.click(loadNow);
+
+    await waitFor(() => expect(loadNow).toBeDisabled());
+
+    const trigger = loadNow.closest('[data-slot="tooltip-trigger"]');
+    expect(trigger).not.toBeNull();
+    expect(trigger!.tagName).toBe("SPAN");
+  });
+});
