@@ -177,6 +177,29 @@ describe("reader page", () => {
     expect(screen.getByRole("button", { name: "Mark read" })).toBeInTheDocument();
   });
 
+  it("shows the no-description placeholder when the selected item has no description", async () => {
+    // DEF-17: плейсхолдер рендерился лишь когда запись вообще не выбрана — у записи
+    // с пустым описанием панель молчала (только ссылка и тулбар).
+    const emptyItem = item({
+      id: 4,
+      rssUuid: "f1",
+      link: "https://a.example/4",
+      title: "Delta empty",
+      pubDate: "2026-11-03T10:00:00Z",
+      feedName: "Feed One",
+      itemPayload: { title: "Delta empty", link: "https://a.example/4", pubDate: "", description: "" },
+    });
+    useRssListAllStore.getState().getRssList.setValue([...items, emptyItem]);
+    vi.mocked(api.getRssById).mockImplementation(async (id: number) =>
+      id === 4 ? emptyItem : items.find((i) => i.id === id) ?? items[0],
+    );
+
+    renderPage();
+    fireEvent.click(await screen.findByText("Delta empty"));
+
+    expect(await screen.findByText("No description available")).toBeInTheDocument();
+  });
+
   it("navigates headlines with arrow keys", async () => {
     renderPage();
     await screen.findByText("Beta story");
