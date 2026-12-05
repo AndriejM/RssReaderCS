@@ -102,6 +102,10 @@ export interface RssUnreadCount {
   unread: number
 }
 
+export interface RssReadCount {
+  read: number
+}
+
 export interface RssItemPayload {
   title: string
   link: string

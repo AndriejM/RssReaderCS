@@ -6,7 +6,7 @@ import {useAppConfigStoreAsync} from "@/shared/storage/app-config-store.ts";
 import {userConfigStore, userConfigStoreAsync} from "@/shared/storage/user-config-store.ts";
 import {useRssListAllStore} from "@/shared/storage/rss-list-all-store.ts";
 import useConfirmationStore from "@/shared/storage/confirmation-store.ts";
-import {exportFeeds, forgetReadMarkers, importFeeds} from "@/shared/api/api.ts";
+import {exportFeeds, forgetReadMarkers, getReadCount, importFeeds} from "@/shared/api/api.ts";
 import {useI18n} from "@/shared/i18n/use-i18n.ts";
 import type {FeedExport} from "@/shared/model/types.ts";
 
@@ -70,14 +70,24 @@ export function FeedsSettings() {
         }
     }
 
-    function forgetHandler() {
+    async function forgetHandler() {
         if (userId === null) {
             toast.warning(t("settings.feeds.noUser"));
             return;
         }
+        // The confirmation has to tell the user how many read items will return to the
+        // list. The count is a separate cheap GET; when it cannot be fetched the dialog
+        // still opens, just with the generic description instead of the number.
+        let description = t("settings.feeds.forgetDesc");
+        try {
+            const {read} = await getReadCount(userId);
+            description = t("settings.feeds.forgetDescCount", {count: read});
+        } catch {
+            // keep the generic description
+        }
         openConfirmation({
             title: t("settings.feeds.forgetTitle"),
-            description: t("settings.feeds.forgetDesc"),
+            description,
             cancelLabel: t("common.cancel"),
             actionLabel: t("settings.feeds.forgetAction"),
             onAction: async () => {
@@ -107,7 +117,7 @@ export function FeedsSettings() {
                             <Button variant="outline" onClick={() => fileInputRef.current?.click()} disabled={busy || userId === null}>
                                 {t("settings.feeds.import")}
                             </Button>
-                            <Button variant="destructive" onClick={forgetHandler} disabled={busy || userId === null}>
+                            <Button variant="destructive" onClick={() => void forgetHandler()} disabled={busy || userId === null}>
                                 {t("settings.feeds.forgetRead")}
                             </Button>
                         </div>

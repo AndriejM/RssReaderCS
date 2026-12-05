@@ -8,6 +8,7 @@ import type {
   RssItem,
   RssRefreshAllResult,
   RssRefreshResult,
+  RssReadCount,
   RssUnreadCount,
   User,
   UserConfig,
@@ -234,4 +235,13 @@ export const importFeeds = (userId: number, feedExport: FeedExport) => {
 
 export const forgetReadMarkers = (userId: number) => {
   return apiRequest<string, void>(`/read-markers/${userId}`, "DELETE");
+}
+
+/**
+ * Число прочитанных записей, которые «Забыть прочитанное» вернёт в ленту. Диалог
+ * подтверждения показывает его до операции, поэтому счётчик отдельный (GET), а не
+ * ответ самого DELETE.
+ */
+export const getReadCount = (userId: number) => {
+  return apiRequest<RssReadCount>(`/rss/read-count/${userId}`, "GET");
 }
