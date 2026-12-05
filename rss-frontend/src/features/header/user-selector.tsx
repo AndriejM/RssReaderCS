@@ -35,7 +35,7 @@ export function UserSelector() {
         <SelectContent>
           {(users ?? []).map((u) => {
                 return (
-                    <SelectItem key={u.id} value={u.id.toString()}>{u.userName}</SelectItem>
+                    <SelectItem key={u.id} value={u.id.toString()}>{u.id} · {u.userName}</SelectItem>
                 )
               }
           )
