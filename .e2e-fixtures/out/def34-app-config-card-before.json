@@ -1,0 +1,124 @@
+{
+ "cases": [
+  {
+   "key": "B1 (карточка: видны все 4 поля, включая «Текущий пользователь»)",
+   "rows": [
+    {
+     "name": "daysForCleanRssItems",
+     "value": "4"
+    },
+    {
+     "name": "daysForSetRead",
+     "value": "3"
+    },
+    {
+     "name": "isSetClickedRssToRead",
+     "value": "Да"
+    }
+   ],
+   "pass": false
+  },
+  {
+   "key": "B2 (карточка: подписи локализованы — нет сырых ключей)",
+   "rawKeysInRowNames": true,
+   "pass": false
+  },
+  {
+   "key": "B3 (диалог: лейблы/подсказки/плейсхолдеры локализованы — нет сырых ключей)",
+   "rawKeysInDialog": [
+    "daysForCleanRssItems",
+    "daysForSetRead",
+    "isSetClickedRssToRead"
+   ],
+   "pass": false
+  },
+  {
+   "key": "B4 (границы: 1 → «не меньше 2», 2 → ошибки нет)",
+   "messageAt1": "daysForCleanRssItems должно быть больше 2.",
+   "messageAt2": null,
+   "pass": false
+  },
+  {
+   "key": "B5 (кросс-поле ошибка содержит значения)",
+   "message": "daysForSetRead должно быть меньше daysForCleanRssItems.",
+   "pass": false
+  },
+  {
+   "key": "B6 (кнопка «Изменить» disabled при невалидных данных)",
+   "disabled": false,
+   "pass": false
+  },
+  {
+   "key": "B7 (успешное сохранение → тост «Конфигурация приложения сохранена.»)",
+   "toast": false,
+   "pass": false
+  },
+  {
+   "key": "B8 (диалог: селектор defaultUserId показывает текущего пользователя)",
+   "hasUserSelector": false,
+   "userSelectorText": null,
+   "pass": false
+  },
+  {
+   "key": "B9 (страж: uncaughtShown === 0)",
+   "uncaughtShown": 0,
+   "pass": true
+  },
+  {
+   "key": "B10 (страж: app-config идентичен после отката)",
+   "identical": true,
+   "pass": true
+  }
+ ],
+ "card": {
+  "found": true,
+  "rows": [
+   {
+    "name": "daysForCleanRssItems",
+    "value": "4"
+   },
+   {
+    "name": "daysForSetRead",
+    "value": "3"
+   },
+   {
+    "name": "isSetClickedRssToRead",
+    "value": "Да"
+   }
+  ]
+ },
+ "dialog": {
+  "found": true,
+  "text": "Изменить конфигурацию приложенияИзменить конфигурацию приложенияdaysForCleanRssItemsВведите daysForCleanRssItems.daysForSetReadВведите daysForSetRead.isSetClickedRssToReadУстановить isSetClickedRssToRead.ОтменаИзменитьЗакрыть",
+  "hasUserSelector": false,
+  "userSelectorText": null
+ },
+ "boundary": {
+  "messageAt1": "daysForCleanRssItems должно быть больше 2.",
+  "messageAt2": null
+ },
+ "crossField": {
+  "message": "daysForSetRead должно быть меньше daysForCleanRssItems."
+ },
+ "invalidButton": {
+  "disabled": false
+ },
+ "save": {
+  "buttonDisabledBeforeSave": false,
+  "toast": false
+ },
+ "diag": {
+  "url": "/settings",
+  "dom": 278,
+  "heapMB": 37.5,
+  "dialogs": 0,
+  "reqs": 6,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0
+ },
+ "cleanup": {
+  "identical": true
+ },
+ "finishedAt": "2026-12-05T14:26:21.570Z"
+}
