@@ -1,3 +1,4 @@
+import { StrictMode } from "react";
 import { renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getRssUnreadCount } from "@/shared/api/api.ts";
@@ -35,6 +36,20 @@ describe("useUnreadBadge", () => {
 
     expect(getRssUnreadCountMock).toHaveBeenCalledTimes(1);
     expect(document.title).toBe("(7) RssReader");
+  });
+
+  it("fetches once per user under StrictMode double effect (DEF-5)", async () => {
+    // StrictMode в dev-сборке дважды вызывает эффект при монтировании
+    // (effect → cleanup → effect). Читалка монтируется уже с userId (app-config
+    // приходит раньше ленивого модуля), поэтому немедленный fetch уходил дважды
+    // на каждую загрузку — харнес def5-unread-dup.js мерил это в браузере.
+    getRssUnreadCountMock.mockReturnValue(unreadResponse(3));
+
+    renderHook(() => useUnreadBadge(1), {wrapper: StrictMode});
+    await flush();
+
+    expect(getRssUnreadCountMock).toHaveBeenCalledTimes(1);
+    expect(document.title).toBe("(3) RssReader");
   });
 
   it("repeats polling every 60s", async () => {
