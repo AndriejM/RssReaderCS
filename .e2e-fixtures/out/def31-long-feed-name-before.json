@@ -1,0 +1,68 @@
+{
+ "nameLen": 95,
+ "urlLen": 152,
+ "cases": [
+  {
+   "key": "A1 (читалка: у спана имени фида title = полное имя)",
+   "title": null,
+   "expected": "HARNESS DEF-31 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+   "truncated": true,
+   "pass": false
+  },
+  {
+   "key": "A2 (настройки: у ячейки имени title = полное имя)",
+   "title": null,
+   "expected": "HARNESS DEF-31 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+   "pass": false
+  },
+  {
+   "key": "A3 (настройки: у ячейки URL title = полный URL)",
+   "title": null,
+   "expected": "http://127.0.0.1:8081/def31.xml?run=mxahik9r&utm_source=harness&utm_medium=e2e&campaign=def31&payload=UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+   "pass": false
+  },
+  {
+   "key": "A4 (настройки: таблица не переполняет контейнер)",
+   "containerPx": 1407,
+   "tablePx": 2481,
+   "pass": false
+  },
+  {
+   "key": "B1 (страж: профиль идентичен после отката, без волатильных полей планировщика)",
+   "identical": true,
+   "pass": true
+  },
+  {
+   "key": "B2 (страж: uncaughtShown === 0)",
+   "uncaughtShown": 0,
+   "pass": true
+  }
+ ],
+ "seedStatus": 200,
+ "reader": {
+  "found": true,
+  "title": null,
+  "truncated": true
+ },
+ "settings": {
+  "found": true,
+  "nameTitle": null,
+  "urlTitle": null,
+  "containerPx": 1407,
+  "tablePx": 2481
+ },
+ "diag": {
+  "url": "/settings",
+  "dom": 294,
+  "heapMB": 59.3,
+  "dialogs": 0,
+  "reqs": 4,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0
+ },
+ "cleanup": {
+  "identical": true
+ },
+ "finishedAt": "2026-12-05T14:05:10.418Z"
+}

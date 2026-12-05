@@ -1,0 +1,68 @@
+{
+ "nameLen": 95,
+ "urlLen": 152,
+ "cases": [
+  {
+   "key": "A1 (читалка: у спана имени фида title = полное имя)",
+   "title": "HARNESS DEF-31 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+   "expected": "HARNESS DEF-31 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+   "truncated": true,
+   "pass": true
+  },
+  {
+   "key": "A2 (настройки: у ячейки имени title = полное имя)",
+   "title": "HARNESS DEF-31 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+   "expected": "HARNESS DEF-31 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+   "pass": true
+  },
+  {
+   "key": "A3 (настройки: у ячейки URL title = полный URL)",
+   "title": "http://127.0.0.1:8081/def31.xml?run=mxahk0k4&utm_source=harness&utm_medium=e2e&campaign=def31&payload=UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+   "expected": "http://127.0.0.1:8081/def31.xml?run=mxahk0k4&utm_source=harness&utm_medium=e2e&campaign=def31&payload=UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+   "pass": true
+  },
+  {
+   "key": "A4 (настройки: таблица не переполняет контейнер)",
+   "containerPx": 1407,
+   "tablePx": 1407,
+   "pass": true
+  },
+  {
+   "key": "B1 (страж: профиль идентичен после отката, без волатильных полей планировщика)",
+   "identical": true,
+   "pass": true
+  },
+  {
+   "key": "B2 (страж: uncaughtShown === 0)",
+   "uncaughtShown": 0,
+   "pass": true
+  }
+ ],
+ "seedStatus": 200,
+ "reader": {
+  "found": true,
+  "title": "HARNESS DEF-31 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+  "truncated": true
+ },
+ "settings": {
+  "found": true,
+  "nameTitle": "HARNESS DEF-31 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+  "urlTitle": "http://127.0.0.1:8081/def31.xml?run=mxahk0k4&utm_source=harness&utm_medium=e2e&campaign=def31&payload=UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+  "containerPx": 1407,
+  "tablePx": 1407
+ },
+ "diag": {
+  "url": "/settings",
+  "dom": 302,
+  "heapMB": 61.2,
+  "dialogs": 0,
+  "reqs": 4,
+  "uncaught": 0,
+  "uncaughtShown": 0,
+  "errs": 0
+ },
+ "cleanup": {
+  "identical": true
+ },
+ "finishedAt": "2026-12-05T14:06:18.252Z"
+}
