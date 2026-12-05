@@ -229,6 +229,35 @@ describe("reader page", () => {
     expect(heading.className).not.toMatch(/sr-only/);
   });
 
+  it("does not keep the previous item's content while the new one loads", async () => {
+    // DEF-75: updateRssId не сбрасывал value контент-стора — панель показывала
+    // предыдущую запись (заголовок и описание), пока не приходил новый
+    // GET /rss/rss/{id}. Здесь новый GET висит (deferred), как медленный бэкенд.
+    renderPage();
+    // Начальная запись (Beta — самая свежая в ленте) загружена: она и есть
+    // «предыдущая», от которой панель должна отвязаться при переключении.
+    await screen.findByRole("heading", { name: "Beta story" });
+
+    let releaseAlpha!: (item: RssItem) => void;
+    const alphaGate = new Promise<RssItem>((resolve) => {
+      releaseAlpha = resolve;
+    });
+    vi.mocked(api.getRssById).mockImplementation(async (id: number) =>
+      id === 1 ? alphaGate : items.find((i) => i.id === id) ?? items[0],
+    );
+
+    fireEvent.click(screen.getByRole("option", { name: /Alpha news/ }));
+
+    // Пока новый GET в полёте, панель не имеет права показывать предыдущую запись.
+    await waitFor(() => {
+      const pane = document.getElementById("reader-content-pane") as HTMLElement;
+      expect(within(pane).queryByRole("heading", { name: "Beta story" })).not.toBeInTheDocument();
+    });
+
+    releaseAlpha(items[0]);
+    expect(await screen.findByRole("heading", { name: "Alpha news" })).toBeInTheDocument();
+  });
+
   it("adds rel and target to links inside the description", async () => {
     // DEF-18: DOMPurify не добавляет rel/target — ссылка из HTML-описания открывалась
     // в той же вкладке, и целевая страница получала window.opener. Ссылка источника
