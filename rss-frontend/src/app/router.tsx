@@ -1,7 +1,7 @@
 import { ROUTES } from "../shared/model/routes.ts";
 import { createBrowserRouter, redirect, type RouteObject } from "react-router-dom";
 import { App } from "./app";
-import { RouteErrorView } from "./route-error.tsx";
+import { AppLoadingView, RouteErrorView } from "./route-error.tsx";
 
 const errorElement = <RouteErrorView />;
 
@@ -24,6 +24,15 @@ export const routes: RouteObject[] = [
       {
         path: ROUTES.HOME,
         loader: () => redirect(ROUTES.RSS_LIST),
+        // DEF-2: the loader redirects before anything paints, but react-router still
+        // renders this leaf while the redirect is in flight. With no element the
+        // leaf-route warning fires; with no HydrateFallback the initial-hydration
+        // fallback warning fires. AppLoadingView is what the shell already shows while
+        // a query is pending (main.tsx), so the split second before the redirect reads
+        // as "loading" instead of an empty page. The element is a safety net only — the
+        // redirect always wins, so it never actually paints.
+        element: <AppLoadingView />,
+        HydrateFallback: AppLoadingView,
       },
       {
         // Catch-all (DEF-7). Without it react-router throws a 404 ErrorResponse, the nearest
