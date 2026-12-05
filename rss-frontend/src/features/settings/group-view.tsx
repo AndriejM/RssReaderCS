@@ -197,16 +197,23 @@ export function GroupView(props: GroupViewProps) {
                   </TableCell>
                   <TableCell>
                     <Tooltip>
+                      {/* DEF-76: disabled-кнопка несёт disabled:pointer-events-none и
+                          прозрачна для указателя, поэтому тултип на ней не открывается,
+                          пока идёт обновление (механика DEF-28, §61). Триггер — на
+                          обёртке span вокруг кнопки (паттерн Radix для
+                          disabled-триггеров); обёртка кнопку не дублирует и не включает. */}
                       <TooltipTrigger asChild>
-                        <Button
-                          variant="outline"
-                          size="icon"
-                          aria-label={t("group.loadNow")}
-                          disabled={refreshingUuid === rssConfig.uuid}
-                          onClick={() => void refreshFeedHandler(rssConfig)}
-                        >
-                          <RefreshCw/>
-                        </Button>
+                        <span>
+                          <Button
+                            variant="outline"
+                            size="icon"
+                            aria-label={t("group.loadNow")}
+                            disabled={refreshingUuid === rssConfig.uuid}
+                            onClick={() => void refreshFeedHandler(rssConfig)}
+                          >
+                            <RefreshCw/>
+                          </Button>
+                        </span>
                       </TooltipTrigger>
                       <TooltipContent>
                         <p>{t("group.loadNow")}</p>
