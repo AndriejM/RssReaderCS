@@ -94,6 +94,40 @@ describe("RssModify validation", () => {
     expect(reopened).toHaveAttribute("aria-invalid", "false");
     expect(messages()).toHaveLength(0);
   });
+
+  // DEF-78: UI-валидатор принимал 5-полевой unix-cron, а Spring (CronExpression) требует
+  // 6-7 полей — форма пропускала cron, который планировщик отвергает (INVALID_SCHEDULE).
+  it("rejects a 5-field cron expression — Spring requires 6-7 fields", async () => {
+    const user = userEvent.setup();
+    const onAction = vi.fn();
+    openRssModify(onAction);
+    render(<RssModify />);
+
+    await user.type(await screen.findByPlaceholderText("Rss name"), "Feed");
+    await user.type(screen.getByPlaceholderText("Rss url"), "http://localhost:8081/feed.xml");
+    await user.type(screen.getByPlaceholderText("Refresh cron expression"), "*/15 * * * *");
+
+    await user.click(screen.getByRole("button", { name: "Add" }));
+
+    await waitFor(() => expect(messages()).toHaveLength(1));
+    expect(messages()[0]).toContain("Cron");
+    expect(onAction).not.toHaveBeenCalled();
+  });
+
+  it("accepts a 6-field cron expression", async () => {
+    const user = userEvent.setup();
+    const onAction = vi.fn();
+    openRssModify(onAction);
+    render(<RssModify />);
+
+    await user.type(await screen.findByPlaceholderText("Rss name"), "Feed");
+    await user.type(screen.getByPlaceholderText("Rss url"), "http://localhost:8081/feed.xml");
+    await user.type(screen.getByPlaceholderText("Refresh cron expression"), "0 */15 * * * *");
+
+    await user.click(screen.getByRole("button", { name: "Add" }));
+
+    await waitFor(() => expect(onAction).toHaveBeenCalled());
+  });
 });
 
 describe("GroupModify validation", () => {
