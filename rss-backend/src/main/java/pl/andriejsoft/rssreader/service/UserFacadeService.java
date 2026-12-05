@@ -114,6 +114,36 @@ public class UserFacadeService {
     return names;
   }
 
+  /**
+   * DEF-79: {@code POST /app-config/save} записывал {@code defaultUserId} без проверки
+   * пользователя. В гонке (профиль удалён между открытием диалога конфигурации приложения
+   * и submit — наблюдение §71) save сохранял «висячий» id, а следующий запрос
+   * {@code set-current-user} падал с 404: планировщик оставался под прежним пользователем,
+   * а при следующем рестарте {@code DynamicScheduler.init} → {@code getCurrentUserConfig}
+   * даёт null → NPE, и приложение не поднимается. Поэтому смена {@code defaultUserId}
+   * через save проверяется тем же правилом, что и в {@link #setCurrentUser}: пользователя
+   * нет — 404, и конфиг не сохраняется целиком.
+   *
+   * <p>Проверка только при изменении значения: обычный save (daysForSetRead и т.п.)
+   * текущего пользователя не меняет и новой зависимости от репозитория профилей не
+   * получает.
+   */
+  public AppConfigDto saveAppConfig(AppConfigDto appConfigDto) {
+    AppConfigEntity current = appConfigService.getAppConfig();
+    Long currentDefaultUserId = current == null || current.getAppConfigPayload() == null
+        ? null
+        : current.getAppConfigPayload().getDefaultUserId();
+    Long nextDefaultUserId = appConfigDto.getAppConfigPayload() == null
+        ? null
+        : appConfigDto.getAppConfigPayload().getDefaultUserId();
+    if (nextDefaultUserId != null
+        && !Objects.equals(currentDefaultUserId, nextDefaultUserId)
+        && userConfigService.findConfigById(nextDefaultUserId) == null) {
+      throw new ResourceNotFoundException("UserId: " + nextDefaultUserId + " is not exist!");
+    }
+    return appConfigService.saveDto(appConfigDto);
+  }
+
   public void deleteConfigById(Long userId) {
     AppConfigDto appConfig = appConfigService.getConfig();
     if (appConfig.getAppConfigPayload().getDefaultUserId().equals(userId)) {

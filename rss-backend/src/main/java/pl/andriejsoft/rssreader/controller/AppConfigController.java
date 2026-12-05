@@ -34,6 +34,8 @@ public class AppConfigController {
 
   @PostMapping("/save")
   public AppConfigDto save(@RequestBody AppConfigDto appConfigDto) {
-    return appConfigService.saveDto(appConfigDto);
+    // Валидация defaultUserId — в фасаде (DEF-79): save не должен уметь создавать
+    // «висячего» текущего пользователя.
+    return userFacadeService.saveAppConfig(appConfigDto);
   }
 }
