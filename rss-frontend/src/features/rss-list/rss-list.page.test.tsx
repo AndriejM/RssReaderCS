@@ -216,6 +216,43 @@ describe("reader page", () => {
     expect(heading.className).not.toMatch(/sr-only/);
   });
 
+  it("adds rel and target to links inside the description", async () => {
+    // DEF-18: DOMPurify не добавляет rel/target — ссылка из HTML-описания открывалась
+    // в той же вкладке, и целевая страница получала window.opener. Ссылка источника
+    // (RssLink) оба атрибута всегда имела; живую проверку меряет харнес
+    // def18-desc-links.js.
+    const linkItem = item({
+      id: 5,
+      rssUuid: "f1",
+      link: "https://a.example/5",
+      title: "Epsilon links",
+      pubDate: "2026-11-04T10:00:00Z",
+      feedName: "Feed One",
+      itemPayload: {
+        title: "Epsilon links",
+        link: "https://a.example/5",
+        pubDate: "",
+        description: 'read <a href="https://example.org/post">the post</a> now',
+      },
+    });
+    useRssListAllStore.getState().getRssList.setValue([...items, linkItem]);
+    vi.mocked(api.getRssById).mockImplementation(async (id: number) =>
+      id === 5 ? linkItem : items.find((i) => i.id === id) ?? items[0],
+    );
+
+    renderPage();
+    fireEvent.click(await screen.findByRole("option", { name: /Epsilon links/ }));
+
+    const pane = document.getElementById("reader-content-pane") as HTMLElement;
+    const anchor = await waitFor(() => {
+      const a = pane.querySelector('a[href="https://example.org/post"]');
+      if (!a) throw new Error("description anchor not rendered");
+      return a as HTMLElement;
+    });
+    expect(anchor).toHaveAttribute("rel", "noopener noreferrer");
+    expect(anchor).toHaveAttribute("target", "_blank");
+  });
+
   it("navigates headlines with arrow keys", async () => {
     renderPage();
     await screen.findByRole("option", { name: /Beta story/ });
