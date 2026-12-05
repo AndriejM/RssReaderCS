@@ -1,0 +1,322 @@
+{
+ "runId": "mxajxz35",
+ "cases": [
+  {
+   "id": "B1",
+   "what": "базовая линия: сумма колонки фидов == длина списка на сервере",
+   "expected": "|allFeeds - serverListLen| <= 8 (дрейф планировщика за окно замера)",
+   "actual": {
+    "allFeeds": 447,
+    "serverListLen": 447,
+    "title": "(99+) RssReader",
+    "serverUnread": 447
+   },
+   "pass": true
+  },
+  {
+   "id": "B2",
+   "what": "внешняя мутация: 20 записей помечены прочитанными через API",
+   "expected": {
+    "statuses": "200 ×20",
+    "countDrop": "~20 (±3)"
+   },
+   "actual": {
+    "statuses": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ],
+    "countDrop": 20
+   },
+   "pass": true
+  },
+  {
+   "id": "B3a",
+   "what": "опрос случился: новый unread-count-запрос появился в сетевом логе",
+   "expected": "polls >= 1",
+   "actual": {
+    "polls": 2
+   },
+   "pass": true
+  },
+  {
+   "id": "B3b",
+   "what": "колонка фидов догнала внешнее изменение числа (без действия пользователя)",
+   "expected": "allFeeds < baseline - 5 (на HEAD остаётся равной базовой)",
+   "actual": {
+    "baseline": 447,
+    "after": 447,
+    "polls": 2
+   },
+   "pass": false
+  },
+  {
+   "id": "B3c",
+   "what": "колонка фидов ≈ список на сервере (источник правды для счётчиков)",
+   "expected": "|allFeeds - serverListLen| <= 6 (дрейф окна досадки)",
+   "actual": {
+    "allFeeds": 447,
+    "serverListLen": 427
+   },
+   "pass": false
+  },
+  {
+   "id": "B4",
+   "what": "откат: записи вернулись в список (NEW), выбор возвращён",
+   "expected": {
+    "backInList": 20,
+    "statuses": "200 ×20"
+   },
+   "actual": {
+    "markUnreadStatuses": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ],
+    "backInList": 20,
+    "serverUnread": 447,
+    "errors": []
+   },
+   "pass": true
+  }
+ ],
+ "userId": 1,
+ "savedSelection": "{\"feed\":\"__all__\",\"rssId\":1213}",
+ "baseline": {
+  "title": "(99+) RssReader",
+  "allFeeds": 447,
+  "perFeed": [
+   {
+    "name": "NNM-Club",
+    "unread": 196
+   },
+   {
+    "name": "Rutor",
+    "unread": 74
+   },
+   {
+    "name": "HARNESS DEF-13",
+    "unread": 0
+   }
+  ],
+  "counterLine": "447 показано / 447 непрочитано",
+  "headlines": 447,
+  "serverListLen": 447,
+  "serverUnread": 447
+ },
+ "targets": [
+  {
+   "id": 889,
+   "title": "DEF19-C item 40"
+  },
+  {
+   "id": 888,
+   "title": "DEF19-C item 39"
+  },
+  {
+   "id": 887,
+   "title": "DEF19-C item 38"
+  },
+  {
+   "id": 886,
+   "title": "DEF19-C item 37"
+  },
+  {
+   "id": 885,
+   "title": "DEF19-C item 36"
+  },
+  {
+   "id": 930,
+   "title": "DEF19-C item 40"
+  },
+  {
+   "id": 884,
+   "title": "DEF19-C item 35"
+  },
+  {
+   "id": 929,
+   "title": "DEF19-C item 39"
+  },
+  {
+   "id": 883,
+   "title": "DEF19-C item 34"
+  },
+  {
+   "id": 928,
+   "title": "DEF19-C item 38"
+  },
+  {
+   "id": 882,
+   "title": "DEF19-C item 33"
+  },
+  {
+   "id": 927,
+   "title": "DEF19-C item 37"
+  },
+  {
+   "id": 881,
+   "title": "DEF19-C item 32"
+  },
+  {
+   "id": 926,
+   "title": "DEF19-C item 36"
+  },
+  {
+   "id": 880,
+   "title": "DEF19-C item 31"
+  },
+  {
+   "id": 925,
+   "title": "DEF19-C item 35"
+  },
+  {
+   "id": 879,
+   "title": "DEF19-C item 30"
+  },
+  {
+   "id": 924,
+   "title": "DEF19-C item 34"
+  },
+  {
+   "id": 878,
+   "title": "DEF19-C item 29"
+  },
+  {
+   "id": 923,
+   "title": "DEF19-C item 33"
+  }
+ ],
+ "markReadStatuses": [
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200
+ ],
+ "afterMutation": {
+  "serverUnread": 427,
+  "serverListLen": 427
+ },
+ "afterPoll": {
+  "title": "(99+) RssReader",
+  "allFeeds": 447,
+  "perFeed": [
+   {
+    "name": "NNM-Club",
+    "unread": 196
+   },
+   {
+    "name": "Rutor",
+    "unread": 74
+   },
+   {
+    "name": "HARNESS DEF-13",
+    "unread": 0
+   }
+  ],
+  "counterLine": "447 показано / 447 непрочитано",
+  "headlines": 447,
+  "polls": 2,
+  "serverListLen": 427
+ },
+ "network": {
+  "listReqs": [
+   "200@440"
+  ],
+  "unreadReqs": [
+   "200@280",
+   "200@60236",
+   "200@120244"
+  ]
+ },
+ "restore": {
+  "markUnreadStatuses": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "backInList": 20,
+  "serverUnread": 447,
+  "errors": []
+ },
+ "diag": {
+  "end": {
+   "url": "/rss-list",
+   "dom": 2372,
+   "heapMB": 31.8,
+   "dialogs": 0,
+   "reqs": 9,
+   "uncaught": 0,
+   "uncaughtShown": 0,
+   "errs": 0,
+   "at": "end"
+  }
+ },
+ "finishedAt": "2026-12-05T15:15:09.315Z"
+}
