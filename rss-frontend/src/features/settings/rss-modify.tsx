@@ -26,8 +26,22 @@ import {useEffect, useMemo} from "react";
 import type {RssConfig} from "@/shared/model/types.ts";
 import {useI18n} from "@/shared/i18n/use-i18n.ts";
 
-function getRegexCheckExpression() {
-  return /^((((\d+,)+\d+|(\d+(\/|-|#)\d+)|\d+L?|\*(\/\d+)?|L(-\d+)?|\?|[A-Z]{3}(-[A-Z]{3})?) ?){5,7})$/
+// DEF-78: Spring's CronExpression требует ровно 6 полей (секунда минута час день месяц
+// день-недели), опционально 7-е (год). Старый regex считал «повторы» (поле + необязательный
+// пробел) — это НЕ надёжный счётчик полей: необязательный пробел позволяет расщеплять
+// многоразрядные поля (`*/15` → `*/1` + `5`, `32` → `3` + `2`), поэтому 5-полевой cron
+// проходил как 6–7 «полей» и уходил в планировщик, который его отвергал (INVALID_SCHEDULE).
+// Честная проверка: разбить по пробелам, потребовать 6–7 полей, каждое — по прежней грамматике.
+const CRON_FIELD_PATTERN =
+  /^(?:(?:\d+,)+\d+|\d+(?:\/|-|#)\d+|\d+L?|\*(?:\/\d+)?|L(?:-\d+)?|\?|[A-Z]{3}(?:-[A-Z]{3})?)$/;
+
+function isValidCronExpression(value: string) {
+  const fields = value.trim().split(/\s+/).filter(Boolean);
+  return (
+    fields.length >= 6 &&
+    fields.length <= 7 &&
+    fields.every((field) => CRON_FIELD_PATTERN.test(field))
+  );
 }
 
 function toOptionalInt(value?: string) {
@@ -54,7 +68,7 @@ function makeFormSchema(t: (key: string) => string) {
     url: z.url({
       message: t("form.urlInvalid"),
     }),
-    refreshCronExpression: z.string().regex(getRegexCheckExpression(), {
+    refreshCronExpression: z.string().refine(isValidCronExpression, {
       message: t("form.cronInvalid"),
     }).optional().or(z.literal('')),
     refreshMinutes: optionalPositiveInt,
