@@ -200,7 +200,10 @@ function RssListPage() {
     useEffect(() => () => fullTextRequest.current?.abort(), []);
 
     const userId = appConfig?.appConfigPayload?.defaultUserId ?? null;
-    const refreshUnread = useUnreadBadge(userId);
+    // DEF-43: опрос хука при внешнем изменении числа зовёт reloadList — колонка фидов
+    // строится из GET /rss/list своего опроса не имеющего, без этого она отстаёт от
+    // бейджа до следующего действия пользователя.
+    const refreshUnread = useUnreadBadge(userId, reloadList);
 
     useEffect(() => {
         if (appConfig?.appConfigPayload) {
