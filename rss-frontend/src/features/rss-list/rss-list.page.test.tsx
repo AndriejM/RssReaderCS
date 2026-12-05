@@ -253,6 +253,28 @@ describe("reader page", () => {
     expect(anchor).toHaveAttribute("target", "_blank");
   });
 
+  it("marks an item read once when the same headline is double-clicked", async () => {
+    // DEF-23: второй клик двойного клика шёл вторым PUT, пока первый ещё в полёте —
+    // список держит устаревший NEW до перечитывания после invalidate(), поэтому одной
+    // проверки status не мало. PUT намеренно не разрешается (как pending в тесте отмены
+    // full-text ниже): защита обязана держать, пока запрос в полёте. Живую проверку
+    // меряет харнес def23-double-click.js.
+    appConfig.appConfigPayload.isSetClickedRssToRead = true;
+    try {
+      const putInFlight = new Promise<void>(() => undefined);
+      vi.mocked(api.setStatusRssRead).mockImplementation(() => putInFlight);
+
+      renderPage();
+      const option = await screen.findByRole("option", { name: /Alpha news/ });
+      fireEvent.click(option);
+      fireEvent.click(option);
+
+      expect(api.setStatusRssRead).toHaveBeenCalledTimes(1);
+    } finally {
+      appConfig.appConfigPayload.isSetClickedRssToRead = false;
+    }
+  });
+
   it("navigates headlines with arrow keys", async () => {
     renderPage();
     await screen.findByRole("option", { name: /Beta story/ });
