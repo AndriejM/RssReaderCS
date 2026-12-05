@@ -10,7 +10,7 @@ import {
 } from "@/shared/ui/kit/form.tsx";
 import {Button} from "@/shared/ui/kit/button.tsx";
 import * as z from "zod";
-import {type Resolver, useForm} from "react-hook-form";
+import {type Resolver, useForm, useWatch} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {Input} from "@/shared/ui/kit/input.tsx";
 import {
@@ -22,12 +22,23 @@ import {
   DialogTitle
 } from "@/shared/ui/kit/dialog.tsx";
 import {Switch} from "@/shared/ui/kit/switch.tsx";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from "@/shared/ui/kit/select.tsx";
 import useAppConfigModifyStore from "@/shared/storage/appConfig-modify-store.ts";
+import {useUserStoreValue} from "@/shared/storage/user-store.ts";
 import type {AppConfig} from "@/shared/model/types.ts";
 import {useI18n} from "@/shared/i18n/use-i18n.ts";
 
-function makeFormSchema(t: (key: string) => string) {
+type Translate = (key: string, params?: Record<string, string | number>) => string;
+
+function makeFormSchema(t: Translate) {
   return z.object({
+    defaultUserId: z.coerce.number(t("appconfig.userWhole")),
     daysForCleanRssItems: z
     .coerce
     .number(t("appconfig.cleanWhole"))
@@ -47,15 +58,30 @@ function makeFormSchema(t: (key: string) => string) {
       message: t("appconfig.setReadLess")
     }),
     isSetClickedRssToRead: z.boolean()
-  }).refine(schema => {
-        return (schema.daysForSetRead < schema.daysForCleanRssItems)
-      }, {message: t("appconfig.setReadLessThanClean"), path: ["daysForSetRead"]}
-  );
+  }).superRefine((schema, ctx) => {
+        // Сообщение содержит фактические значения (DEF-34): раньше в текст
+        // попадали только имена полей payload.
+        if (!(schema.daysForSetRead < schema.daysForCleanRssItems)) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["daysForSetRead"],
+            message: t("appconfig.setReadLessThanClean", {
+              setRead: schema.daysForSetRead,
+              clean: schema.daysForCleanRssItems,
+              setReadLabel: t("appconfig.setReadLabel"),
+              cleanLabel: t("appconfig.cleanLabel"),
+            }),
+          });
+        }
+  });
 }
 
 export const AppConfigModify = () => {
   const { open, title, description, cancelLabel, actionLabel, onAction, closeAppConfigModify, appConfig } = useAppConfigModifyStore();
   const { t } = useI18n();
+  // Non-suspense чтение: упавший GET /user/find не должен ронять диалог
+  // (та же причина, что у селектора в шапке — DEF-35).
+  const { value: users } = useUserStoreValue((state) => state.getUser);
 
   const formSchema = useMemo(() => makeFormSchema(t), [t]);
 
@@ -63,20 +89,29 @@ export const AppConfigModify = () => {
 
   const form = useForm<AppConfigFormValues>({
     resolver: zodResolver(formSchema) as Resolver<AppConfigFormValues, unknown, AppConfigFormValues>,
+    // Ошибки видны на изменение, а не только после клика по submit (DEF-34):
+    // кнопка отправки при невалидных данных disabled, и пользователю нужно
+    // видеть, почему она нажата нельзя.
+    mode: "all",
     defaultValues: {
+      defaultUserId: appConfig?.appConfigPayload?.defaultUserId ?? 0,
       daysForCleanRssItems: appConfig?.appConfigPayload?.daysForCleanRssItems ?? 4,
       daysForSetRead: appConfig?.appConfigPayload?.daysForSetRead ?? 1,
       isSetClickedRssToRead: appConfig?.appConfigPayload?.isSetClickedRssToRead ?? true,
     },
   });
 
+  // Disabled кнопки считается из ТЕКУЩИХ значений (safeParse), а не из
+  // formState.isValid: после form.reset() последний может остаться устаревшим
+  // (isValid обновляется только когда резолвер реально запускался).
+  const values = useWatch({control: form.control});
+  const isValid = useMemo(() => formSchema.safeParse(values).success, [values, formSchema]);
+
   function onSubmit(values: AppConfigFormValues) {
-    console.log(values);
-    const payload = appConfig?.appConfigPayload;
     const newAppConfig: AppConfig = {
       id: appConfig?.id ?? 0,
       appConfigPayload: {
-        defaultUserId: payload?.defaultUserId ?? 0,
+        defaultUserId: values.defaultUserId,
         daysForCleanRssItems: values.daysForCleanRssItems,
         daysForSetRead: values.daysForSetRead,
         isSetClickedRssToRead: values.isSetClickedRssToRead,
@@ -93,6 +128,7 @@ export const AppConfigModify = () => {
       return;
     }
     form.reset({
+      defaultUserId: appConfig?.appConfigPayload?.defaultUserId ?? 0,
       daysForCleanRssItems: appConfig?.appConfigPayload?.daysForCleanRssItems ?? 4,
       daysForSetRead: appConfig?.appConfigPayload?.daysForSetRead ?? 1,
       isSetClickedRssToRead: appConfig?.appConfigPayload?.isSetClickedRssToRead ?? true,
@@ -111,12 +147,40 @@ export const AppConfigModify = () => {
 
               <FormField
                   control={form.control}
+                  name="defaultUserId"
+                  render={({field}) => (
+                      <FormItem>
+                        <FormLabel>{t("appconfig.userLabel")}</FormLabel>
+                        <FormControl>
+                          <Select
+                              value={String(field.value)}
+                              onValueChange={field.onChange}
+                          >
+                            <SelectTrigger className="w-full" aria-label={t("appconfig.userLabel")}>
+                              <SelectValue placeholder={t("appconfig.userLabel")}/>
+                            </SelectTrigger>
+                            <SelectContent>
+                              {(users ?? []).map((u) => (
+                                  <SelectItem key={u.id} value={u.id.toString()}>{u.id} · {u.userName}</SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </FormControl>
+                        <FormDescription>
+                          {t("appconfig.userDesc")}
+                        </FormDescription>
+                        <FormMessage/>
+                      </FormItem>
+                  )}
+              />
+              <FormField
+                  control={form.control}
                   name="daysForCleanRssItems"
                   render={({field}) => (
                       <FormItem>
-                        <FormLabel>daysForCleanRssItems</FormLabel>
+                        <FormLabel>{t("appconfig.cleanLabel")}</FormLabel>
                         <FormControl>
-                          <Input placeholder="daysForCleanRssItems" {...field} />
+                          <Input placeholder={t("appconfig.cleanPlaceholder")} {...field} />
                         </FormControl>
                         <FormDescription>
                           {t("appconfig.enterCleanDays")}
@@ -130,9 +194,9 @@ export const AppConfigModify = () => {
                   name="daysForSetRead"
                   render={({field}) => (
                       <FormItem>
-                        <FormLabel>daysForSetRead</FormLabel>
+                        <FormLabel>{t("appconfig.setReadLabel")}</FormLabel>
                         <FormControl>
-                          <Input placeholder="daysForSetRead" {...field} />
+                          <Input placeholder={t("appconfig.setReadPlaceholder")} {...field} />
                         </FormControl>
                         <FormDescription>
                           {t("appconfig.enterSetReadDays")}
@@ -146,7 +210,7 @@ export const AppConfigModify = () => {
                   name="isSetClickedRssToRead"
                   render={({field, fieldState}) => (
                       <FormItem>
-                        <FormLabel>isSetClickedRssToRead</FormLabel>
+                        <FormLabel>{t("appconfig.setClickedLabel")}</FormLabel>
                         <FormControl>
                           <Switch
                               id="isSetClickedRssToRead"
@@ -167,7 +231,7 @@ export const AppConfigModify = () => {
                 <DialogClose asChild>
                   <Button type="button" variant="outline">{cancelLabel}</Button>
                 </DialogClose>
-                <Button type="submit">{actionLabel}</Button>
+                <Button type="submit" disabled={!isValid}>{actionLabel}</Button>
               </DialogFooter>
             </form>
           </Form>
