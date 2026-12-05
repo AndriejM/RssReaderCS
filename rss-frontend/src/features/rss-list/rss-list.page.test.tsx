@@ -171,7 +171,7 @@ describe("reader page", () => {
   it("selects a headline on click and shows it in the content panel", async () => {
     renderPage();
 
-    fireEvent.click(await screen.findByText("Alpha news"));
+    fireEvent.click(await screen.findByRole("option", { name: /Alpha news/ }));
 
     expect(await screen.findByRole("link", { name: "https://a.example/1" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Mark read" })).toBeInTheDocument();
@@ -195,29 +195,45 @@ describe("reader page", () => {
     );
 
     renderPage();
-    fireEvent.click(await screen.findByText("Delta empty"));
+    fireEvent.click(await screen.findByRole("option", { name: /Delta empty/ }));
 
     expect(await screen.findByText("No description available")).toBeInTheDocument();
   });
 
+  it("shows the selected item's title as a heading in the content panel", async () => {
+    // DEF-22: панель рендерила только ссылку на источник и HTML описания — заголовок
+    // был виден лишь в колонке заголовков и в sr-only aria-live строке. Теперь title
+    // живёт и в опции, и в heading'е панели, поэтому запросы по заголовкам в тестах
+    // скоупятся на role=option (барьеры и клики — findByRole("option", …)).
+    renderPage();
+
+    fireEvent.click(await screen.findByRole("option", { name: /Alpha news/ }));
+
+    const heading = await screen.findByRole("heading", { name: "Alpha news" });
+    expect(document.getElementById("reader-content-pane")).toContainElement(heading);
+    // Видимый заголовок, а не дубль в sr-only-строке (видимость в jsdom не измерить —
+    // проверяем класс; живую видимость меряет харнес def22-content-title.js).
+    expect(heading.className).not.toMatch(/sr-only/);
+  });
+
   it("navigates headlines with arrow keys", async () => {
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     fireEvent.keyDown(window, { key: "ArrowDown", code: "ArrowDown" });
     await waitFor(() => {
-      expect(screen.getByText("Alpha news").closest('[role="option"]')).toHaveAttribute("aria-selected", "true");
+      expect(screen.getByRole("option", { name: /Alpha news/ })).toHaveAttribute("aria-selected", "true");
     });
 
     fireEvent.keyDown(window, { key: "ArrowUp", code: "ArrowUp" });
     await waitFor(() => {
-      expect(screen.getByText("Beta story").closest('[role="option"]')).toHaveAttribute("aria-selected", "true");
+      expect(screen.getByRole("option", { name: /Beta story/ })).toHaveAttribute("aria-selected", "true");
     });
   });
 
   it("marks the selected item read via the m key", async () => {
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     fireEvent.keyDown(window, { key: "m", code: "KeyM" });
 
@@ -243,7 +259,7 @@ describe("reader page", () => {
 
   it("keeps reader hotkeys silent while a popover owns the keyboard", async () => {
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
     const option = mountPopover();
     const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
 
@@ -253,13 +269,13 @@ describe("reader page", () => {
 
     expect(openSpy).not.toHaveBeenCalled();
     expect(api.markRssRead).not.toHaveBeenCalled();
-    expect(screen.getByText("Beta story").closest('[role="option"]')).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("option", { name: /Beta story/ })).toHaveAttribute("aria-selected", "true");
     openSpy.mockRestore();
   });
 
   it("does not steal focus from an open popover on Escape", async () => {
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
     const option = mountPopover();
     option.tabIndex = -1;
     option.focus();
@@ -272,7 +288,7 @@ describe("reader page", () => {
   it("marks a read item unread via the content button", async () => {
     renderPage();
 
-    fireEvent.click(await screen.findByText("Gamma old"));
+    fireEvent.click(await screen.findByRole("option", { name: /Gamma old/ }));
 
     const button = await screen.findByRole("button", { name: "Mark unread" });
     fireEvent.click(button);
@@ -282,7 +298,7 @@ describe("reader page", () => {
 
   it("deletes the selected item via the d key and offers undo", async () => {
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     fireEvent.keyDown(window, { key: "d", code: "KeyD" });
 
@@ -299,7 +315,7 @@ describe("reader page", () => {
 
   it("undoes the last delete via the u key", async () => {
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     fireEvent.keyDown(window, { key: "d", code: "KeyD" });
     await waitFor(() => expect(api.deleteRssItem).toHaveBeenCalledWith(2));
@@ -311,18 +327,21 @@ describe("reader page", () => {
 
   it("filters headlines by search words", async () => {
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     fireEvent.change(screen.getByPlaceholderText("Search..."), { target: { value: "alpha" } });
 
-    expect(await screen.findByText("Alpha news")).toBeInTheDocument();
-    expect(screen.queryByText("Beta story")).not.toBeInTheDocument();
+    expect(await screen.findByRole("option", { name: /Alpha news/ })).toBeInTheDocument();
+    // Страж фильтра скоуплен в список заголовков: панель может ещё держать старый
+    // заголовок (updateRssId не сбрасывает value контент-стора до прихода нового
+    // GET /rss/rss/{id}) — вне списка он не при чём.
+    expect(within(screen.getByRole("listbox", { name: "Headlines" })).queryByText("Beta story")).not.toBeInTheDocument();
     expect(screen.queryByText("Gamma old")).not.toBeInTheDocument();
 
     fireEvent.change(screen.getByPlaceholderText("Search..."), { target: { value: "" } });
 
-    expect(await screen.findByText("Beta story")).toBeInTheDocument();
-    expect(screen.getByText("Gamma old")).toBeInTheDocument();
+    expect(await screen.findByRole("option", { name: /Beta story/ })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /Gamma old/ })).toBeInTheDocument();
   });
 
   it("restores the selected feed and headline after remount", async () => {
@@ -334,16 +353,21 @@ describe("reader page", () => {
 
     fireEvent.click(await screen.findByText("Feed One"));
     await waitFor(() =>
-      expect(screen.getByText("Alpha news").closest('[role="option"]')).toHaveAttribute("aria-selected", "true"),
+      expect(screen.getByRole("option", { name: /Alpha news/ })).toHaveAttribute("aria-selected", "true"),
     );
 
     first.unmount();
     renderPage();
 
-    expect(await screen.findByText("Alpha news")).toBeInTheDocument();
-    expect(screen.queryByText("Beta story")).not.toBeInTheDocument();
+    expect(await screen.findByRole("option", { name: /Alpha news/ })).toBeInTheDocument();
+    // Заголовок «Beta story» в панели может ещё висеть старым (updateRssId не сбрасывает
+    // value контент-стора до прихода нового GET /rss/rss/{id}) — поэтому страж фильтра
+    // скоуплен в список заголовков и под waitFor (восстановление выбора асинхронно).
     await waitFor(() =>
-      expect(screen.getByText("Alpha news").closest('[role="option"]')).toHaveAttribute("aria-selected", "true"),
+      expect(within(screen.getByRole("listbox", { name: "Headlines" })).queryByText("Beta story")).not.toBeInTheDocument(),
+    );
+    await waitFor(() =>
+      expect(screen.getByRole("option", { name: /Alpha news/ })).toHaveAttribute("aria-selected", "true"),
     );
   });
 
@@ -351,18 +375,18 @@ describe("reader page", () => {
     renderPage();
 
     fireEvent.click(await screen.findByText("Feed One"));
-    await waitFor(() => expect(screen.queryByText("Beta story")).not.toBeInTheDocument());
+    await waitFor(() => expect(within(screen.getByRole("listbox", { name: "Headlines" })).queryByText("Beta story")).not.toBeInTheDocument());
 
     currentSettings.layout = "outlook";
     fireEvent.click(screen.getByRole("button", { name: "Outlook" }));
     await waitFor(() => expect(saveUserSettingsInner).toHaveBeenCalled());
 
     expect(await screen.findByTestId("reader-root")).toHaveAttribute("data-layout", "outlook");
-    expect(screen.getByText("Alpha news")).toBeInTheDocument();
-    expect(screen.queryByText("Beta story")).not.toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /Alpha news/ })).toBeInTheDocument();
+    expect(within(screen.getByRole("listbox", { name: "Headlines" })).queryByText("Beta story")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("option", { name: /All feeds/ }));
-    expect(await screen.findByText("Beta story")).toBeInTheDocument();
+    expect(await screen.findByRole("option", { name: /Beta story/ })).toBeInTheDocument();
 
     currentSettings.layout = "split";
     await new Promise((r) => setTimeout(r, 700));
@@ -370,8 +394,8 @@ describe("reader page", () => {
     await waitFor(() => expect(saveUserSettingsInner).toHaveBeenCalledTimes(2));
 
     expect(await screen.findByTestId("reader-root")).toHaveAttribute("data-layout", "split");
-    expect(screen.getByText("Alpha news")).toBeInTheDocument();
-    expect(screen.getByText("Beta story")).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /Alpha news/ })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /Beta story/ })).toBeInTheDocument();
   });
 
   it("filters headlines when selecting a feed in outlook layout", async () => {
@@ -379,17 +403,17 @@ describe("reader page", () => {
     useSettingsStore.getState().getUserSettings.setValue({ ...currentSettings });
     renderPage();
 
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
     fireEvent.click(within(screen.getByRole("listbox", { name: "Feeds" })).getByRole("option", { name: /Feed Two/ }));
 
     await waitFor(() => expect(screen.queryByText("Alpha news")).not.toBeInTheDocument());
-    expect(screen.getByText("Beta story")).toBeInTheDocument();
-    expect(screen.getByText("Gamma old")).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /Beta story/ })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /Gamma old/ })).toBeInTheDocument();
   });
 
   it("switches layout and hides panels accordingly", async () => {
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     currentSettings.layout = "outlook";
     fireEvent.click(screen.getByRole("button", { name: "Outlook" }));
@@ -430,17 +454,17 @@ describe("reader page", () => {
     vi.mocked(api.getRssFullText).mockImplementation((id: number) => (id === 1 ? slow.promise : fast.promise));
 
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     // Item 1 starts loading full text...
-    fireEvent.click(screen.getByText("Alpha news"));
+    fireEvent.click(screen.getByRole("option", { name: /Alpha news/ }));
     fireEvent.keyDown(window, { key: "f", code: "KeyF" });
     await waitFor(() =>
       expect(api.getRssFullText).toHaveBeenCalledWith(1, expect.objectContaining({ signal: expect.anything() })),
     );
 
     // ...then the user moves to item 2, which answers first.
-    fireEvent.click(screen.getByText("Beta story"));
+    fireEvent.click(screen.getByRole("option", { name: /Beta story/ }));
     fireEvent.keyDown(window, { key: "f", code: "KeyF" });
     await waitFor(() => expect(api.getRssFullText).toHaveBeenCalledTimes(2));
 
@@ -456,16 +480,16 @@ describe("reader page", () => {
     vi.mocked(api.getRssFullText).mockImplementation(() => pending);
 
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
-    fireEvent.click(screen.getByText("Alpha news"));
+    fireEvent.click(screen.getByRole("option", { name: /Alpha news/ }));
     fireEvent.keyDown(window, { key: "f", code: "KeyF" });
     await waitFor(() => expect(api.getRssFullText).toHaveBeenCalledTimes(1));
 
     const signal = vi.mocked(api.getRssFullText).mock.calls[0][1]?.signal;
     expect(signal?.aborted).toBe(false);
 
-    fireEvent.click(screen.getByText("Beta story"));
+    fireEvent.click(screen.getByRole("option", { name: /Beta story/ }));
 
     await waitFor(() => expect(signal?.aborted).toBe(true));
   });
@@ -484,7 +508,7 @@ describe("reader page", () => {
     const feeds = within(screen.getByRole("listbox", { name: "Feeds" }));
     expect(feeds.getByRole("option", { name: /All feeds/ })).toBeInTheDocument();
     expect(feeds.queryByRole("option", { name: /Feed One/ })).not.toBeInTheDocument();
-    expect(screen.getByText("Beta story")).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /Beta story/ })).toBeInTheDocument();
   });
 
   it("shows an error with retry in the headlines column when the list query fails, keeping feeds alive", async () => {
@@ -503,7 +527,7 @@ describe("reader page", () => {
     expect(feeds.getByText("Feed Two")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
-    expect(await screen.findByText("Beta story")).toBeInTheDocument();
+    expect(await screen.findByRole("option", { name: /Beta story/ })).toBeInTheDocument();
     expect(screen.queryByText("Could not load headlines.")).not.toBeInTheDocument();
   });
 
@@ -516,7 +540,7 @@ describe("reader page", () => {
 
     const feeds = within(screen.getByRole("listbox", { name: "Feeds" }));
     expect(await feeds.findByText("Could not load feeds.")).toBeInTheDocument();
-    expect(screen.getByText("Beta story")).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /Beta story/ })).toBeInTheDocument();
 
     fireEvent.click(feeds.getByRole("button", { name: "Retry" }));
     await waitFor(() => expect(feeds.queryByText("Could not load feeds.")).not.toBeInTheDocument());
@@ -572,7 +596,7 @@ describe("reader page", () => {
     // The other half of DEF-36: isLoading is true for a background revalidation as well,
     // and placeholders must not flash over data that is already rendered.
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     useRssListAllStore.setState((s) => ({getRssList: {...s.getRssList, isLoading: true}}));
 
@@ -586,7 +610,7 @@ describe("reader page", () => {
     // DEF-6 / DEF-50: the separators were pointer-only — role=separator with no
     // tabindex and no aria-value*, and the feeds one had no accessible name at all.
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     const feeds = screen.getByRole("separator", { name: "Resize feeds column" });
     const headlines = screen.getByRole("separator", { name: "Resize headlines column" });
@@ -603,7 +627,7 @@ describe("reader page", () => {
 
   it("resizes the feeds column with the arrow keys and saves once", async () => {
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
     const feeds = screen.getByRole("separator", { name: "Resize feeds column" });
 
     fireEvent.keyDown(feeds, { key: "ArrowRight" });
@@ -619,7 +643,7 @@ describe("reader page", () => {
 
   it("clamps keyboard resizing to the range and ignores unrelated keys", async () => {
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
     const feeds = screen.getByRole("separator", { name: "Resize feeds column" });
 
     fireEvent.keyDown(feeds, { key: "Home" });
@@ -636,7 +660,7 @@ describe("reader page", () => {
     // DEF-51: the app had no heading at all and the reader had no main landmark, so
     // landmark navigation had nothing to jump between.
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     expect(screen.getByRole("heading", { level: 1, name: "Reader" })).toBeInTheDocument();
     expect(screen.getByRole("main")).toBeInTheDocument();
@@ -647,7 +671,7 @@ describe("reader page", () => {
     // DEF-60: the panel changed silently — there was no aria-live anywhere, so a
     // screen reader only heard the «shown / unread» counter of the headlines column.
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     fireEvent.click(within(screen.getByRole("listbox", { name: "Headlines" })).getByRole("option", { name: /Beta story/ }));
 
@@ -659,7 +683,7 @@ describe("reader page", () => {
     // DEF-60: arrows changed aria-selected but left the focus where it was, so the
     // new item was never announced. Roving focus instead of aria-activedescendant.
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     fireEvent.keyDown(window, { key: "ArrowDown", code: "ArrowDown" });
 
@@ -672,7 +696,7 @@ describe("reader page", () => {
     // DEF-9: the upper limit was the window width, so the feeds column could swallow
     // the whole reader — and the broken width was saved and came back after a reload.
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
     const feeds = screen.getByRole("separator", { name: "Resize feeds column" });
 
     fireEvent.keyDown(feeds, { key: "End" });
@@ -692,7 +716,7 @@ describe("reader page", () => {
     currentSettings.columnWidths = { feeds: 4000, headlines: 420 };
     useSettingsStore.getState().getUserSettings.setValue({ ...currentSettings });
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     const feeds = screen.getByRole("separator", { name: "Resize feeds column" });
     const max = Number(feeds.getAttribute("aria-valuemax"));
@@ -703,7 +727,7 @@ describe("reader page", () => {
   it("jumps to the last and the first headline with End and Home", async () => {
     // DEF-21: Home/End были не обработаны — выделение стояло на месте.
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
     const headlines = screen.getByRole("listbox", { name: "Headlines" });
 
     fireEvent.keyDown(window, { key: "End", code: "End" });
@@ -717,7 +741,7 @@ describe("reader page", () => {
     // DEF-21. В jsdom у колонки нулевая высота, поэтому «страница» — одна строка;
     // размер страницы по высоте колонки меряется браузерным харнессом.
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
     const headlines = screen.getByRole("listbox", { name: "Headlines" });
 
     fireEvent.keyDown(window, { key: "PageDown", code: "PageDown" });
@@ -731,7 +755,7 @@ describe("reader page", () => {
     // Home/End теперь и хоткеи ленты, и клавиши разделителя (DEF-6). Разделитель
     // зовёт preventDefault — глобальный хоткеи не должен отработать поверх ресайза.
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
     const headlines = screen.getByRole("listbox", { name: "Headlines" });
     fireEvent.keyDown(window, { key: "ArrowDown", code: "ArrowDown" });
     await waitFor(() => expect(headlines.querySelector('[aria-selected="true"]')).toHaveTextContent("Alpha news"));
@@ -749,7 +773,7 @@ describe("reader page", () => {
     // отфильтрованном списке и в полном разная (в браузере это дало фокус не на той
     // строке), поэтому индекс берём по activeId уже после применения фильтра.
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
     const headlines = screen.getByRole("listbox", { name: "Headlines" });
     const search = screen.getByPlaceholderText("Search...");
 
@@ -770,7 +794,7 @@ describe("reader page", () => {
   it("keeps one tab stop per list", async () => {
     // DEF-53: каждая строка была Tab-остановкой — 46…118 нажатий до панели контента.
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
     const feedsList = screen.getByRole("listbox", { name: "Feeds" });
     const headlinesList = screen.getByRole("listbox", { name: "Headlines" });
 
@@ -786,7 +810,7 @@ describe("reader page", () => {
   it("walks the feeds list with the arrow keys without touching the headlines", async () => {
     // DEF-53: у колонки фидов не было ни стрелочной навигации, ни roving focus.
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
     const feedsList = screen.getByRole("listbox", { name: "Feeds" });
     const headlines = screen.getByRole("listbox", { name: "Headlines" });
     const options = () => [...feedsList.querySelectorAll<HTMLElement>('[role="option"]')];
@@ -809,7 +833,7 @@ describe("reader page", () => {
     // считает, поэтому проверяем сами ограничения, которые их держат: у читалки есть
     // свой горизонтальный скролл, у панели контента — нижняя граница ширины.
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     expect(screen.getByTestId("reader-root")).toHaveClass("overflow-x-auto");
     expect(screen.getByRole("main")).toHaveStyle({minWidth: "240px"});
@@ -820,7 +844,7 @@ describe("reader page", () => {
     // Без containing block'а её координаты считаются от body, и на узком экране она
     // торчала на x=820 — то есть растягивала область прокрутки уже всего документа.
     renderPage();
-    await screen.findByText("Beta story");
+    await screen.findByRole("option", { name: /Beta story/ });
 
     expect(screen.getByRole("main")).toHaveClass("relative");
   });
