@@ -1,0 +1,65 @@
+{
+ "cases": [
+  {
+   "id": "A1",
+   "what": "наведение на disabled-кнопку «Загрузить сейчас» → тултип с подписью действия, закрывается при уходе курсора",
+   "expected": {
+    "count": 1,
+    "text": "Загрузить сейчас",
+    "role": "tooltip",
+    "closedAfterLeave": true
+   },
+   "actual": {
+    "tipsOnHover": [
+     {
+      "text": "Загрузить сейчас",
+      "role": "tooltip",
+      "state": "delayed-open"
+     }
+    ],
+    "tipsAfterLeave": []
+   },
+   "ok": true
+  },
+  {
+   "id": "B1",
+   "what": "тултип кнопки «Добавить rss-ленту» открывается (страж: механизм тултипов рабочий)",
+   "expected": {
+    "count": 1,
+    "text": "Добавить rss-ленту"
+   },
+   "actual": {
+    "tipsOnHover": [
+     {
+      "text": "Добавить rss-ленту",
+      "role": "tooltip",
+      "state": "delayed-open"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "id": "B2",
+   "what": "кнопка «Загрузить сейчас» disabled во время обновления (страж)",
+   "expected": "1 кнопка[disabled]",
+   "actual": {
+    "disabledCount": 1
+   },
+   "ok": true
+  },
+  {
+   "id": "B3",
+   "what": "нет необработанных реджекций (страж)",
+   "expected": "uncaughtShown === 0",
+   "actual": 0,
+   "ok": true
+  }
+ ],
+ "diag": {
+  "url": "/settings",
+  "dom": 290,
+  "uncaughtShown": 0
+ },
+ "finishedAt": "2026-12-05T16:20:49.299Z"
+}
