@@ -53,6 +53,30 @@ vi.mock("sonner", () => ({
   toast: toastMock,
 }));
 
+// DEF-81: детерминированный краш рендера для тестов барьера панели контента.
+// "CRASH-MARKER" заставляет сам парсер бросить исключение — sanitize/parse вызываются
+// внутри рендера RssContent, поэтому падение ловит внешний барьер страницы. "CRASH-CHILD"
+// возвращает элемент, который бросает уже при рендере — его ловит внутренний барьер панели.
+vi.mock("html-react-parser", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("html-react-parser")>();
+  const { createElement } = await import("react");
+  function Boom(): never {
+    throw new Error("DEF-81: item body crashed during render");
+  }
+  return {
+    ...actual,
+    default: (html: string) => {
+      if (typeof html === "string" && html.includes("CRASH-MARKER")) {
+        throw new Error("DEF-81: malformed description crashed the parser");
+      }
+      if (typeof html === "string" && html.includes("CRASH-CHILD")) {
+        return createElement(Boom);
+      }
+      return actual.default(html);
+    },
+  };
+});
+
 function item(overrides: Partial<RssItem> = {}): RssItem {
   return {
     id: 1,
@@ -662,6 +686,60 @@ describe("reader page", () => {
     // DEF-40: only the content panel failed — the headline list is intact.
     const headlines = screen.getByRole("listbox", { name: "Headlines" });
     expect(headlines.querySelectorAll('[role="option"]')).toHaveLength(3);
+  });
+
+  it("recovers the content panel when the selection moves away from an item whose description crashed the render (DEF-81)", async () => {
+    // S4-15: у барьера панели контента не было resetKeys — после краша рендера панель
+    // навсегда оставалась на fallback для всех последующих записей до перезагрузки
+    // страницы. Краш имитируется броском парсера на маркере: sanitize/parse идут внутри
+    // рендера RssContent, поэтому падение ловит внешний барьер страницы.
+    const crashItem = item({
+      id: 4,
+      rssUuid: "f1",
+      link: "https://a.example/4",
+      title: "Delta broken",
+      pubDate: "2026-10-19T10:00:00Z",
+      feedName: "Feed One",
+      itemPayload: { title: "Delta broken", link: "https://a.example/4", pubDate: "", description: "<p>CRASH-MARKER</p>" },
+    });
+    useRssListAllStore.getState().getRssList.setValue([...items, crashItem]);
+    vi.mocked(api.getRssById).mockImplementation(async (id: number) =>
+      id === 4 ? crashItem : items.find((i) => i.id === id) ?? items[0],
+    );
+
+    renderPage();
+    fireEvent.click(await screen.findByRole("option", { name: /Delta broken/ }));
+    expect(await screen.findByText("Error loading ...")).toBeInTheDocument();
+
+    // Переход на здоровую запись обязан вернуть панель — на HEAD она залипает.
+    fireEvent.click(screen.getByRole("option", { name: /Alpha news/ }));
+    expect(await screen.findByRole("link", { name: "https://a.example/1" })).toBeInTheDocument();
+  });
+
+  it("recovers the content panel when the item body crashed inside the panel boundary (DEF-81)", async () => {
+    // Тот же дефект на внутреннем барьере: краш при рендере тела записи (парсер
+    // возвращает элемент, который бросает) ловит собственный барьер панели. RssContent
+    // при этом остаётся смонтирован, но без resetKeys барьер залипает навсегда.
+    const crashItem = item({
+      id: 4,
+      rssUuid: "f1",
+      link: "https://a.example/4",
+      title: "Delta broken",
+      pubDate: "2026-10-19T10:00:00Z",
+      feedName: "Feed One",
+      itemPayload: { title: "Delta broken", link: "https://a.example/4", pubDate: "", description: "<p>CRASH-CHILD</p>" },
+    });
+    useRssListAllStore.getState().getRssList.setValue([...items, crashItem]);
+    vi.mocked(api.getRssById).mockImplementation(async (id: number) =>
+      id === 4 ? crashItem : items.find((i) => i.id === id) ?? items[0],
+    );
+
+    renderPage();
+    fireEvent.click(await screen.findByRole("option", { name: /Delta broken/ }));
+    expect(await screen.findByText("Error loading ...")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("option", { name: /Alpha news/ }));
+    expect(await screen.findByRole("link", { name: "https://a.example/1" })).toBeInTheDocument();
   });
 
   it("shows a loading state in the headlines column while the list is still loading", async () => {
