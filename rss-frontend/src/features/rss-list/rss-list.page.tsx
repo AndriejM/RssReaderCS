@@ -1029,7 +1029,9 @@ function RssListPage() {
                             >
                                 <span className="flex items-center gap-2 truncate">
                                     <FeedIcon src={feed.icon} name={feed.name}/>
-                                    <span className="truncate">{feed.name}</span>
+                                    {/* DEF-31: имя обрезается `truncate`, а без `title` полное
+                                        имя узнать нельзя — тултип с полным значением. */}
+                                    <span className="truncate" title={feed.name}>{feed.name}</span>
                                 </span>
                                 <span className="text-xs text-muted-foreground">{feed.unread}</span>
                             </button>

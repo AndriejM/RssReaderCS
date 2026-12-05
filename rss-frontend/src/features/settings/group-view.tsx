@@ -174,8 +174,16 @@ export function GroupView(props: GroupViewProps) {
               const feedHealth = health(rssConfig, t);
               return (
                 <TableRow key={rssConfig.uuid}>
-                  <TableCell>{rssConfig.name}</TableCell>
-                  <TableCell>{rssConfig.url}</TableCell>
+                  {/* DEF-31: ячейки кита — whitespace-nowrap, длинное имя/URL растягивали
+                      таблицу до 2230 px в контейнере 1398 px (скролл внутри таблицы).
+                      Внутренний span ограничивает ширину + truncate, полное значение —
+                      в title ячейки. */}
+                  <TableCell title={rssConfig.name}>
+                    <span className="block max-w-[240px] truncate">{rssConfig.name}</span>
+                  </TableCell>
+                  <TableCell title={rssConfig.url}>
+                    <span className="block max-w-[320px] truncate">{rssConfig.url}</span>
+                  </TableCell>
                   <TableCell>{rssConfig.refreshCronExpression}</TableCell>
                   <TableCell>
                     <Tooltip>
