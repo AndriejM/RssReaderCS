@@ -123,12 +123,18 @@ export function ProfilesSettings() {
                           </Tooltip>
 
                           <Tooltip>
+                            {/* DEF-28: disabled-кнопка несёт disabled:pointer-events-none и прозрачна
+                                для указателя, поэтому тултип на ней не открывается. Триггер — на
+                                обёртке span (паттерн Radix для disabled-триггеров); саму кнопку он
+                                не дублирует и удаление не включает. */}
                             <TooltipTrigger asChild>
-                              <Button variant="outline" size="icon" aria-label={t("profile.remove")}
-                                      disabled={isCurrent}
-                                      onClick={() => deleteHandler(user)}>
-                                <Trash/>
-                              </Button>
+                              <span>
+                                <Button variant="outline" size="icon" aria-label={t("profile.remove")}
+                                        disabled={isCurrent}
+                                        onClick={() => deleteHandler(user)}>
+                                  <Trash/>
+                                </Button>
+                              </span>
                             </TooltipTrigger>
                             <TooltipContent>
                               <p>{isCurrent ? t("profile.cannotDeleteCurrent") : t("profile.remove")}</p>
