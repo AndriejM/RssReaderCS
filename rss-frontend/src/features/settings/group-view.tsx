@@ -227,7 +227,7 @@ export function GroupView(props: GroupViewProps) {
                     </Tooltip>
 
                     {/*<RssEdit rssConfig={rssConfig} saveHandler={saveRssHandler}/>*/}
-                    <RssDelete uuid={rssConfig.uuid} deleteRssHandler={deleteRssHandle}/>
+                    <RssDelete uuid={rssConfig.uuid} name={rssConfig.name} deleteRssHandler={deleteRssHandle}/>
                   </TableCell>
                 </TableRow>
               );
@@ -254,7 +254,7 @@ export function GroupView(props: GroupViewProps) {
             <p>{t("group.modifyGroup")}</p>
           </TooltipContent>
         </Tooltip>
-        <GroupDelete deleteGroupHandler={deleteGroupHandler} uuid={props.group.uuid}/>
+        <GroupDelete deleteGroupHandler={deleteGroupHandler} uuid={props.group.uuid} name={group.name}/>
       </>
   );
 }

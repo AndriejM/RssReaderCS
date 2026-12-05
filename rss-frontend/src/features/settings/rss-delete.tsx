@@ -6,6 +6,8 @@ import {useI18n} from "@/shared/i18n/use-i18n.ts";
 
 export type RssDeleteProps = {
   uuid: string;
+  /** DEF-32: имя фида — в диалог подтверждения, иначе непонятно, что удаляется. */
+  name: string;
   deleteRssHandler: (uuid: string) => void;
 }
 
@@ -25,7 +27,7 @@ export function RssDelete(props: RssDeleteProps) {
                     onClick={() => {
                       openConfirmation({
                         title: t("group.deleteRssTitle"),
-                        description: t("group.deleteRssDesc"),
+                        description: t("group.deleteRssDesc", {name: props.name}),
                         cancelLabel: t("common.cancel"),
                         actionLabel: t("common.delete"),
                         onAction: () => {deleteRssHandler(props.uuid) },

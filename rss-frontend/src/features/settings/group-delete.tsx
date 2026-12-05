@@ -6,6 +6,8 @@ import {useI18n} from "@/shared/i18n/use-i18n.ts";
 
 export type GroupDeleteProps = {
   uuid: string;
+  /** DEF-32: имя группы — в диалог подтверждения, иначе непонятно, что удаляется. */
+  name: string;
   deleteGroupHandler: (uuid: string) => void;
 }
 
@@ -25,7 +27,7 @@ export function GroupDelete(props: GroupDeleteProps) {
                     onClick={() => {
                       openConfirmation({
                         title: t("group.deleteTitle"),
-                        description: t("group.deleteDesc"),
+                        description: t("group.deleteDesc", {name: props.name}),
                         cancelLabel: t("common.cancel"),
                         actionLabel: t("common.delete"),
                         onAction: () => {deleteGroupHandler(props.uuid) },
