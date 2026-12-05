@@ -1,0 +1,69 @@
+{
+ "cases": [
+  {
+   "id": "A1",
+   "what": "диалог «Удалить RSS-ленту» содержит имя фида в описании",
+   "expected": {
+    "descriptionContains": "NNM-Club"
+   },
+   "actual": {
+    "title": "Удалить RSS-ленту! Вы уверены?",
+    "description": "Это действие нельзя отменить. RSS-лента и её данные будут удалены с серверов!",
+    "cancelLabel": "Отмена",
+    "actionLabel": "Удалить"
+   },
+   "ok": false
+  },
+  {
+   "id": "A2",
+   "what": "диалог «Удалить группу» содержит имя группы в описании",
+   "expected": {
+    "descriptionContains": "Torrents"
+   },
+   "actual": {
+    "title": "Удалить группу! Вы уверены?",
+    "description": "Это действие нельзя отменить. Группа и её данные будут удалены с серверов!",
+    "cancelLabel": "Отмена",
+    "actionLabel": "Удалить"
+   },
+   "ok": false
+  },
+  {
+   "id": "B1",
+   "what": "за прогон не было POST/PUT /user-config/save (страж: отмена не подтверждение)",
+   "expected": "0 запросов",
+   "actual": [],
+   "ok": true
+  },
+  {
+   "id": "B2",
+   "what": "профиль не изменился (страж)",
+   "expected": "GET /user-config/find идентичен до и после",
+   "actual": {
+    "profileUnchanged": true
+   },
+   "ok": true
+  },
+  {
+   "id": "B3",
+   "what": "нет необработанных реджекций (страж)",
+   "expected": "uncaughtShown === 0",
+   "actual": 0,
+   "ok": true
+  }
+ ],
+ "baseline": {
+  "defaultUserId": 1,
+  "userName": "DEFAULT",
+  "groupName": "Torrents",
+  "feedName": "NNM-Club",
+  "groupsCount": 1,
+  "feedsCount": 3
+ },
+ "diag": {
+  "url": "/settings",
+  "dom": 278,
+  "uncaughtShown": 0
+ },
+ "finishedAt": "2026-12-05T13:26:58.376Z"
+}
