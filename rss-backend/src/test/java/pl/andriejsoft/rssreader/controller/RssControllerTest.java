@@ -24,6 +24,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import pl.andriejsoft.rssreader.dto.RssItemDto;
+import pl.andriejsoft.rssreader.dto.RssReadCountDto;
 import pl.andriejsoft.rssreader.dto.RssRefreshAllResultDto;
 import pl.andriejsoft.rssreader.dto.RssRefreshResultDto;
 import pl.andriejsoft.rssreader.dto.RssUnreadCountDto;
@@ -71,6 +72,15 @@ class RssControllerTest {
     mockMvc.perform(get("/rss/unread-count/1")).andExpect(status().isOk());
 
     verify(rssService).getUnreadCount(1L);
+  }
+
+  @Test
+  void readCountEndpointDelegates() throws Exception {
+    when(rssService.getReadCount(1L)).thenReturn(RssReadCountDto.builder().read(3L).build());
+
+    mockMvc.perform(get("/rss/read-count/1")).andExpect(status().isOk());
+
+    verify(rssService).getReadCount(1L);
   }
 
   @Test

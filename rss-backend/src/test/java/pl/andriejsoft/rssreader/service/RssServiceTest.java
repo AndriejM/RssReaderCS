@@ -150,6 +150,13 @@ class RssServiceTest {
   }
 
   @Test
+  void getReadCountCountsReadItems() {
+    when(rssItemRepository.countByUserIdAndStatus(USER_ID, RssItemStatus.READ)).thenReturn(5L);
+
+    assertThat(service.getReadCount(USER_ID).getRead()).isEqualTo(5L);
+  }
+
+  @Test
   void saveDelegatesToRepository() {
     RssItem rssItem = item(RssItemStatus.NEW);
     when(rssItemRepository.save(rssItem)).thenReturn(rssItem);
