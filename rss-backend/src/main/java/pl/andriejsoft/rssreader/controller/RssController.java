@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import pl.andriejsoft.rssreader.dto.RssFullTextDto;
 import pl.andriejsoft.rssreader.dto.RssItemDto;
+import pl.andriejsoft.rssreader.dto.RssReadCountDto;
 import pl.andriejsoft.rssreader.dto.RssRefreshAllResultDto;
 import pl.andriejsoft.rssreader.dto.RssRefreshResultDto;
 import pl.andriejsoft.rssreader.dto.RssUnreadCountDto;
@@ -41,6 +42,11 @@ public class RssController {
   @GetMapping("/unread-count/{userId}")
   public RssUnreadCountDto getUnreadCount(@PathVariable Long userId) {
     return rssService.getUnreadCount(userId);
+  }
+
+  @GetMapping("/read-count/{userId}")
+  public RssReadCountDto getReadCount(@PathVariable Long userId) {
+    return rssService.getReadCount(userId);
   }
 
   @GetMapping("/rss/{id}")

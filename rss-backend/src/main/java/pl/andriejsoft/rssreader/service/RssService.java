@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.andriejsoft.rssreader.dto.RssItemDto;
+import pl.andriejsoft.rssreader.dto.RssReadCountDto;
 import pl.andriejsoft.rssreader.dto.RssUnreadCountDto;
 import pl.andriejsoft.rssreader.entity.RssItem;
 import pl.andriejsoft.rssreader.entity.RssItemProjection;
@@ -91,6 +92,17 @@ public class RssService {
   public RssUnreadCountDto getUnreadCount(Long userId) {
     return RssUnreadCountDto.builder()
         .unread(rssItemRepository.countByUserIdAndStatus(userId, RssItemStatus.NEW))
+        .build();
+  }
+
+  /**
+   * Число записей, которые «Забыть прочитанное» вернёт в ленту: именно {@code READ}-строки
+   * сбрасывает {@code resetReadItemsByUserId}. Счётчик нужен диалогу подтверждения до
+   * самой операции, поэтому он отдельный и не тянет payload записей.
+   */
+  public RssReadCountDto getReadCount(Long userId) {
+    return RssReadCountDto.builder()
+        .read(rssItemRepository.countByUserIdAndStatus(userId, RssItemStatus.READ))
         .build();
   }
 
