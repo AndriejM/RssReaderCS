@@ -8227,3 +8227,76 @@ Chrome CDP `:9222`. Повторно прогнан регрессионный �
 счётчики §20 не изменились (прогон не закрыл и не завёл дефектов). Валидаторы отчёта
 (`out/check.js`, `out/check91.js`) — чисто, кроме 2 известных ложных `row-count mismatch`.
 Следующий свободный ID — **DEF-82**.
+
+## 77. DEF-82: «Полный текст» молча терпит неудачу, когда у исключения нет сообщения — ArticleExtractor отдаёт `error=null`, и UI не показывает ни текста, ни ошибки (06.12)
+
+Дефект найден браузерным E2E-прогоном 06.12 против Docker-стенда (PostgreSQL 17 + backend +
+frontend в контейнерах, фикстуры с хоста на `:8081`). Кейс S4-4/S4-13 (полный текст): запись
+«QA Fresh 404 link» (ссылка `http://localhost:8081/no-such-page.html`) по нажатию «Полный текст»
+не давала **ни текста, ни ошибки** — панель молчала. Диагностика через API:
+`POST /rss/rss/8/full-text` → 200, `{"error":null,"text":null}`. Контракт browser-test-plan.md
+(§3, строка про «Полное содержимое» и правило 5) нарушен: «ошибки возвращаются в поле `error`
+с HTTP 200 → UI обязан показывать `error`, а не „пустой" блок».
+
+### 77.1. Корень: `e.getMessage() == null` у цепочки JDK HttpClient
+
+`ArticleExtractor.extract` ловил `Exception` и возвращал `error(e.getMessage())`. JDK HttpClient
+на сетевых сбоях бросает цепочки исключений с `getMessage() == null` — ровно та природа, что
+описана в javadoc `FeedFailure` для DEF-16 (проверено на JDK 25:
+`ConnectException -> ConnectException -> ClosedChannelException` для отказанного порта). Итог:
+`error=null`, `text=null`, а фронтенд (`rss-list.page.tsx`: `if (result.error) setFullTextError(result.error)`)
+молча ничего не показывал — ни backend-сообщения, ни generic-заглушки (та показывается только
+в `catch` на сетевом уровне запроса, а здесь запрос отработал 200).
+
+Почему дефект не всплыл раньше: в dev-окружении (backend на хосте) ссылки фикстур
+`localhost:8081` доступны, и путь «соединение отказано без сообщения» не срабатывал. В Docker
+backend из контейнера не видит `localhost:8081` хоста → connection refused → `ConnectException`
+без сообщения → дефект проявился. То есть DEF-82 — тот же DEF-16, но в непочинённом месте:
+`FeedFailure` починил путь загрузки фидов, а путь «Полного текста» нет.
+
+### 77.2. Фикс: переиспользовать `FeedFailure.of` (конвенция DEF-16)
+
+`FeedFailure` (создан для DEF-16) уже решает ровно эту задачу: превращает `Throwable` в
+непустое сообщение, различающее причину (DNS/CONNECT/TIMEOUT/TLS/PARSE/NETWORK/FETCH), включая
+цепочки с null-сообщениями (fallback на имя класса в `firstMessage`). Catch-блок
+`ArticleExtractor.extract` теперь возвращает `error(FeedFailure.of(e, url).message())`.
+
+Побочный эффект (осознанный): формат сообщения для «обычных» `IOException` изменился
+с `connection refused` на `Network error while loading example.com (connection refused)` —
+тот же стиль, что в `RssLoaderService`/refresh-all. Тест `extractReportsTransportFailures`
+обновлён под новый формат; кейс `extractReturnsErrorForMalformedUrl` (только `isNotBlank`)
+не затронут — ветка INVALID_URL даёт «Feed URL is not valid: …».
+
+### 77.3. Красный → зелёный
+
+- **Красный:** `mvn test -Dtest=ArticleExtractorTest` → 2 падения:
+  - `extractReportsTransportFailureWithoutMessage` (новый кейс): «Expecting not blank but was: null» —
+    сам DEF-82;
+  - `extractReportsTransportFailures`: старый формат `connection refused` вместо нового.
+- **Зелёный:** после правки — 11/11 в `ArticleExtractorTest`.
+
+### 77.4. Живой замер (Docker-стенд, backend пересобран с фиксом)
+
+- **API:** `POST /rss/rss/8/full-text` → `error="Could not connect to localhost:8081"` (было `null`).
+  Happy path не задет: запись 10 (длинная статья, ссылка `host.docker.internal:8081`) →
+  `paragraphs=34`, `textLen=16066`, `truncated=true` — как в E2E-прогоне до фикса.
+- **UI:** клик по записи «QA Fresh 404 link» → «Полный текст» → в панели показана причина
+  `Could not connect to localhost:8081` (`.text-destructive`). До фикса панель молчала.
+  Для чистого замера авто-пометка при клике временно выключалась (`isSetClickedRssToRead=false`:
+  клик помечает запись прочитанной и убирает её из списка — штатное поведение); настройка
+  восстановлена в `true`.
+- Артефакт: `.e2e-fixtures/out/def82-fulltext-error-after.json`.
+- Побочное наблюдение прогона (не дефект): READ-записи намеренно исключены из `/rss/list/{userId}`
+  (`RssService.getAllRssByUser` фильтрует по `NEW`) — поэтому авто-помеченная запись исчезает из
+  списка, а панель переключается на соседнюю.
+
+### 77.5. Ворота
+
+| Проверка | Команда | Результат |
+|---|---|---|
+| бэкенд unit | `rtk mvn test` | **243 теста / 21 класс, 0 падений** (+1 кейс DEF-82) |
+| фронтенд | — | не менялся (рендеринг `fullTextError` уже есть: `rss-content.tsx`, `.text-destructive`) |
+
+Счётчики после §77: заведено **80** (DEF-1…DEF-82 без DEF-4 и DEF-14) — **FIXED 76, OPEN 0,
+FAIL 0, не воспроизводится 4, кандидат 0**. Активных **0** — очередь дефектов по-прежнему закрыта
+полностью. Следующий свободный ID — **DEF-83**.
