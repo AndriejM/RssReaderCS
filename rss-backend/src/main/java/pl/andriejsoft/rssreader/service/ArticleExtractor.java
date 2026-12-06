@@ -84,7 +84,11 @@ public class ArticleExtractor {
           .build();
     } catch (Exception e) {
       log.debug("Full-text extraction failed for {}", url, e);
-      return ExtractionResult.builder().error(e.getMessage()).build();
+      // DEF-82: JDK HttpClient на сетевых сбоях бросает цепочки с getMessage() == null
+      // (та же природа, что DEF-16), поэтому e.getMessage() давал error=null и UI молча
+      // игнорировал сбой «Полного текста». FeedFailure.of гарантирует непустое сообщение,
+      // различающее причину (см. javadoc FeedFailure).
+      return ExtractionResult.builder().error(FeedFailure.of(e, url).message()).build();
     }
   }
 

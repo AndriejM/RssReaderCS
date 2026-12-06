@@ -8,6 +8,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.io.IOException;
+import java.net.ConnectException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -42,7 +43,24 @@ class ArticleExtractorTest {
     when(httpClient.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class)))
         .thenThrow(new IOException("connection refused"));
 
-    assertThat(extractor.extract(URL).getError()).isEqualTo("connection refused");
+    assertThat(extractor.extract(URL).getError())
+        .isEqualTo("Network error while loading example.com (connection refused)");
+  }
+
+  @Test
+  void extractReportsTransportFailureWithoutMessage() throws Exception {
+    // DEF-82: JDK HttpClient на отказанном соединении бросает ConnectException с
+    // getMessage() == null (та же цепочка, что описана в DEF-16). Прежний e.getMessage()
+    // давал error=null, и UI молча игнорировал сбой «Полного текста» — контракт
+    // «при ошибке поле error» нарушался. Ошибка обязана быть непустой и различать причину.
+    when(httpClient.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class)))
+        .thenThrow(new ConnectException());
+
+    ArticleExtractor.ExtractionResult result = extractor.extract(URL);
+
+    assertThat(result.getError()).isNotBlank();
+    assertThat(result.getError()).containsIgnoringCase("example.com");
+    assertThat(result.getText()).isNull();
   }
 
   @Test
