@@ -166,6 +166,45 @@ Fetch failures are classified into stable codes stored on the feed configuration
 The `h2` profile (`application-h2.properties`) enables the H2 web console at
 `/h2-console`.
 
+### Other database engines
+
+The Liquibase schema is portable and was verified on H2, PostgreSQL, Oracle,
+MySQL, MS SQL Server, and SQLite. Switching to another engine takes two steps:
+
+1. Uncomment the driver dependency in `rss-backend/pom.xml` (the drivers for
+   Oracle, MySQL, MS SQL Server, and SQLite are already there, commented out;
+   versions are managed by the Spring Boot BOM, so no `<version>` tag is
+   needed).
+2. Set the `DB_*` environment variables, including the dialect in
+   `DB_JPA_PLATFORM` — the default in `application.properties` is the H2
+   dialect, so it must be overridden explicitly.
+
+| Engine        | Driver dependency (uncomment in pom.xml)                       | `DB_JPA_PLATFORM`                       | `DB_URL` example                                  |
+|---------------|----------------------------------------------------------------|-----------------------------------------|---------------------------------------------------|
+| H2 (default)  | built in                                                       | `org.hibernate.dialect.H2Dialect`       | `jdbc:h2:file:~/data/rssreader;AUTO_SERVER=TRUE` |
+| PostgreSQL    | `org.postgresql:postgresql` (already enabled)                  | `org.hibernate.dialect.PostgreSQLDialect` | `jdbc:postgresql://localhost:5432/rssreader`   |
+| Oracle        | `com.oracle.database.jdbc:ojdbc17`                             | `org.hibernate.dialect.OracleDialect`   | `jdbc:oracle:thin:@//localhost:1521/FREEPDB1`    |
+| MySQL         | `com.mysql:mysql-connector-j`                                  | `org.hibernate.dialect.MySQLDialect`    | `jdbc:mysql://localhost:3306/rssreader`          |
+| MS SQL Server | `com.microsoft.sqlserver:mssql-jdbc`                           | `org.hibernate.dialect.SQLServerDialect` | `jdbc:sqlserver://localhost:1433;databaseName=rssreader` |
+| SQLite        | `org.xerial:sqlite-jdbc` + `org.hibernate.orm:hibernate-community-dialects` | `org.hibernate.community.dialect.SQLiteDialect` | `jdbc:sqlite:rssreader.db`          |
+
+Notes:
+
+- Oracle: `ojdbc17` is the driver line for JDK 17+ (this project runs Java
+  25); `ojdbc11` exists for older JDKs. Both are BOM-managed.
+- SQLite: the dialect class lives in the `hibernate-community-dialects`
+  artifact (`org.hibernate.community.dialect.SQLiteDialect`), not in
+  hibernate-core — both dependencies must be uncommented together.
+- MySQL and SQLite have no native sequences: Liquibase creates a
+  `global_sequence` fallback table for ids. It starts at 3 because the seed
+  data uses ids 1–2 — this is intentional, do not "fix" it.
+- Unit tests always run on H2 (`src/test/resources/application.properties`
+  pins the H2 in-memory database). The only non-H2 automated test is the
+  PostgreSQL integration test (`mvn verify -Ppostgres-it`).
+- What is verified per engine: schema creation (Liquibase offline SQL for
+  H2/Oracle/PostgreSQL/MySQL/MS SQL Server, plus a real database run for
+  SQLite). Runtime behavior is integration-tested on PostgreSQL only.
+
 Other fixed settings:
 
 - HTTP client: JDK `HttpClient`, redirects followed, 10 s connect timeout;

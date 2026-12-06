@@ -133,7 +133,8 @@ Liquibase changelogs live in `rss-backend/src/main/resources/db/changelog/`
 (files `000`–`003`, `010`, `011`, included by `liquibase-changeLog.xml`).
 The schema is portable: it was verified to create correctly on H2, PostgreSQL,
 Oracle, MySQL, MS SQL Server, and SQLite. Migrations run automatically on
-backend start.
+backend start. To switch to another engine, see
+[backend.md](backend.md#other-database-engines).
 
 ## Caching
 

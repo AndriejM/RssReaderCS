@@ -108,8 +108,9 @@ the backend (Docker Compose already does this):
 | `DB_JPA_PLATFORM`| `org.hibernate.dialect.H2Dialect`        | `org.hibernate.dialect.PostgreSQLDialect` |
 
 The Liquibase schema is portable across H2, PostgreSQL, Oracle, MySQL, MS SQL
-Server, and SQLite. See [architecture.md](architecture.md#data-model) for the
-schema itself.
+Server, and SQLite. To switch to another engine (driver dependency, dialect,
+URL), see [backend.md](backend.md#other-database-engines). The schema itself is
+described in [architecture.md](architecture.md#data-model).
 
 ## Ports
 
