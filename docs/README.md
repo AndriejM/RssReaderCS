@@ -5,9 +5,9 @@ that are not part of the product.
 
 ## Product documentation
 
-Written in English. These files are the source for future translations;
-translated versions will live in sibling directories (for example `docs/ru/`,
-`docs/pl/`) once the translation workflow is set up.
+Written in English. These files are the source for translations. The Russian
+translation lives in [ru/](ru/) and mirrors these file names and heading
+structure; further translations will follow the same pattern.
 
 | Document                                                  | Audience                | Contents                                            |
 |-----------------------------------------------------------|-------------------------|-----------------------------------------------------|
@@ -23,10 +23,16 @@ translated versions will live in sibling directories (for example `docs/ru/`,
 
 So that the documents stay easy to translate:
 
-- One language per file: English here, translations in separate directories.
+- One language per file: English here, translations in separate directories
+  (for example `docs/ru/`).
 - Plain, direct sentences; avoid idioms, jokes, and word play.
-- Keep technical terms in English (feed, item, profile, read marker, backend,
-  frontend) even inside translated files; do not translate product vocabulary.
+- Product vocabulary follows the application UI locale
+  (`rss-frontend/src/shared/i18n/i18n.ts`): the Russian translation uses
+  фид, запись, профиль, отметка о прочитанном, читалка, заголовки, раскладка.
+- Technical names stay in English: backend/frontend are written as
+  «бэкенд»/«фронтенд» in Russian prose, but tool, class, path, command, and
+  environment variable names (Docker, Liquibase, Hibernate, cron, harness,
+  `DB_URL`, ...) are never translated.
 - Prefer tables and lists over long paragraphs.
 - File names and headings are stable; add new sections instead of renaming old ones.
 

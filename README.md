@@ -1,5 +1,7 @@
 # RssReader
 
+**Language:** [English](README.md) | [Русский](README.ru.md)
+
 A self-hosted RSS reader made of three components:
 
 - **rss-backend** — a Spring Boot service that fetches RSS/Atom feeds on a schedule,
@@ -90,6 +92,7 @@ Details: [docs/architecture.md](docs/architecture.md).
     ├── chrome-extension.md
     ├── testing.md
     ├── deployment.md
+    ├── ru/                  # Russian translation
     ├── planning/            # Plans and test plans (development)
     ├── handoffs/            # Session handoff notes (development)
     ├── reviews/             # Code review notes (development)
@@ -147,7 +150,8 @@ of the production bundle. Full strategy: [docs/testing.md](docs/testing.md).
 
 ## Documentation
 
-All documentation is written in English and is the source for future translations.
+All documentation is written in English and is the source for translations;
+the Russian translation lives in [docs/ru/](docs/ru/).
 Start with the [documentation index](docs/README.md).
 
 | Document                                        | Contents                                    |
