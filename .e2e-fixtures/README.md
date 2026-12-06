@@ -1,6 +1,6 @@
 # E2E-харнесы браузерного прогона
 
-Отчёт прогона: `../test-results-29-11-2026.md` (план кейсов — `../browser-test-plan.md`).
+Отчёт прогона: `../docs/testing/test-results-29-11-2026.md` (план кейсов — `../docs/planning/browser-test-plan.md`).
 Здесь же — фикстуры, скрипты прогонов и их JSON-результаты (`out/`).
 
 ## Стенд
