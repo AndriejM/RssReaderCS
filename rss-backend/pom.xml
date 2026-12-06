@@ -71,6 +71,11 @@
       <scope>runtime</scope>
     </dependency>
     <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-liquibase</artifactId>
     </dependency>
@@ -92,6 +97,24 @@
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- Testcontainers: фокусный интеграционный тест на PostgreSQL (handoff-05-12-db-portability §2.4).
+         Версии управляются BOM Spring Boot (testcontainers-bom 2.0.5); в 2.x модули именуются
+         testcontainers-<модуль>. -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-testcontainers</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.testcontainers</groupId>
+      <artifactId>testcontainers-postgresql</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.testcontainers</groupId>
+      <artifactId>testcontainers-junit-jupiter</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -128,5 +151,33 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <!--
+      Интеграционные тесты (*IT) на PostgreSQL через Testcontainers — opt-in профиль.
+      Docker доступен не всегда, поэтому обычный build (mvn test / mvn verify) IT не запускает
+      и Docker не требует: failsafe-плагин привязан к фазам только внутри этого профиля.
+      Включение: mvn verify -Ppostgres-it
+    -->
+    <profile>
+      <id>postgres-it</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-failsafe-plugin</artifactId>
+            <executions>
+              <execution>
+                <goals>
+                  <goal>integration-test</goal>
+                  <goal>verify</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 
 </project>
