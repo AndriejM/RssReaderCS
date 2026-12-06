@@ -9,6 +9,12 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
+# The API base URL is compiled into the bundle by Vite. The default keeps the
+# local-stack behaviour; override it for a shared deployment:
+#   docker build --build-arg VITE_API_BASE_URL=https://api.example.com ...
+ARG VITE_API_BASE_URL=http://localhost:8080
+ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
+
 COPY . .
 RUN npm run build
 

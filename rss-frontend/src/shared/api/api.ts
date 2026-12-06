@@ -1,4 +1,5 @@
 import axios, {type AxiosRequestConfig, type AxiosResponse} from 'axios';
+import { CONFIG } from "@/shared/config.ts";
 import type {
   AppConfig,
   FeedExport,
@@ -21,7 +22,8 @@ const REQUEST_TIMEOUT_MS = 20_000;
 
 // Create an instance of axios with some default configuration
 const apiClient = axios.create({
-  baseURL: 'http://localhost:8080',
+  // VITE_API_BASE_URL with a localhost:8080 fallback — see shared/config.ts
+  baseURL: CONFIG.API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },

@@ -46,6 +46,11 @@ dist
 dist-ssr
 *.local
 
+# Vite env files: .env.example is the committed template, local overrides are not
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

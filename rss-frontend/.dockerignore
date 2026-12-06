@@ -1,6 +1,6 @@
-node_modules/
-dist/
-dist-ssr/
-*.log
-.vscode/
-.idea/
+# Build context hygiene: everything below is either regenerated inside the
+# image (npm ci) or is a local artifact. Keep test/ — `npm run build`
+# type-checks it via tsc -b (root tsconfig.json references).
+node_modules
+dist
+*.local

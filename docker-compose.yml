@@ -1,8 +1,10 @@
 # Full stack: PostgreSQL + Spring Boot backend + nginx frontend.
 #
-# The frontend calls the API directly at http://localhost:8080 (hardcoded
-# in rss-frontend/src/shared/api/api.ts), so the backend port MUST be
-# published on the host. The backend CORS config allows any origin.
+# The frontend calls the API directly from the browser. The base URL is
+# compiled into the bundle at build time: VITE_API_BASE_URL (see
+# rss-frontend/src/shared/config.ts), defaulting to http://localhost:8080,
+# so the backend port MUST be published on the host. The backend CORS
+# config allows any origin.
 name: rssreader
 
 services:
