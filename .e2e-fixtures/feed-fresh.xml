@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>E2E Fresh</title><link>http://host.docker.internal:8081/</link>
+  <description>Fresh-pubDate fixture for the 06.12 Docker E2E run (old fixtures get cleaned by daysForCleanRssItems)</description>
+  <item>
+    <title>QA Fresh article 1</title>
+    <link>http://localhost:8081/article-1.html</link>
+    <guid>fresh-1</guid>
+    <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Normal article with a description for search and status checks</description>
+  </item>
+  <item>
+    <title>QA Fresh XSS item</title>
+    <link>http://localhost:8081/article-1.html</link>
+    <guid>fresh-xss-1</guid>
+    <pubDate>Sun, 06 Dec 2026 12:01:00 GMT</pubDate>
+    <description>&lt;p&gt;before&lt;script&gt;window.__XSS_RAN__=1;fetch('http://localhost:8081/xss-beacon')&lt;/script&gt;&lt;img src="x" onerror="window.__XSS_IMG__=1"/&gt;&lt;iframe src="http://localhost:8081/iframe.html"&gt;&lt;/iframe&gt;&lt;a href="javascript:window.__XSS_LINK__=1"&gt;javascript link&lt;/a&gt;&lt;svg onload="window.__XSS_SVG__=1"&gt;&lt;/svg&gt;after&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>QA Fresh long article</title>
+    <link>http://host.docker.internal:8081/article-long.html</link>
+    <guid>fresh-long-1</guid>
+    <pubDate>Sun, 06 Dec 2026 12:02:00 GMT</pubDate>
+    <description>Very long article, link reachable from the backend container for the full-text check</description>
+  </item>
+  <item>
+    <title>QA Fresh empty link</title>
+    <link></link>
+    <guid>fresh-empty-1</guid>
+    <pubDate>Sun, 06 Dec 2026 12:03:00 GMT</pubDate>
+    <description>Item with an empty link</description>
+  </item>
+  <item>
+    <title>QA Fresh 404 link</title>
+    <link>http://localhost:8081/no-such-page.html</link>
+    <guid>fresh-404-1</guid>
+    <pubDate>Sun, 06 Dec 2026 12:04:00 GMT</pubDate>
+    <description>Item whose link answers 404</description>
+  </item>
+</channel></rss>

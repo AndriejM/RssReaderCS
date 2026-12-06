@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>E2E HostLink</title>
+  <link>http://host.docker.internal:8081/</link>
+  <description>Feed with article links reachable from the backend container</description>
+  <item>
+    <title>QA hostlink long article</title>
+    <link>http://host.docker.internal:8081/article-long.html</link>
+    <guid>hostlink-1</guid>
+    <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Article reachable from the container for full-text check</description>
+  </item>
+  <item>
+    <title>QA hostlink second article</title>
+    <link>http://host.docker.internal:8081/article-1.html</link>
+    <guid>hostlink-2</guid>
+    <pubDate>Sun, 06 Dec 2026 12:30:00 GMT</pubDate>
+    <description>Second article added mid-run to test the refresh-all summary with added&gt;0</description>
+  </item>
+  <item>
+    <title>QA hostlink third article</title>
+    <link>http://host.docker.internal:8081/article-2.html</link>
+    <guid>hostlink-3</guid>
+    <pubDate>Sun, 06 Dec 2026 12:45:00 GMT</pubDate>
+    <description>Third article for the toast summary capture</description>
+  </item>
+</channel></rss>

@@ -1,0 +1,9 @@
+{
+  "error": "Could not connect to localhost:8081",
+  "id": 8,
+  "link": "http://localhost:8081/no-such-page.html",
+  "paragraphs": 0,
+  "text": null,
+  "title": "QA Fresh 404 link",
+  "truncated": false
+}
