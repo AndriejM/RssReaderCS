@@ -5,6 +5,9 @@
 длинный `link` в `source_id` на фиксированный хэш. Этот файл — статус на конец 05.12 и план на
 **06.12: PostgreSQL в Docker + основные тесты**.
 
+> **Статус 06.12: план §2 выполнен полностью** — ворота пройдены, Docker-стенд поднят и проверен.
+> Итоги и хвосты — в §4 в конце файла.
+
 ## 0. Контекст одной строкой
 
 Цель прошлой сессии: схема корректно создаётся на **Oracle, MySQL, MS SQL Server, PostgreSQL,
@@ -170,3 +173,34 @@ PG-интеграционный тест зелёный. Затем коммит
   (смотреть `w/mixed`, не `w/crlf`).
 - **Изменения не закоммичены** — первый шаг завтра закоммитить (иначе handoff ссылается на
   «воздух»).
+
+## 4. Статус 06.12 — план §2 выполнен
+
+### Что сделано (закоммичено)
+
+| Коммит | Содержание |
+|---|---|
+| `e3df022` | §2.0: PostgreSQL-драйвер + Testcontainers в pom; PG-IT под opt-in профилем `postgres-it` (failsafe привязан к фазам только внутри профиля — обычный `mvn test`/`verify` Docker не требует) |
+| `ed2a71b` | §2.5: `RssreaderPostgresIT` — Testcontainers + `@ServiceConnection` + `@DynamicPropertySource` для диалекта (грабля «ложной уверенности» из §2.4 закрыта). 4 кейса: `runsAgainstPostgres` (доказывает, что гоняется реально на PG, а не на H2 из test-конфига), сохранение `RssItem` с 64-символьным хэшем, дедупликация по `sourceId`, round-trip `ReadMarker` |
+| `362c37c` | Docker-окружение: Dockerfile backend (maven 3.10.2/temurin 25 → jre-alpine, non-root, кэш зависимостей отдельным слоем), frontend (node 24 → nginx-unprivileged, SPA-fallback + кэш hashed-ассетов), `docker-compose.yml`: PostgreSQL 17-alpine + healthcheck, backend с `DB_*`-env, публикация 8080 (фронтенд ходит в API напрямую на `localhost:8080`) |
+| `104421f` | Версия контейнера в `RssreaderPostgresIT` запинена на `postgres:17-alpine` — та же мажорная версия, что в compose (раньше был `postgres:latest`) |
+
+### Ворота §2.6 — пройдены (прогон 06.12)
+
+| Проверка | Результат |
+|---|---|
+| `rtk mvn -pl rss-backend verify -Ppostgres-it` | **BUILD SUCCESS**: юнит-suite **242/242**, PG-IT **4/4** (failsafe: ~26 с, реальный PostgreSQL) |
+| `rtk npm test` (frontend) | **168/168** (18 файлов) |
+| Docker-стенд (`docker compose up -d`) | postgres (healthy) + backend + frontend — все Up |
+| Liquibase на пустой PG | схема с нуля: 6 таблиц (`rss_item`, `read_marker`, `app_config`, `user_config` + changelog-таблицы) |
+| API-смоук на PG | `/app-config/get` → 200 с конфигом; `/user/find` → 200 (сид-пользователь DEFAULT) |
+| Фронтенд | nginx-unprivileged → 200 на :3000 |
+
+### Хвосты (не блокирующие)
+
+- **E2E в браузере против Docker-стенда не гонялся** — API-смоук прошёл, полный UI-флоу
+  (фронт → бэк → PG) в браузере не проверялся.
+- Контейнер `some-postgres` (postgres:19, user `test`) — остаток, к проекту не относится;
+  можно `docker rm -f some-postgres`.
+- Maven-предупреждение `parent.relativePath` в `rss-backend/pom.xml` (указывает на `rss-reader`,
+  а не на spring-boot-starter-parent) — существовало до этого воркстрима, не блокирует.
