@@ -44,11 +44,11 @@ import pl.andriejsoft.rssreader.utils.SourceIdHasher;
 @Testcontainers
 class RssreaderPostgresIT {
 
-  // postgres:latest — образ уже локальный (тот же, что у ручного контейнера стенда);
-  // при необходимости воспроизводимости можно запинить версию (postgres:16).
+  // Версия запинена под docker-compose.yml (postgres:17-alpine): тест и стенд гоняются
+  // на одной мажорной версии PostgreSQL; образ уже локальный, ничего тянуть не нужно.
   @Container
   @ServiceConnection
-  static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:latest");
+  static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17-alpine");
 
   @DynamicPropertySource
   static void postgresDialect(DynamicPropertyRegistry registry) {
